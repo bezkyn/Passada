@@ -51,6 +51,7 @@ class StepNotificationBuilder(
             .setContentTitle(context.getString(R.string.stepTrackingNotificationTitle))
             .setContentText(text)
             .setSmallIcon(R.drawable.notification)
+            .setColor(0xFFFF4B3E.toInt())
             .setChannelId(NotificationHelper.CHANNEL_STEP_TRACKING)
             .setContentIntent(buildContentIntent())
             .build()

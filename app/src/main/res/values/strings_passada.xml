@@ -19,4 +19,6 @@
     <string name="paused_state">Paused</string>
     <string name="moving_time">moving time</string>
     <string name="best_split">Best km %1$s</string>
+    <string name="auto_pause_on">Auto-pause on</string>
+    <string name="auto_pause_off">Auto-pause off</string>
 </resources>
