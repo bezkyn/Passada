@@ -22,6 +22,8 @@ package de.tadris.fitness.ui.navigation
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -137,6 +139,14 @@ sealed interface Route {
 
     @Serializable
     data object WorkoutStatistics : Route
+
+    /** Passada: lista completa de atividades (aba Histórico). */
+    @Serializable
+    data object History : Route
+
+    /** Passada: tema e unidades. */
+    @Serializable
+    data object Appearance : Route
 }
 
 @Composable
@@ -149,6 +159,29 @@ fun AppNavigation(
     val importVm: ImportViewModel = viewModel()
 
     ImportHandler(vm = importVm)
+
+    var showNewActivity by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    val lastWorkoutType = androidx.compose.runtime.remember { mutableLastType(context) }
+    if (showNewActivity) {
+        de.tadris.fitness.ui.dashboard.NewActivitySheet(
+            lastWorkoutType = lastWorkoutType,
+            onDismiss = { showNewActivity = false },
+            onRecord = { showNewActivity = false; onRecord() },
+            onRecordLast = { t -> showNewActivity = false; onRecordLast(t) },
+            onEnterWorkout = { showNewActivity = false; navController.navigate(Route.EnterWorkout()) },
+            onImport = { showNewActivity = false; importVm.requestImport() },
+        )
+    }
+    val openTab: (de.tadris.fitness.ui.dashboard.PassadaTab) -> Unit = { tab ->
+        val route: Route = when (tab) {
+            de.tadris.fitness.ui.dashboard.PassadaTab.HOME -> Route.Dashboard
+            de.tadris.fitness.ui.dashboard.PassadaTab.STATS -> Route.WorkoutStatistics
+            de.tadris.fitness.ui.dashboard.PassadaTab.HISTORY -> Route.History
+            de.tadris.fitness.ui.dashboard.PassadaTab.PROFILE -> Route.Settings
+        }
+        if (route == Route.Dashboard) navController.popBackStack(Route.Dashboard, false)
+        else navController.navigate(route) { popUpTo(Route.Dashboard); launchSingleTop = true }
+    }
 
     NavHost(
         navController = navController,
@@ -176,6 +209,21 @@ fun AppNavigation(
                 onStatistics = { navController.navigate(Route.WorkoutStatistics) },
                 onStepDetails = { navController.navigate(Route.StepsOverview) },
                 onActiveMinuteStats = { navController.navigate(Route.ActiveMinuteStats) },
+                onHistory = { openTab(de.tadris.fitness.ui.dashboard.PassadaTab.HISTORY) },
+            )
+        }
+        composable<Route.History> {
+            de.tadris.fitness.ui.passada.HistoryScreen(
+                onWorkoutClick = { w -> navController.navigate(Route.ShowWorkout(w.id)) },
+                onTab = openTab,
+                onNewActivity = { showNewActivity = true },
+            )
+        }
+        composable<Route.Appearance> {
+            de.tadris.fitness.ui.passada.AppearanceScreen(
+                onBack = { navController.popBackStack() },
+                onProfile = { navController.navigate(Route.ProfileSettings) },
+                onInterface = { navController.navigate(Route.InterfaceSettings) },
             )
         }
         composable<Route.StepsOverview> {
@@ -184,7 +232,7 @@ fun AppNavigation(
             )
         }
         composable<Route.WorkoutStatistics> {
-            StatisticsScreen(onBack = { navController.popBackStack() })
+            de.tadris.fitness.ui.passada.PassadaStatsScreen(onTab = openTab, onNewActivity = { showNewActivity = true })
         }
         composable<Route.ActiveMinuteStats> {
             ActiveMinuteStatsScreen(onBack = { navController.popBackStack() })
@@ -229,40 +277,26 @@ fun AppNavigation(
             )
         }
         composable<Route.Settings> {
-            SettingsScreen(
-                onBack = { navController.popBackStack() },
-                onNavigateToInterfaceSettings = {
-                    navController.navigate(Route.InterfaceSettings)
-                },
-                onNavigateToRecordingSettings = {
-                    navController.navigate(Route.RecordingSettings)
-                },
-                onNavigateToProfile = {
-                    navController.navigate(Route.ProfileSettings)
-                },
-                onNavigateToStepTracking = {
-                    navController.navigate(Route.StepsOverview)
-                },
-                onNavigateToBackupSettings = {
-                    navController.navigate(Route.BackupSettings)
-                },
-                onNavigateToWorkoutTypes = {
-                    navController.navigate(Route.ManageWorkoutTypes)
-                },
-                onNavigateToDebugSettings = {
-                    navController.navigate(Route.DebugSettings)
-                },
-                onNavigateToAbout = {
-                    navController.navigate(Route.About)
-                },
+            de.tadris.fitness.ui.passada.PassadaProfileScreen(
+                onTab = openTab,
+                onNewActivity = { showNewActivity = true },
+                onProfile = { navController.navigate(Route.ProfileSettings) },
+                onRecording = { navController.navigate(Route.RecordingSettings) },
+                onMap = { navController.navigate(Route.InterfaceSettings) },
+                onSteps = { navController.navigate(Route.StepsOverview) },
+                onAppearance = { navController.navigate(Route.Appearance) },
+                onWorkoutTypes = { navController.navigate(Route.ManageWorkoutTypes) },
+                onBackup = { navController.navigate(Route.BackupSettings) },
+                onAbout = { navController.navigate(Route.About) },
             )
         }
         composable<Route.ProfileSettings> {
             ProfileSettingsScreen(onBack = { navController.popBackStack() })
         }
         composable<Route.About> {
-            AboutScreen(
+            de.tadris.fitness.ui.passada.PassadaAboutScreen(
                 onBack = { navController.popBackStack() },
+                onAdvanced = { navController.navigate(Route.DebugSettings) },
             )
         }
         composable<Route.DebugSettings> {
@@ -368,3 +402,9 @@ fun AppNavigation(
         }
     }
 }
+
+
+/** Último tipo de atividade gravado (para pré-selecionar na folha Nova atividade). */
+private fun mutableLastType(context: android.content.Context): WorkoutType? = runCatching {
+    Instance.getInstance(context).db.workoutDao().getLastWorkout()?.getWorkoutType(context)
+}.getOrNull()

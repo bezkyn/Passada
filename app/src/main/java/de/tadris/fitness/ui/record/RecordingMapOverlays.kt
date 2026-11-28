@@ -68,7 +68,9 @@ fun RecordingTopOverlay(
             onClick = onBack,
         ) {
             Icon(
-                imageVector = PhIcons.ArrowBack,
+                painter = androidx.compose.ui.res.painterResource(
+                    if (recordingState == RecordingState.IDLE) R.drawable.ph_caret_left else R.drawable.ph_caret_down_r
+                ),
                 contentDescription = null,
             )
         }
@@ -100,40 +102,43 @@ fun StatusPill(
 ) {
     val (dotColor, label) = when {
         recordingState == RecordingState.RUNNING ->
-            Color(0xFF4CAF50) to stringResource(R.string.recording_status_recording)
+            de.tadris.fitness.ui.theme.PassadaTheme.colors.limeText to stringResource(R.string.recording_status_recording)
         recordingState == RecordingState.AUTO_PAUSE ->
-            Color(0xFFFF9800) to stringResource(R.string.recording_status_paused_auto)
+            de.tadris.fitness.ui.theme.PassadaTheme.colors.energy to stringResource(R.string.recording_status_paused_auto)
         recordingState == RecordingState.MANUAL_PAUSE ->
-            Color(0xFFFF9800) to stringResource(R.string.recording_status_paused_manual)
+            de.tadris.fitness.ui.theme.PassadaTheme.colors.energy to stringResource(R.string.recording_status_paused_manual)
 
         recordingState == RecordingState.STOPPED ->
-            Color(0xFFF44336) to stringResource(R.string.recording_status_stopped)
+            de.tadris.fitness.ui.theme.PassadaTheme.colors.coralText to stringResource(R.string.recording_status_stopped)
         canStart ->
-            Color(0xFF4CAF50) to stringResource(R.string.recording_status_ready)
+            de.tadris.fitness.ui.theme.PassadaTheme.colors.limeText to stringResource(R.string.recording_status_ready)
         gpsState == GpsState.SIGNAL_BAD ->
-            Color(0xFFFF9800) to stringResource(R.string.recording_status_gps_weak)
+            de.tadris.fitness.ui.theme.PassadaTheme.colors.energy to stringResource(R.string.recording_status_gps_weak)
         else ->
-            Color(0xFFFF9800) to stringResource(R.string.recording_status_gps_searching)
+            de.tadris.fitness.ui.theme.PassadaTheme.colors.energy to stringResource(R.string.recording_status_gps_searching)
     }
 
     Surface(
         shape = RoundedCornerShape(50),
-        shadowElevation = 4.dp,
+        color = de.tadris.fitness.ui.theme.PassadaTheme.colors.s1,
+        border = androidx.compose.foundation.BorderStroke(1.dp, de.tadris.fitness.ui.theme.PassadaTheme.colors.line),
         modifier = modifier,
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp),
         ) {
-            Surface(
-                shape = CircleShape,
-                color = dotColor,
-                modifier = Modifier.size(8.dp),
-            ) {}
+            Icon(
+                painter = androidx.compose.ui.res.painterResource(R.drawable.ph_crosshair),
+                contentDescription = null,
+                tint = dotColor,
+                modifier = Modifier.size(14.dp),
+            )
             Text(
                 text = label,
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(start = 8.dp),
+                style = MaterialTheme.typography.labelLarge,
+                color = dotColor,
+                modifier = Modifier.padding(start = 6.dp),
             )
         }
     }
@@ -149,19 +154,19 @@ fun GpsInfoPill(
         GpsState.SIGNAL_GOOD ->
             Triple(
                 R.drawable.ic_gps_fixed,
-                Color(0xFF4CAF50),
+                de.tadris.fitness.ui.theme.PassadaTheme.colors.limeText,
                 stringResource(R.string.recording_gps_accurate)
             )
         GpsState.SIGNAL_BAD ->
             Triple(
                 R.drawable.ic_gps_fixed,
-                Color(0xFFFF9800),
+                de.tadris.fitness.ui.theme.PassadaTheme.colors.energy,
                 stringResource(R.string.recording_gps_weak, satelliteCount)
             )
         else ->
             Triple(
                 R.drawable.ic_gps_no_fix,
-                Color(0xFF9E9E9E),
+                de.tadris.fitness.ui.theme.PassadaTheme.colors.faint,
                 stringResource(R.string.recording_gps_searching, satelliteCount)
             )
     }
@@ -236,10 +241,10 @@ private fun MapPillButton(
     content: @Composable () -> Unit,
 ) {
     Surface(
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 4.dp,
-        modifier = modifier,
+        shape = RoundedCornerShape(12.dp),
+        color = de.tadris.fitness.ui.theme.PassadaTheme.colors.s1,
+        border = androidx.compose.foundation.BorderStroke(1.dp, de.tadris.fitness.ui.theme.PassadaTheme.colors.line),
+        modifier = modifier.size(44.dp),
     ) {
         IconButton(onClick = onClick) {
             content()

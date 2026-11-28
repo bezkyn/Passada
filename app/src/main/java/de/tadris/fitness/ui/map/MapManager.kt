@@ -47,10 +47,13 @@ class MapManager(private val activity: Activity) {
 
     private val userPreferences = Instance.getInstance(activity).userPreferences
     private val contentResolver = activity.contentResolver
+    private val passadaStyle = userPreferences.mapTheme == "passada"
+    private val systemNight = activity.resources.configuration.uiMode and
+            Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
     private val darkModeEnabled = when (userPreferences.mapTheme) {
         "dark" -> true
-        "auto" -> activity.resources.configuration.uiMode and
-                Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+        "auto" -> systemNight
+        "passada" -> systemNight
         else -> false
     }
 
@@ -91,12 +94,14 @@ class MapManager(private val activity: Activity) {
     }
 
     private fun initTileCache(persistent: Boolean) {
-        val cacheId = userPreferences.mapStyle + if (darkModeEnabled) "-dark" else ""
+        val cacheId = userPreferences.mapStyle + (if (passadaStyle) "-passada" else "") + if (darkModeEnabled) "-dark" else ""
         tileCache = AndroidUtil.createTileCache(
             mapView.context, cacheId, mapView.model.displayModel.tileSize,
             1f, mapView.model.frameBufferModel.overdrawFactor, persistent
         )
-        if (darkModeEnabled) {
+        if (passadaStyle) {
+            tileCache = PassadaTileCache(tileCache, darkModeEnabled)
+        } else if (darkModeEnabled) {
             tileCache = DarkModeTileCache(tileCache)
         }
     }
@@ -218,7 +223,7 @@ class MapManager(private val activity: Activity) {
     }
 
     companion object {
-        private val DARK_MODE_BACKGROUND_COLOR = 0xFF121212.toInt()
+        private val DARK_MODE_BACKGROUND_COLOR = 0xFF151920.toInt()
 
         @JvmStatic
         fun initMapProvider(activity: Activity) {

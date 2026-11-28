@@ -19,6 +19,9 @@
 
 package de.tadris.fitness.ui.workout.show
 
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.background
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.draw.clip
@@ -198,25 +201,7 @@ private fun ShowWorkoutContent(
         if (result.resultCode == Activity.RESULT_OK) showOsmUploadDialog = true
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(type.title.uppercase(), style = de.tadris.fitness.ui.theme.PassadaType.title2) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            PhIcons.ArrowBack,
-                            contentDescription = stringResource(R.string.actionBack)
-                        )
-                    }
-                },
-                actions = {
-                    IconButton(onClick = { showMenu = true }) {
-                        Icon(
-                            PhIcons.MoreVert,
-                            contentDescription = stringResource(R.string.more)
-                        )
-                    }
+    val menuContent: @Composable () -> Unit = {
                     DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                         if (data.hasRouteData && state.isLastWorkout) {
                             DropdownMenuItem(
@@ -265,32 +250,71 @@ private fun ShowWorkoutContent(
                             onClick = { showMenu = false; showDeleteDialog = true }
                         )
                     }
+    }
+
+    Scaffold(
+        containerColor = de.tadris.fitness.ui.theme.PassadaTheme.colors.bg,
+        topBar = {
+            if (!data.hasRouteData) TopAppBar(
+                title = { Text(type.title.uppercase(), style = de.tadris.fitness.ui.theme.PassadaType.title2) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            PhIcons.ArrowBack,
+                            contentDescription = stringResource(R.string.actionBack)
+                        )
+                    }
+                },
+                actions = {
+                    IconButton(onClick = { showMenu = true }) {
+                        Icon(
+                            PhIcons.MoreVert,
+                            contentDescription = stringResource(R.string.more)
+                        )
+                    }
+                    menuContent()
                 }
             )
         }
     ) { innerPadding ->
+        val pcD = de.tadris.fitness.ui.theme.PassadaTheme.colors
+        var showMore by rememberSaveable { mutableStateOf(false) }
+        val splits = androidx.compose.runtime.remember(data.samples) { computeSplits(data.samples) }
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(innerPadding)
-                .padding(horizontal = MaterialTheme.spacing.defaultFull),
-            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.defaultHalf),
+                .padding(bottom = innerPadding.calculateBottomPadding(), top = if (data.hasRouteData) 0.dp else innerPadding.calculateTopPadding()),
         ) {
-            // ---- Topo no estilo Passada: mapa, cabeçalho e 6 métricas ----
-            if (data.hasRouteData) {
-                WorkoutMap(
-                    data = data,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(MaterialTheme.spacing.mapHeight)
-                        .clip(MaterialTheme.shapes.large)
-                        .clickable { onShowFullscreenMap() }
-                )
+        if (data.hasRouteData) {
+            Box(Modifier.fillMaxWidth().height(290.dp)) {
+                WorkoutMap(data = data, modifier = Modifier.fillMaxSize().clickable { onShowFullscreenMap() })
+                Row(
+                    Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 14.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    de.tadris.fitness.ui.dashboard.SquareIconButton(painterResource(R.drawable.ph_caret_left), stringResource(R.string.actionBack), onBack)
+                    Spacer(Modifier.weight(1f))
+                    de.tadris.fitness.ui.dashboard.SquareIconButton(painterResource(R.drawable.ph_share), stringResource(R.string.share), onShareWorkout)
+                    Box {
+                        de.tadris.fitness.ui.dashboard.SquareIconButton(painterResource(R.drawable.ph_dots_three_vertical), stringResource(R.string.more), { showMenu = true })
+                        menuContent()
+                    }
+                }
             }
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(if (data.hasRouteData) Modifier.offset(y = (-26).dp) else Modifier)
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                .background(pcD.bg)
+                .padding(horizontal = 16.dp, vertical = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            // ---- Cabeçalho, tags e 6 métricas (proposta, página 29) ----
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(top = 8.dp),
             ) {
                 de.tadris.fitness.ui.components.IconTile(
                     painter = painterResource(de.tadris.fitness.util.Icon.getIcon(type.icon)),
@@ -299,18 +323,20 @@ private fun ShowWorkoutContent(
                 )
                 Column(modifier = Modifier.padding(start = 12.dp)) {
                     Text(
-                        text = (if (!workout.comment.isNullOrBlank()) "${type.title} · ${workout.comment!!.lineSequence().first()}" else type.title).uppercase(),
-                        style = de.tadris.fitness.ui.theme.PassadaType.title2,
+                        text = de.tadris.fitness.ui.passada.workoutTitle(context, workout).uppercase(),
+                        style = de.tadris.fitness.ui.theme.PassadaType.title2.copy(fontSize = de.tadris.fitness.ui.theme.PassadaType.title2.fontSize * 1.2f),
                         maxLines = 2,
+                        modifier = Modifier.clickable { showCommentDialog = true },
                     )
                     Text(
-                        text = dateTimeUtils.formatDate(Date(workout.start)) + " · " +
-                            dateTimeUtils.formatTime(Date(workout.start)) + "–" + dateTimeUtils.formatTime(Date(workout.end)),
+                        text = dateTimeUtils.format(Date(workout.start), "EEE, d MMM yyyy").replaceFirstChar { it.uppercase() } + " · " +
+                            stringResource(R.string.time_range, dateTimeUtils.formatTime(Date(workout.start)), dateTimeUtils.formatTime(Date(workout.end))),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
+            DetailTags(splits, if (data.hasRouteData && calculatedValues.ascent >= 1) distanceUnitUtils.getElevation(calculatedValues.ascent.roundToInt()) else null)
             run {
                 val pc = de.tadris.fitness.ui.theme.PassadaTheme.colors
                 val cards = buildList {
@@ -345,6 +371,19 @@ private fun ShowWorkoutContent(
                 }
             }
 
+            if (data.hasRouteData) {
+                AltitudeCard(data.samples, distanceUnitUtils, calculatedValues.minElevationMSL, calculatedValues.maxElevationMSL, calculatedValues.ascent, calculatedValues.descent, workout.activeDuration)
+                SpeedHistogramCard(data.samples, distanceUnitUtils, calculatedValues.topSpeed)
+                SplitsCard(splits, distanceUnitUtils)
+            }
+            Text(
+                text = stringResource(if (showMore) R.string.less_details else R.string.more_details).uppercase(),
+                style = de.tadris.fitness.ui.theme.PassadaType.label,
+                color = pcD.coralText,
+                modifier = Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).clickable { showMore = !showMore }.padding(12.dp),
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+            if (showMore) {
             // Comment
             val commentText = if (!workout.comment.isNullOrEmpty())
                 stringResource(R.string.comment) + ": " + workout.comment
@@ -567,6 +606,8 @@ private fun ShowWorkoutContent(
             }
 
             Spacer(Modifier.height(MaterialTheme.spacing.defaultFull))
+            }
+        }
         }
     }
 
