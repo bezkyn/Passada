@@ -365,9 +365,9 @@ private fun ShowWorkoutContent(
                         add(Triple(R.drawable.ph_gauge, pc.speed, stringResource(R.string.avgSpeedInMotion) to distanceUnitUtils.getSpeed(workout.averageSpeedActive)))
                     }
                     add(Triple(R.drawable.ph_fire, pc.energy, stringResource(R.string.workoutBurnedEnergy) to energyUnitUtils.getEnergy(workout.energy)))
-                    if (stepsInfo != null) {
-                        val label = stringResource(R.string.steps_label) + if (stepsInfo.second) " · " + stringResource(R.string.estimated) else ""
-                        add(Triple(R.drawable.ph_steps_duo, pc.limeText, label to java.text.NumberFormat.getIntegerInstance().format(stepsInfo.first)))
+                    stepsInfo?.let { info ->
+                        val label = stringResource(R.string.steps_label) + if (info.second) " · " + stringResource(R.string.estimated) else ""
+                        add(Triple(R.drawable.ph_steps_duo, pc.limeText, label to java.text.NumberFormat.getIntegerInstance().format(info.first)))
                     }
                     if (data.hasRouteData) {
                         add(Triple(R.drawable.ph_mountains, pc.altitude, stringResource(R.string.workoutAscent) to distanceUnitUtils.getElevation(calculatedValues.ascent.roundToInt())))
