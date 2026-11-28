@@ -167,13 +167,16 @@
         <item>joule</item>
     </string-array>
 
-    <string name="urlRepository" translatable="false">https://codeberg.org/jannis/FitoTrack</string>
-    <string name="urlChangelog" translatable="false">https://codeberg.org/jannis/FitoTrack/releases</string>
-    <string name="urlBugReport" translatable="false">https://codeberg.org/jannis/FitoTrack/issues</string>
-    <string name="urlCopyrightNotices" translatable="false">https://codeberg.org/jannis/FitoTrack/src/branch/master/NOTICE.md</string>
-    <string name="urlWeblate" translatable="false">https://hosted.weblate.org/engage/fitotrack/</string>
-    <string name="urlPrivacy" translatable="false">https://codeberg.org/jannis/FitoTrack/src/branch/master/doc/privacy-policy.md</string>
+    <string name="urlRepository" translatable="false">https://github.com/bezkyn/Passada</string>
+    <string name="urlChangelog" translatable="false">https://github.com/bezkyn/Passada/releases</string>
+    <string name="urlBugReport" translatable="false">https://github.com/bezkyn/Passada/issues</string>
+    <string name="urlCopyrightNotices" translatable="false">https://github.com/bezkyn/Passada/blob/main/NOTICE.md</string>
+    <string name="urlWeblate" translatable="false">https://github.com/bezkyn/Passada/issues</string>
+    <string name="urlPrivacy" translatable="false">https://github.com/bezkyn/Passada/blob/main/doc/privacy-policy.md</string>
     <string name="authorName" translatable="false">Jannis Scheibe</string>
+    <string name="passadaMaintainer" translatable="false">Juscelino Be</string>
+    <string name="urlPassadaMaintainer" translatable="false">https://github.com/juscelino25bezerra-art</string>
+    <string name="urlFitoTrack" translatable="false">https://codeberg.org/jannis/FitoTrack</string>
     <string name="urlAuthor" translatable="false">https://codeberg.org/jannis</string>
     <string name="emailAuthor" translatable="false">jannis@tadris.de</string>
 

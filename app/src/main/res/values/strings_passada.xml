@@ -21,4 +21,11 @@
     <string name="best_split">Best km %1$s</string>
     <string name="auto_pause_on">Auto-pause on</string>
     <string name="auto_pause_off">Auto-pause off</string>
+    <string name="settings_group_you">You</string>
+    <string name="settings_group_recording">Recording</string>
+    <string name="settings_group_data">Data and app</string>
+    <string name="about_tagline">No ads · no account</string>
+    <string name="about_maintainer_role">Maintainer of Passada</string>
+    <string name="about_based_on">Based on</string>
+    <string name="about_based_on_text">Original app by Jannis Scheibe and contributors. Passada keeps its license (GPL-3.0) and credits.</string>
 </resources>

@@ -4,7 +4,7 @@
 
 Passada é um app Android de código aberto para gravar caminhadas, corridas, pedais e trilhas com GPS. Mostra distância, ritmo, altitude e estatísticas da sua evolução. Não tem anúncios, não pede conta e não usa nuvem: todos os seus dados ficam no seu celular.
 
-> 🚧 **Em desenvolvimento.** O Passada está sendo redesenhado por fases, com nova marca, novas cores e novas telas. Veja a [proposta de identidade e interface (PDF)](doc/proposta/Passada-proposta.pdf).
+> 🚧 **Versão de testes (0.1).** As quatro fases do redesenho já estão no código. Veja a [proposta de identidade e interface (PDF)](doc/proposta/Passada-proposta.pdf).
 
 ## Baixar
 
@@ -14,18 +14,22 @@ O Passada usa o pacote `app.passada`, então pode ser instalado ao lado do FitoT
 
 ## Baseado no FitoTrack
 
+A política de privacidade está em [doc/privacy-policy.md](doc/privacy-policy.md).
+
 O Passada é um fork do **[FitoTrack](https://codeberg.org/jannis/FitoTrack)**, criado por Jannis Scheibe e colaboradores. Toda a base de gravação, estatísticas, importação e exportação de GPX e backup vem do trabalho deles. Obrigado!
 
 O README original do FitoTrack está em [doc/README-FitoTrack.md](doc/README-FitoTrack.md).
 
 ## Roteiro
 
-| Fase | O que muda |
-|---|---|
-| 1. Base | Nome, pacote, ícone, cores, fontes Barlow e ícones Phosphor |
-| 2. Fluxo principal | Início, nova atividade, gravação, pausa e conclusão, notificação |
-| 3. Dados | Detalhe da atividade, estatísticas, histórico e estilo do mapa |
-| 4. Publicação | Perfil, aparência, sobre, acessibilidade e textos para lojas |
+| Fase | O que muda | Situação |
+|---|---|---|
+| 1. Base | Nome, pacote, ícone, cores, fontes Barlow e ícones Phosphor | ✅ |
+| 2. Fluxo principal | Início, barra inferior, folha Nova atividade, gravação e notificação | ✅ |
+| 3. Dados | Detalhe da atividade, estatísticas e gráficos | ✅ |
+| 4. Publicação | Perfil e ajustes, Sobre, privacidade e textos para lojas | ✅ |
+
+Próximos passos: estilo próprio do mapa, miniatura da rota nos cartões, capturas de tela novas e publicação no F-Droid.
 
 ## Compilar
 

@@ -1,0 +1,19 @@
+<b>Cada passada conta.</b>
+
+Passada é um app de código aberto para gravar suas atividades físicas com GPS: caminhada, corrida, pedal, trilha e muitos outros esportes. Ele mostra distância, tempo, ritmo, velocidade, altitude e energia, com gráficos e estatísticas da sua evolução.
+
+<b>Seus dados são seus</b>
+• Sem conta, sem anúncios e sem rastreadores
+• Tudo fica salvo no seu celular
+• Backup local e exportação em GPX
+
+<b>Recursos</b>
+• Gravação por GPS com pausa automática e anúncios por voz
+• Mapa da rota, inclusive com mapas offline
+• Detalhe de cada atividade: parciais, altitude, velocidade e frequência cardíaca (com sensor Bluetooth)
+• Estatísticas por semana, mês e ano
+• Contador de passos
+• Treinos manuais e importação de GPX
+• Temas escuro, claro e OLED
+
+O Passada é um fork do FitoTrack, de Jannis Scheibe e colaboradores, com nova identidade e nova interface. Licença GPL-3.0.

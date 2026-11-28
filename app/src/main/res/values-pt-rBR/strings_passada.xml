@@ -21,4 +21,11 @@
     <string name="best_split">Melhor km %1$s</string>
     <string name="auto_pause_on">Pausa automática ligada</string>
     <string name="auto_pause_off">Pausa automática desligada</string>
+    <string name="settings_group_you">Você</string>
+    <string name="settings_group_recording">Gravação</string>
+    <string name="settings_group_data">Dados e app</string>
+    <string name="about_tagline">Sem anúncios · sem conta</string>
+    <string name="about_maintainer_role">Mantenedor do Passada</string>
+    <string name="about_based_on">Baseado em</string>
+    <string name="about_based_on_text">App original de Jannis Scheibe e colaboradores. O Passada mantém a licença (GPL-3.0) e os créditos.</string>
 </resources>

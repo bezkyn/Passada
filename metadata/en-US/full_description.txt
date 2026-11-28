@@ -1,6 +1,19 @@
-FitoTrack is a mobile app for logging and viewing your workouts. Whether you’re running, cycling or hiking, FitoTrack will show you the most important information, with detailed charts and statistics. It is open-source and completely ad-free.
+<b>Every stride counts.</b>
 
-Features:
-* Track workouts. Choose the type of sport you would like to track and just start running, cycling or hiking, for example. You can see the general information right below the map on the tracking screen.
-* View your workouts. View general information such as date, time, duration, distance, speed and pace. See your route on a map. Work out your level of performance from the speed diagram.
-* Open-Source. There is neither advertisement nor tracking, and the source code is open and licensed under the GPLv3.
+Passada is an open-source app to record your workouts with GPS: walking, running, cycling, hiking and many other sports. It shows distance, time, pace, speed, elevation and energy, with charts and statistics of your progress.
+
+<b>Your data is yours</b>
+• No account, no ads and no trackers
+• Everything is stored on your phone
+• Local backup and GPX export
+
+<b>Features</b>
+• GPS recording with auto-pause and voice announcements
+• Route map, including offline maps
+• Workout details: splits, elevation, speed and heart rate (with a Bluetooth sensor)
+• Weekly, monthly and yearly statistics
+• Step counter
+• Manual workouts and GPX import
+• Dark, light and OLED themes
+
+Passada is a fork of FitoTrack by Jannis Scheibe and contributors, with a new brand and interface. Licensed under GPL-3.0.
