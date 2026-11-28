@@ -77,7 +77,7 @@ fun AboutScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.aboutTitle)) },
+                title = { Text(stringResource(R.string.aboutTitle).uppercase()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(PhIcons.ArrowBack, contentDescription = null)

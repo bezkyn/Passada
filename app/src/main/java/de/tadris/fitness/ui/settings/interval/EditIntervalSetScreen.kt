@@ -173,7 +173,7 @@ fun EditIntervalSetScreen(
     if (showDeleteSetDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteSetDialog = false },
-            title = { Text(stringResource(R.string.deleteIntervalSet)) },
+            title = { Text(stringResource(R.string.deleteIntervalSet).uppercase()) },
             text = { Text(stringResource(R.string.deleteIntervalSetMessage)) },
             confirmButton = {
                 TextButton(onClick = {

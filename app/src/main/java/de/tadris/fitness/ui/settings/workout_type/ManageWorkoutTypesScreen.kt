@@ -99,7 +99,7 @@ fun ManageWorkoutTypesScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.customWorkoutTypesTitle)) },
+                title = { Text(stringResource(R.string.customWorkoutTypesTitle).uppercase()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(PhIcons.ArrowBack, contentDescription = null)

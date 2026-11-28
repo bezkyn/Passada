@@ -186,7 +186,7 @@ fun StepsSettingsScreen(
     if (showPermissionDeniedDialog) {
         AlertDialog(
             onDismissRequest = { showPermissionDeniedDialog = false },
-            title = { Text(stringResource(R.string.permissionRequiredTitle)) },
+            title = { Text(stringResource(R.string.permissionRequiredTitle).uppercase()) },
             text = { Text(stringResource(R.string.stepPermissionExplanation)) },
             confirmButton = {
                 TextButton(onClick = {
@@ -210,7 +210,7 @@ fun StepsSettingsScreen(
     if (showLocationPermissionDeniedDialog) {
         AlertDialog(
             onDismissRequest = { showLocationPermissionDeniedDialog = false },
-            title = { Text(stringResource(R.string.permissionRequiredTitle)) },
+            title = { Text(stringResource(R.string.permissionRequiredTitle).uppercase()) },
             text = { Text(stringResource(R.string.autoStartLocationPermissionExplanation)) },
             confirmButton = {
                 TextButton(onClick = {
@@ -234,7 +234,7 @@ fun StepsSettingsScreen(
     if (showBackgroundLocationDeniedDialog) {
         AlertDialog(
             onDismissRequest = { showBackgroundLocationDeniedDialog = false },
-            title = { Text(stringResource(R.string.permissionRequiredTitle)) },
+            title = { Text(stringResource(R.string.permissionRequiredTitle).uppercase()) },
             text = { Text(stringResource(R.string.autoStartBackgroundLocationPermissionExplanation)) },
             confirmButton = {
                 TextButton(onClick = {
@@ -258,7 +258,7 @@ fun StepsSettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.stepSettings)) },
+                title = { Text(stringResource(R.string.stepSettings).uppercase()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
@@ -332,7 +332,7 @@ internal fun StepGoalDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.dailyStepGoal)) },
+        title = { Text(stringResource(R.string.dailyStepGoal).uppercase()) },
         text = {
             OutlinedTextField(
                 value = text,

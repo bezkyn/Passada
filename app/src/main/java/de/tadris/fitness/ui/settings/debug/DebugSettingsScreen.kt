@@ -110,7 +110,7 @@ fun DebugSettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.preferencesDebugTitle)) },
+                title = { Text(stringResource(R.string.preferencesDebugTitle).uppercase()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(PhIcons.ArrowBack, contentDescription = null)

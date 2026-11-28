@@ -61,7 +61,7 @@ fun ProfileSettingsScreen(onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.preferencesProfileTitle)) },
+                title = { Text(stringResource(R.string.preferencesProfileTitle).uppercase()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(

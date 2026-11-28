@@ -47,7 +47,7 @@ fun CustomDelayDialog(onConfirm: (Long) -> Unit, onDismiss: () -> Unit) {
     var seconds by remember { mutableIntStateOf(initialS % 60) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.popup_auto_start_delay)) },
+        title = { Text(stringResource(R.string.popup_auto_start_delay).uppercase()) },
         text = {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),

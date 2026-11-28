@@ -51,7 +51,7 @@ fun SettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.settings)) },
+                title = { Text(stringResource(R.string.settings).uppercase()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(

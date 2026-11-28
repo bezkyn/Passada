@@ -575,7 +575,7 @@ private fun ShowWorkoutContent(
         var commentText by rememberSaveable { mutableStateOf(workout.comment ?: "") }
         AlertDialog(
             onDismissRequest = { showCommentDialog = false },
-            title = { Text(stringResource(R.string.enterComment)) },
+            title = { Text(stringResource(R.string.enterComment).uppercase()) },
             text = {
                 OutlinedTextField(
                     value = commentText,
@@ -600,7 +600,7 @@ private fun ShowWorkoutContent(
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text(stringResource(R.string.deleteWorkout)) },
+            title = { Text(stringResource(R.string.deleteWorkout).uppercase()) },
             text = { Text(stringResource(R.string.deleteWorkoutMessage)) },
             confirmButton = {
                 TextButton(onClick = {
@@ -620,7 +620,7 @@ private fun ShowWorkoutContent(
     if (showResumeDialog) {
         AlertDialog(
             onDismissRequest = { showResumeDialog = false },
-            title = { Text(stringResource(R.string.resumeWorkout)) },
+            title = { Text(stringResource(R.string.resumeWorkout).uppercase()) },
             text = { Text(stringResource(R.string.resumeWorkoutConfirmation)) },
             confirmButton = {
                 TextButton(onClick = {

@@ -290,7 +290,7 @@ private fun DurationPickerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.setDuration)) },
+        title = { Text(stringResource(R.string.setDuration).uppercase()) },
         text = {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

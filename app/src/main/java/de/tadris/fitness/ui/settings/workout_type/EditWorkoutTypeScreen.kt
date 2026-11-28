@@ -214,7 +214,7 @@ fun EditWorkoutTypeScreen(
     if (showDeleteConfirm) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
-            title = { Text(stringResource(R.string.deleteWorkoutType)) },
+            title = { Text(stringResource(R.string.deleteWorkoutType).uppercase()) },
             text = { Text(stringResource(R.string.deleteWorkoutTypeConfirmation)) },
             confirmButton = {
                 TextButton(onClick = {
@@ -352,7 +352,7 @@ private fun IconPickerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.workoutTypeEditIcon)) },
+        title = { Text(stringResource(R.string.workoutTypeEditIcon).uppercase()) },
         text = {
             LazyVerticalGrid(
                 columns = GridCells.Fixed(5),

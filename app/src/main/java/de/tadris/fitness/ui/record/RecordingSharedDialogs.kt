@@ -102,7 +102,7 @@ fun ActivityRecognitionPermissionDialog(vm: RecordingViewModel) {
     if (showActivityConsentDialog) {
         AlertDialog(
             onDismissRequest = { showActivityConsentDialog = false; vm.finish() },
-            title = { Text(stringResource(R.string.recordingPermissionNotGrantedTitle)) },
+            title = { Text(stringResource(R.string.recordingPermissionNotGrantedTitle).uppercase()) },
             text = { Text(stringResource(R.string.recordingActivityPermissionMessage)) },
             confirmButton = {
                 TextButton(onClick = {

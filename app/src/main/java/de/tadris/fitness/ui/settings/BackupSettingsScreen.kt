@@ -170,7 +170,7 @@ fun BackupSettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.preferencesBackupTitle)) },
+                title = { Text(stringResource(R.string.preferencesBackupTitle).uppercase()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(PhIcons.ArrowBack, contentDescription = null)
@@ -253,7 +253,7 @@ fun BackupSettingsScreen(
     if (showExportConfirmDialog) {
         AlertDialog(
             onDismissRequest = { showExportConfirmDialog = false },
-            title = { Text(stringResource(R.string.exportData)) },
+            title = { Text(stringResource(R.string.exportData).uppercase()) },
             text = { Text(stringResource(R.string.exportDataSummary)) },
             confirmButton = {
                 TextButton(onClick = {
@@ -274,7 +274,7 @@ fun BackupSettingsScreen(
     if (showImportChoiceDialog) {
         AlertDialog(
             onDismissRequest = { showImportChoiceDialog = false },
-            title = { Text(stringResource(R.string.importBackup)) },
+            title = { Text(stringResource(R.string.importBackup).uppercase()) },
             text = { Text(stringResource(R.string.replaceOrMergeMessage)) },
             confirmButton = {
                 TextButton(onClick = {
@@ -294,7 +294,7 @@ fun BackupSettingsScreen(
     if (showReplaceConfirmDialog) {
         AlertDialog(
             onDismissRequest = { showReplaceConfirmDialog = false },
-            title = { Text(stringResource(R.string.importBackup)) },
+            title = { Text(stringResource(R.string.importBackup).uppercase()) },
             text = { Text(stringResource(R.string.importBackupMessage)) },
             confirmButton = {
                 TextButton(onClick = {
@@ -333,7 +333,7 @@ fun BackupSettingsScreen(
     errorMessage?.let { msg ->
         AlertDialog(
             onDismissRequest = { errorMessage = null },
-            title = { Text(stringResource(R.string.error)) },
+            title = { Text(stringResource(R.string.error).uppercase()) },
             text = { Text(msg) },
             confirmButton = {
                 TextButton(onClick = { errorMessage = null }) {

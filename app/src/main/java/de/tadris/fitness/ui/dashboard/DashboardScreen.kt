@@ -135,7 +135,7 @@ fun DashboardScreen(
     if (workoutToDelete != null) {
         AlertDialog(
             onDismissRequest = { workoutToDelete = null },
-            title = { Text(stringResource(R.string.deleteWorkout)) },
+            title = { Text(stringResource(R.string.deleteWorkout).uppercase()) },
             text = { Text(stringResource(R.string.deleteWorkoutMessage)) },
             confirmButton = {
                 TextButton(onClick = {

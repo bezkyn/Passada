@@ -32,7 +32,7 @@ internal fun FirstStartDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.setPreferencesTitle)) },
+        title = { Text(stringResource(R.string.setPreferencesTitle).uppercase()) },
         text = { Text(stringResource(R.string.setPreferencesMessage)) },
         confirmButton = {
             TextButton(onClick = onSettings) {

@@ -62,7 +62,7 @@ fun StatisticsScreen(onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.statistics)) },
+                title = { Text(stringResource(R.string.statistics).uppercase()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(

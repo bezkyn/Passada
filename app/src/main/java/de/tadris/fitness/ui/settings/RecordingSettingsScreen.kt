@@ -103,7 +103,7 @@ fun RecordingSettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.preferencesRecordingTitle)) },
+                title = { Text(stringResource(R.string.preferencesRecordingTitle).uppercase()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(PhIcons.ArrowBack, contentDescription = null)
@@ -231,7 +231,7 @@ private fun AutoTimeoutPickerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.pref_auto_timeout_title)) },
+        title = { Text(stringResource(R.string.pref_auto_timeout_title).uppercase()) },
         text = {
             Column {
                 Text(
@@ -273,7 +273,7 @@ private fun AveragedSpeedDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.preferenceCurrentSpeedTime)) },
+        title = { Text(stringResource(R.string.preferenceCurrentSpeedTime).uppercase()) },
         text = {
             Column {
                 Row(

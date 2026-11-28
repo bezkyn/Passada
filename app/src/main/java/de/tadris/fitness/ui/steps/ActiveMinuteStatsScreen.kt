@@ -49,7 +49,7 @@ fun ActiveMinuteStatsScreen(onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.activeMinuteStatistics)) },
+                title = { Text(stringResource(R.string.activeMinuteStatistics).uppercase()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
