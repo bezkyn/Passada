@@ -67,7 +67,7 @@ fun StatisticsScreen(onBack: () -> Unit) {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = PhIcons.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = androidx.compose.ui.res.stringResource(de.tadris.fitness.R.string.actionBack)
                         )
                     }
                 }

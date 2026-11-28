@@ -69,7 +69,7 @@ class ImportViewModel(application: Application) : AndroidViewModel(application) 
                 _uiState.value = ImportUiState.Done(1)
             } catch (e: Exception) {
                 _uiState.value =
-                    ImportUiState.Error(e.localizedMessage ?: e.message ?: "Unknown error")
+                    ImportUiState.Error(e.localizedMessage ?: e.message ?: getApplication<android.app.Application>().getString(de.tadris.fitness.R.string.unknown_error))
             }
         }
     }
@@ -96,7 +96,7 @@ class ImportViewModel(application: Application) : AndroidViewModel(application) 
                 _uiState.value = ImportUiState.Done(imported)
             } catch (e: Exception) {
                 _uiState.value =
-                    ImportUiState.Error(e.localizedMessage ?: e.message ?: "Unknown error")
+                    ImportUiState.Error(e.localizedMessage ?: e.message ?: getApplication<android.app.Application>().getString(de.tadris.fitness.R.string.unknown_error))
             }
         }
     }

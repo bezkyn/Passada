@@ -280,6 +280,20 @@ private fun ShowWorkoutContent(
         val pcD = de.tadris.fitness.ui.theme.PassadaTheme.colors
         var showMore by rememberSaveable { mutableStateOf(false) }
         val splits = androidx.compose.runtime.remember(data.samples) { computeSplits(data.samples) }
+        // Passos: contados pelo pedômetro no horário da atividade; senão, estimados pela distância
+        val stepsInfo by androidx.compose.runtime.produceState<Pair<Int, Boolean>?>(null, workout.id) {
+            val typeId = workout.workoutTypeId
+            val onFoot = typeId in setOf("walking", "running", "hiking", "treadmill") || type.title.contains("walk", true)
+            if (!onFoot) { value = null; return@produceState }
+            val inst = de.tadris.fitness.Instance.getInstance(context)
+            val counted = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching { inst.db.stepDao().getStepsBetween(workout.start, workout.end) }.getOrDefault(0)
+            }
+            value = if (counted > 0) counted to false else {
+                val stepLen = inst.userPreferences.measurements.stepLength.toDouble()
+                if (workout.distance > 0 && stepLen > 0.2) (workout.distance / stepLen).toInt() to true else null
+            }
+        }
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -351,6 +365,10 @@ private fun ShowWorkoutContent(
                         add(Triple(R.drawable.ph_gauge, pc.speed, stringResource(R.string.avgSpeedInMotion) to distanceUnitUtils.getSpeed(workout.averageSpeedActive)))
                     }
                     add(Triple(R.drawable.ph_fire, pc.energy, stringResource(R.string.workoutBurnedEnergy) to energyUnitUtils.getEnergy(workout.energy)))
+                    stepsInfo?.let { info ->
+                        val label = stringResource(R.string.steps_label) + if (info.second) " · " + stringResource(R.string.estimated) else ""
+                        add(Triple(R.drawable.ph_steps_duo, pc.limeText, label to java.text.NumberFormat.getIntegerInstance().format(info.first)))
+                    }
                     if (data.hasRouteData) {
                         add(Triple(R.drawable.ph_mountains, pc.altitude, stringResource(R.string.workoutAscent) to distanceUnitUtils.getElevation(calculatedValues.ascent.roundToInt())))
                     }

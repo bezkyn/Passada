@@ -52,6 +52,10 @@ interface StepDao {
     @Query("SELECT COALESCE(SUM(activeMinutes), 0) FROM step_sample WHERE windowStart >= :dayStart AND windowStart < :dayEnd")
     fun getTodayActiveMinutesFlow(dayStart: Long, dayEnd: Long): Flow<Int>
 
+    /** Passada: passos registrados pelo pedômetro num intervalo (para mostrar na atividade). */
+    @Query("SELECT COALESCE(SUM(steps), 0) FROM step_sample WHERE windowStart >= :from AND windowStart < :to")
+    fun getStepsBetween(from: Long, to: Long): Int
+
     @Query("SELECT COUNT(*) FROM step_sample")
     fun countStepSamples(): Long
 

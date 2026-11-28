@@ -94,7 +94,7 @@ class ShareWorkoutViewModel(
                         )
                     )
                 } catch (e: Exception) {
-                    ShareWorkoutUiState.Error(e.message ?: "Unknown error")
+                    ShareWorkoutUiState.Error(e.message ?: getApplication<android.app.Application>().getString(de.tadris.fitness.R.string.unknown_error))
                 }
             }
         }
