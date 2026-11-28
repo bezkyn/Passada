@@ -201,3 +201,7 @@ for the geoids.csv:
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
+<https://fontawesome.com>
+
+    Font Awesome Free by Fonticons, Inc. Icons licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+    Changes in Passada: the activity-type icons (res/drawable/act_*.xml) were slanted 10 degrees and given speed streaks.

@@ -107,4 +107,5 @@
     <string name="cd_select_property">Escolher dado</string>
     <string name="debug_row_counts">Contagem de linhas</string>
     <string name="unknown_error">Erro desconhecido</string>
+    <string name="about_third_party">Fontes Barlow e Barlow Condensed (SIL OFL 1.1) · Ícones Phosphor (MIT) · Ícones de atividade adaptados do Font Awesome Free, da Fonticons, Inc. (CC BY 4.0), inclinados e com rastros de velocidade</string>
 </resources>
