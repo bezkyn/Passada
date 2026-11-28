@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.workout.show
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -127,7 +129,7 @@ private fun DiagramPanel(
                 .padding(horizontal = 8.dp, vertical = 4.dp),
         ) {
             Icon(
-                Icons.Default.Edit,
+                PhIcons.Edit,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -18,7 +18,7 @@
   ~     along with this program.  If not, see <http://www.gnu.org/licenses/>.
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="gps">GPS</string>
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">Passada</string>
     <string name="resumeWorkoutConfirmation">Pokračovat v tomto cvičení? Bude přidána pauza od okamžiku zastavení cvičení.</string>
     <string name="prefShowOnLockScreenSummary">Zobrazit obrazovku nahrávání, i když je zařízení zamčené</string>
     <string name="prefShowOnLockScreenTitle">Zobrazit na zamykací obrazovce</string>
@@ -357,7 +357,7 @@
     <string name="actionImportMultiple">Importovat více</string>
     <string name="actionImport">Importovat</string>
     <string name="importWorkoutMultipleQuestion">Chcete importovat jeden nebo více souborů GPX?</string>
-    <string name="recordingPermissionNotGrantedMessage">FitoTrack vyžaduje povolení k přístupu k vaší poloze, aby mohl sledovat váš pohyb během cvičení. FitoTrack také během záznamu sbírá údaje o vaší poloze, když je aplikace na pozadí nebo když je obrazovka vypnutá. Údaje o poloze vždy zůstávají na vašem zařízení, pokud výslovně neudělíte souhlas s jejich sdílením.</string>
+    <string name="recordingPermissionNotGrantedMessage">Passada vyžaduje povolení k přístupu k vaší poloze, aby mohl sledovat váš pohyb během cvičení. Passada také během záznamu sbírá údaje o vaší poloze, když je aplikace na pozadí nebo když je obrazovka vypnutá. Údaje o poloze vždy zůstávají na vašem zařízení, pokud výslovně neudělíte souhlas s jejich sdílením.</string>
     <string name="workoutTypeAll">Vše</string>
     <string name="workoutRecordingTypeGps">Cvičení s GPS</string>
     <string name="workoutRecordingTypeIndoor">Cvičení uvnitř</string>
@@ -403,7 +403,7 @@
     <string name="workoutTypeSwimming">Plavání</string>
     <string name="workoutCount">Počet cvičení</string>
     <string name="editWorkoutStartEnd">Upravit začátek/konec</string>
-    <string name="recordingActivityPermissionMessage">FitoTrack potřebuje povolení ke sledování vaší fyzické aktivity, aby mohl zaznamenávat cvičení v interiéru.</string>
+    <string name="recordingActivityPermissionMessage">Passada potřebuje povolení ke sledování vaší fyzické aktivity, aby mohl zaznamenávat cvičení v interiéru.</string>
     <string name="runningMigrations">Probíhající migrace</string>
     <string name="moveEndOfWorkout">Uříznutí konce</string>
     <string name="fileNotFound">Soubor nenalezen</string>
@@ -567,7 +567,7 @@
     <string name="zoom_out">Oddálit</string>
     <string name="ignore">Ignorovat</string>
     <string name="localNetworkPermissionTitle">Přístup k místní síti</string>
-    <string name="localNetworkPermissionMessage">Pokud zadaná adresa URL odkazuje na místní počítač ve vaší síti, bude FitoTrack potřebovat oprávnění od systému Android k přístupu k němu. Pokud je adresa veřejně dostupná na internetu, můžete toto ignorovat.</string>
+    <string name="localNetworkPermissionMessage">Pokud zadaná adresa URL odkazuje na místní počítač ve vaší síti, bude Passada potřebovat oprávnění od systému Android k přístupu k němu. Pokud je adresa veřejně dostupná na internetu, můžete toto ignorovat.</string>
     <string name="localNetworkPermissionDeniedMessage">Přístup k místní síti byl trvale zamítnut. Pro jeho udělení otevřete nastavení aplikace.</string>
     <string name="openSettings">Otevřít nastavení</string>
     <string name="pref_use_system_colors">Dynamické barvy (Material You)</string>

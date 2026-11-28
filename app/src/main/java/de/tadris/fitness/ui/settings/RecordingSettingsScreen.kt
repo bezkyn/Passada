@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.settings
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -104,7 +106,7 @@ fun RecordingSettingsScreen(
                 title = { Text(stringResource(R.string.preferencesRecordingTitle)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(PhIcons.ArrowBack, contentDescription = null)
                     }
                 },
             )

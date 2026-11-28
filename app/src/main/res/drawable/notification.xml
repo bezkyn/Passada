@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Passada: símbolo "três passadas" (a última, em lima, é o recorde). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M1.47,20.37 L5.79,20.37 L8.22,11.73 L3.90,11.73 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M7.41,20.37 L11.73,20.37 L15.51,7.41 L11.19,7.41 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M13.35,20.37 L17.67,20.37 L22.53,3.63 L18.21,3.63 Z" />
+</vector>

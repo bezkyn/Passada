@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.statistics
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -64,7 +66,7 @@ fun StatisticsScreen(onBack: () -> Unit) {
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = PhIcons.ArrowBack,
                             contentDescription = "Back"
                         )
                     }

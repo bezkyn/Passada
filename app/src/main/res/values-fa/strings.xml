@@ -273,8 +273,8 @@
     <string name="aboutReportBug">گزارش مشکل</string>
     <string name="aboutLinks">لینک ها</string>
     <string name="aboutAuthor">نویسنده</string>
-    <string name="recordingPermissionNotGrantedMessage">FitoTrack برای ردیابی حرکت شما در طول تمرین به مجوز مکان نیاز دارد. FitoTrack همچنین زمانی که برنامه در پس‌زمینه است یا صفحه نمایش خاموش است، داده‌های مکان را برای ضبط تمرینات شما جمع‌آوری می‌کند. داده‌های مکان همیشه بدون رضایت واضح شما برای اشتراک‌گذاری آن‌ها در تلفن شما باقی می‌ماند.</string>
-    <string name="recordingActivityPermissionMessage">FitoTrack برای ردیابی فعالیت بدنی شما برای ضبط تمرینات خانگی به مجوز نیاز دارد.</string>
+    <string name="recordingPermissionNotGrantedMessage">Passada برای ردیابی حرکت شما در طول تمرین به مجوز مکان نیاز دارد. Passada همچنین زمانی که برنامه در پس‌زمینه است یا صفحه نمایش خاموش است، داده‌های مکان را برای ضبط تمرینات شما جمع‌آوری می‌کند. داده‌های مکان همیشه بدون رضایت واضح شما برای اشتراک‌گذاری آن‌ها در تلفن شما باقی می‌ماند.</string>
+    <string name="recordingActivityPermissionMessage">Passada برای ردیابی فعالیت بدنی شما برای ضبط تمرینات خانگی به مجوز نیاز دارد.</string>
     <string name="actionGrant">اجازه دادن</string>
     <string name="heartRateNotAvailable">میزان ضربان قلب در دسترس نیست.</string>
     <string name="resumeWorkout">ادامه تمرین</string>
@@ -313,7 +313,7 @@
     <string name="rainbow_warrior">جنگجوی رنگین کمان</string>
     <string name="bright_night">شب روشن</string>
     <string name="exportIntervalTitle">بازه زمانی پشتیبان‌گیری</string>
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">Passada</string>
     <string name="stop">توقف</string>
     <string name="error">خطا</string>
     <string name="delete">حذف</string>

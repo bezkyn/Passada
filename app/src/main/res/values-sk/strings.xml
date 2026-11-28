@@ -252,7 +252,7 @@
         <item quantity="few">%d satelity</item>
         <item quantity="other">%d satelity</item>
     </plurals>
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">Passada</string>
     <string name="stop">Ukončit</string>
     <string name="backup">Záloha</string>
     <string name="timeMinuteSingular">Minúta</string>
@@ -308,7 +308,7 @@
     <string name="min">Min</string>
     <string name="avg">Priem.</string>
     <string name="aboutUnlistedContributors">Ďakujeme všetkým prispievateľom, ktorí pomohli s prekladom a rozšírením FitoTrack!</string>
-    <string name="recordingPermissionNotGrantedMessage">FitoTrack vyžaduje povolenie prístupu ku vašej polohe aby mohol sledovať váš pohyb počas tréningu. FitoTrack taktiež môže zbierať údaje o vašej polohe pri behu aplikácie na pozadí alebo keď je obrazovka vypnutá počas záznamu vášho cvičenia. Údaje o polohe ostávajú vždy na vašom zariadení, pokiaľ neudelíte súhlas na zdieľanie.</string>
+    <string name="recordingPermissionNotGrantedMessage">Passada vyžaduje povolenie prístupu ku vašej polohe aby mohol sledovať váš pohyb počas tréningu. Passada taktiež môže zbierať údaje o vašej polohe pri behu aplikácie na pozadí alebo keď je obrazovka vypnutá počas záznamu vášho cvičenia. Údaje o polohe ostávajú vždy na vašom zariadení, pokiaľ neudelíte súhlas na zdieľanie.</string>
     <string name="recordingStateIdle">Nečinný</string>
     <string name="recordingStatePaused">Pozastavené</string>
     <string name="importMultipleGpxFiles">Import viacerých súborov GPX</string>
@@ -325,7 +325,7 @@
     <string name="aboutChangelog">Zoznam zmien</string>
     <string name="aboutOpenSourceLibraries">Open source knižnice</string>
     <string name="editDisplayedInformationHint">Pokiaľ cvičenie nezačalo, môžete upraviť zobrazené hodnoty kliknutím na jedno zo štyroch polí.</string>
-    <string name="recordingActivityPermissionMessage">FitoTrack potrebuje povolenie ku sledovaniu vašej fyzickej aktivity, aby mohol zaznamenávať cvičenie v interiéri.</string>
+    <string name="recordingActivityPermissionMessage">Passada potrebuje povolenie ku sledovaniu vašej fyzickej aktivity, aby mohol zaznamenávať cvičenie v interiéri.</string>
     <string name="pref_render_theme_style">Štýl vykreslovania</string>
     <string name="dialog_nfc_disabled_title">Funkcia NFC je aktuálne vypnutá</string>
     <string name="announcementSuppressDuringCall">Potlačiť počas hovoru</string>

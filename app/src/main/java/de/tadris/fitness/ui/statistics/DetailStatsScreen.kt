@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.statistics
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.view.MotionEvent
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -100,7 +102,7 @@ fun DetailStatsScreen(
                 title = { Text(title) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(PhIcons.ArrowBack, contentDescription = "Back")
                     }
                 }
             )

@@ -177,7 +177,7 @@
     <string name="exporting">Exporterar</string>
     <string name="delete">Ta bort</string>
     <string name="stop">Stopp</string>
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">Passada</string>
     <string name="pref_auto_start_mode_title">Auto-start-läge</string>
     <string name="editWorkoutType">Redigera träningsform</string>
     <string name="customWorkoutTypesTitle">Egna träningsformer</string>
@@ -397,8 +397,8 @@
     <string name="intervalAutoStartModeTraining">Läge för auto-start av träningspass</string>
     <string name="announcementCountdown">Funktioner för auto-start (nedräkning, tillstånd, etc.)</string>
     <string name="preferenceCategoryVoiceFeedback">Röståterkoppling</string>
-    <string name="recordingActivityPermissionMessage">FitoTrack behöver behörighet att mäta din fysiska aktivitet för att kunna spara träningspass inomhus.</string>
-    <string name="recordingPermissionNotGrantedMessage">FitoTrack behöver tillgång till enhetens plats för att spåra din förflyttning under dina träningspass. FitoTrack samlar också in platsdata medan appen är i bakgrunden eller skärmen är avstängd, för att spela in dina träningspass. Platsdatan stannar alltid i din telefon så länge du inte ger ditt uttryckliga tillstånd att dela den.</string>
+    <string name="recordingActivityPermissionMessage">Passada behöver behörighet att mäta din fysiska aktivitet för att kunna spara träningspass inomhus.</string>
+    <string name="recordingPermissionNotGrantedMessage">Passada behöver tillgång till enhetens plats för att spåra din förflyttning under dina träningspass. Passada samlar också in platsdata medan appen är i bakgrunden eller skärmen är avstängd, för att spela in dina träningspass. Platsdatan stannar alltid i din telefon så länge du inte ger ditt uttryckliga tillstånd att dela den.</string>
     <string name="manageIntervalsSummary">Redigera de intervallset du kommer att kunna använda under träningspass med hjälp av röståterkoppling.</string>
     <string name="importBackupMessage">Säkerhetskopiera din nuvarande data nu om du vill behålla den. Ska tidigare säkerhetskopia återställas nu\?</string>
     <plurals name="workoutJump">

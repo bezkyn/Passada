@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.settings.workout_type
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.RadioButton
@@ -236,13 +238,13 @@ fun EditWorkoutTypeScreen(
                 title = { Text(stringResource(if (isNewType) R.string.addWorkoutType else R.string.editWorkoutType)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(PhIcons.ArrowBack, contentDescription = null)
                     }
                 },
                 actions = {
                     if (!isNewType) {
                         IconButton(onClick = { showDeleteConfirm = true }) {
-                            Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.deleteWorkoutType))
+                            Icon(PhIcons.Delete, contentDescription = stringResource(R.string.deleteWorkoutType))
                         }
                     }
                     IconButton(onClick = { save() }) {

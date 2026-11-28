@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.settings
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -143,7 +145,7 @@ fun VoiceAnnouncementsSettingsScreen(onBack: () -> Unit) {
                 title = { Text(stringResource(R.string.voiceAnnouncementsTitle)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(PhIcons.ArrowBack, contentDescription = null)
                     }
                 },
             )

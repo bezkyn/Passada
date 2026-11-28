@@ -45,7 +45,7 @@
     <string name="workoutDate">Дата</string>
     <string name="exporting">Експортування</string>
     <string name="locationData">Дані розташування</string>
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">Passada</string>
     <string name="errorEnterValidNumber">Введіть коректне число</string>
     <string name="errorWorkoutAddFuture">Тренування не може бути в майбутньому</string>
     <string name="pref_announcements_content">Вміст сповіщень</string>
@@ -331,7 +331,7 @@
     <string name="unitFootSingular">Фут</string>
     <string name="recordingPermissionNotGrantedTitle">Дозволи не надані</string>
     <string name="noWorkoutStarted">Тренування не розпочато</string>
-    <string name="recordingPermissionNotGrantedMessage">FitoTrack потребує дозволу на визначення місцезнаходження, щоб відстежувати ваші переміщення під час тренування. FitoTrack також збирає дані про місцезнаходження, коли додаток працює у фоновому режимі або екран вимкнено, щоб записувати ваші тренування. Дані про місцезнаходження завжди залишаються на вашому телефоні без вашої чіткої згоди ділитися ними.</string>
+    <string name="recordingPermissionNotGrantedMessage">Passada потребує дозволу на визначення місцезнаходження, щоб відстежувати ваші переміщення під час тренування. Passada також збирає дані про місцезнаходження, коли додаток працює у фоновому режимі або екран вимкнено, щоб записувати ваші тренування. Дані про місцезнаходження завжди залишаються на вашому телефоні без вашої чіткої згоди ділитися ними.</string>
     <string name="workoutTypeAll">Усі</string>
     <string name="type">Тип</string>
     <string name="enterWorkout">Введіть тренування</string>
@@ -340,7 +340,7 @@
     <string name="enable">Увімкнути</string>
     <string name="enterComment">Введіть коментар</string>
     <string name="trackerRunning">Відстеження запущено</string>
-    <string name="recordingActivityPermissionMessage">FitoTrack потребує дозволу на відстеження вашої фізичної активності, щоб записувати тренування у приміщенні.</string>
+    <string name="recordingActivityPermissionMessage">Passada потребує дозволу на відстеження вашої фізичної активності, щоб записувати тренування у приміщенні.</string>
     <string name="heartRateNotAvailable">Пульс наразі недоступний.</string>
     <string name="actionGrant">Дозволити</string>
     <string name="stopRecordingQuestion">Зупинити запис\?</string>
@@ -577,7 +577,7 @@
     <string name="recording_status_gps_searching">Пошук GPS…</string>
     <string name="ignore">Ігнорувати</string>
     <string name="localNetworkPermissionTitle">Доступ до локальної мережі</string>
-    <string name="localNetworkPermissionMessage">Якщо введена URL-адреса вказує на локальний комп’ютер у вашій мережі, FitoTrack потребує дозволу від Android для доступу до нього. Якщо URL-адреса загальнодоступна в Інтернеті, ви можете це ігнорувати.</string>
+    <string name="localNetworkPermissionMessage">Якщо введена URL-адреса вказує на локальний комп’ютер у вашій мережі, Passada потребує дозволу від Android для доступу до нього. Якщо URL-адреса загальнодоступна в Інтернеті, ви можете це ігнорувати.</string>
     <string name="localNetworkPermissionDeniedMessage">Доступ до локальної мережі було назавжди заборонено. Щоб надати його, відкрийте налаштування програми.</string>
     <string name="openSettings">Відкрити налаштування</string>
     <string name="recording_waiting_gps_start_anyway">Сигнал GPS недостатній — все одно розпочати?</string>

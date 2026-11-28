@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.workout.show
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.annotation.SuppressLint
 import android.graphics.Color
 import androidx.compose.foundation.layout.Box
@@ -223,7 +225,7 @@ private fun EditWorkoutStartEndContent(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            Icons.AutoMirrored.Default.ArrowBack,
+                            PhIcons.ArrowBack,
                             contentDescription = stringResource(R.string.actionBack),
                         )
                     }

@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.map
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.annotation.SuppressLint
 import android.app.Application
 import androidx.compose.foundation.layout.Box
@@ -168,7 +170,7 @@ private fun WorkoutMapContent(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            PhIcons.ArrowBack,
                             stringResource(R.string.actionBack)
                         )
                     }
@@ -176,7 +178,7 @@ private fun WorkoutMapContent(
                 actions = {
                     Box {
                         IconButton(onClick = { showColoringMenu = true }) {
-                            Icon(Icons.Default.MoreVert, stringResource(R.string.selectColoring))
+                            Icon(PhIcons.MoreVert, stringResource(R.string.selectColoring))
                         }
                         DropdownMenu(
                             expanded = showColoringMenu,

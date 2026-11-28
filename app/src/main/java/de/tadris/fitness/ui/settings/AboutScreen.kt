@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.settings
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.Image
@@ -78,7 +80,7 @@ fun AboutScreen(
                 title = { Text(stringResource(R.string.aboutTitle)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(PhIcons.ArrowBack, contentDescription = null)
                     }
                 },
             )

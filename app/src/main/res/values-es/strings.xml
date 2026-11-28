@@ -17,7 +17,7 @@
   ~     You should have received a copy of the GNU General Public License
   ~     along with this program.  If not, see <http://www.gnu.org/licenses/>.
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">Passada</string>
     <string name="stop">Detener</string>
     <string name="delete">Borrar</string>
     <string name="exporting">Exportar</string>
@@ -373,7 +373,7 @@
     <string name="overwriteMapConfirmation">¿Sobrescribir el archivo de mapa existente \\\"%s\\\"\?</string>
     <string name="downloadMapsSpecifyDirectory">Por favor, primero especifique un directorio para mapas sin conexión</string>
     <string name="downloadMapsTitle">Descargar mapas</string>
-    <string name="recordingPermissionNotGrantedMessage">FitoTrack necesita permiso de ubicación para rastrear su movimiento durante su entrenamiento. FitoTrack también recopila datos de ubicación mientras la aplicación está en segundo plano o la pantalla está apagada para registrar sus entrenamientos. Los datos de ubicación siempre permanecen en su teléfono sin su claro consentimiento para compartirlos.</string>
+    <string name="recordingPermissionNotGrantedMessage">Passada necesita permiso de ubicación para rastrear su movimiento durante su entrenamiento. Passada también recopila datos de ubicación mientras la aplicación está en segundo plano o la pantalla está apagada para registrar sus entrenamientos. Los datos de ubicación siempre permanecen en su teléfono sin su claro consentimiento para compartirlos.</string>
     <string name="workoutTypeAll">Todos</string>
     <string name="invalidNumberFormat">Formato de número inválido.</string>
     <string name="pref_announcements_pace_control_title">Advertencias de ritmo</string>
@@ -426,7 +426,7 @@
     <string name="workoutTypeRopeSkipping">Saltar a la cuerda</string>
     <string name="workoutTypePushUps">Flexiones</string>
     <string name="currentTimeStructure">%s %s</string>
-    <string name="recordingActivityPermissionMessage">FitoTrack necesita permisos para rastrear su actividad física para registrar entrenamientos en interiores.</string>
+    <string name="recordingActivityPermissionMessage">Passada necesita permisos para rastrear su actividad física para registrar entrenamientos en interiores.</string>
     <plurals name="importedWorkouts">
         <item quantity="one">Un entrenamiento importado</item>
         <item quantity="many">%d entrenamientos importados</item>

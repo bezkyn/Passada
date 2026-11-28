@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.settings.interval
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -83,19 +85,19 @@ fun EditIntervalSetScreen(
                 title = { Text(intervalSet?.name ?: "") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(PhIcons.ArrowBack, contentDescription = null)
                     }
                 },
                 actions = {
                     IconButton(onClick = { showDeleteSetDialog = true }) {
-                        Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.deleteIntervalSet))
+                        Icon(PhIcons.Delete, contentDescription = stringResource(R.string.deleteIntervalSet))
                     }
                 },
             )
         },
         floatingActionButton = {
             FloatingActionButton(onClick = { showAddDialog = true }) {
-                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_interval))
+                Icon(PhIcons.Add, contentDescription = stringResource(R.string.add_interval))
             }
         },
     ) { padding ->
@@ -120,7 +122,7 @@ fun EditIntervalSetScreen(
                             dao.deleteInterval(interval)
                             refresh()
                         }) {
-                            Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.delete))
+                            Icon(PhIcons.Delete, contentDescription = stringResource(R.string.delete))
                         }
                     },
                     modifier = Modifier.clickable { editingInterval = interval },

@@ -42,7 +42,7 @@
     <string name="exporting">Mengekspor</string>
     <string name="delete">Hapus</string>
     <string name="stop">Berhenti</string>
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">Passada</string>
     <plurals name="workoutJump">
         <item quantity="other">Melompat</item>
     </plurals>
@@ -326,8 +326,8 @@
     <string name="editDisplayedInformation">Ubah informasi yang ditampilkan</string>
     <string name="editDisplayedInformationHint">Sebelum latihan dimulai, Anda dapat mengedit nilai yang ditampilkan dengan mengetuk salah satu dari empat bidang</string>
     <string name="noWorkoutStarted">Belum Ada Workout Dimulai</string>
-    <string name="recordingPermissionNotGrantedMessage">FitoTrack memerlukan izin lokasi untuk melacak pergerakan Anda selama workout. FitoTrack juga mengumpulkan data lokasi saat aplikasi berjalan di latar belakang atau layar dimatikan untuk merekam workout Anda. Data lokasi selalu tetap berada di ponsel Anda tanpa persetujuan tegas dari Anda untuk membagikannya.</string>
-    <string name="recordingActivityPermissionMessage">FitoTrack memerlukan izin untuk melacak aktivitas fisik Anda guna merekam workout dalam ruangan.</string>
+    <string name="recordingPermissionNotGrantedMessage">Passada memerlukan izin lokasi untuk melacak pergerakan Anda selama workout. Passada juga mengumpulkan data lokasi saat aplikasi berjalan di latar belakang atau layar dimatikan untuk merekam workout Anda. Data lokasi selalu tetap berada di ponsel Anda tanpa persetujuan tegas dari Anda untuk membagikannya.</string>
+    <string name="recordingActivityPermissionMessage">Passada memerlukan izin untuk melacak aktivitas fisik Anda guna merekam workout dalam ruangan.</string>
     <string name="actionGrant">Berikan</string>
     <string name="speechConfigNoSpeech">Tidak ada pengumuman</string>
     <string name="recordingStateIdle">Diam</string>
@@ -544,7 +544,7 @@
     <string name="recording_status_gps_searching">Mencari GPS…</string>
     <string name="ignore">Abaikan</string>
     <string name="localNetworkPermissionTitle">Akses jaringan lokal</string>
-    <string name="localNetworkPermissionMessage">Jika URL yang dimasukkan mengarah ke komputer lokal di jaringan Anda, FitoTrack memerlukan izin dari Android untuk mengaksesnya. Jika URL tersebut tersedia secara publik di internet, Anda dapat mengabaikannya.</string>
+    <string name="localNetworkPermissionMessage">Jika URL yang dimasukkan mengarah ke komputer lokal di jaringan Anda, Passada memerlukan izin dari Android untuk mengaksesnya. Jika URL tersebut tersedia secara publik di internet, Anda dapat mengabaikannya.</string>
     <string name="localNetworkPermissionDeniedMessage">Akses jaringan lokal telah ditolak secara permanen. Untuk memberikannya, buka pengaturan aplikasi.</string>
     <string name="openSettings">Buka pengaturan</string>
     <string name="recording_waiting_gps_start_anyway">Menunggu GPS terkunci — mulai tetap?</string>

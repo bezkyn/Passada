@@ -17,7 +17,7 @@
   ~     You should have received a copy of the GNU General Public License
   ~     along with this program.  If not, see <http://www.gnu.org/licenses/>.
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">Passada</string>
     <string name="stop">Arrêter</string>
     <string name="delete">Supprimer</string>
     <string name="exporting">Exportation</string>
@@ -332,7 +332,7 @@
     <string name="actionDownloadMap">Télécharger la carte</string>
     <string name="downloadMapsSpecifyDirectory">Veuillez d\'abord spécifier un répertoire pour les cartes hors ligne</string>
     <string name="downloadMapsTitle">Télécharger des cartes</string>
-    <string name="recordingPermissionNotGrantedMessage">FitoTrack a besoin d\'une autorisation de localisation pour suivre vos mouvements pendant votre entraînement. FitoTrack collecte également des données de localisation lorsque l\'application est en arrière-plan ou que l\'écran est éteint pour enregistrer vos entraînements. Les données de localisation restent toujours sur votre téléphone sans votre consentement clair pour les partager.</string>
+    <string name="recordingPermissionNotGrantedMessage">Passada a besoin d\'une autorisation de localisation pour suivre vos mouvements pendant votre entraînement. Passada collecte également des données de localisation lorsque l\'application est en arrière-plan ou que l\'écran est éteint pour enregistrer vos entraînements. Les données de localisation restent toujours sur votre téléphone sans votre consentement clair pour les partager.</string>
     <string name="workoutAutoStartAborted">Démarrage automatique annulé</string>
     <string name="invalidNumberFormat">Format de numéro non valide.</string>
     <string name="pref_announcements_pace_control_title">Avertissements de cadence</string>
@@ -416,7 +416,7 @@
     <string name="preferenceCategoryRenderThemeCategories">Catégories</string>
     <string name="pref_render_theme_style">Style de rendu</string>
     <string name="pref_map_directory">Répertoire de cartes hors-ligne</string>
-    <string name="recordingActivityPermissionMessage">FitoTrack requiers la permission d\'enregistrer votre activité physique pour enregistrer des enregistrements intérieurs.</string>
+    <string name="recordingActivityPermissionMessage">Passada requiers la permission d\'enregistrer votre activité physique pour enregistrer des enregistrements intérieurs.</string>
     <string name="currentTimeStructure">%s heures %s</string>
     <string name="unitHertzLong">Hertz</string>
     <string name="preferenceFirstDayOfWeek">Début de la semaine</string>

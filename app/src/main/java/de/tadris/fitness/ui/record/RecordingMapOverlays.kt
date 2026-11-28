@@ -18,6 +18,8 @@
  */
 package de.tadris.fitness.ui.record
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -66,7 +68,7 @@ fun RecordingTopOverlay(
             onClick = onBack,
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                imageVector = PhIcons.ArrowBack,
                 contentDescription = null,
             )
         }

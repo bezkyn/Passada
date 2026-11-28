@@ -1,231 +1,166 @@
+/*
+ * Copyright (c) 2026 Jannis Scheibe <jannis@tadris.de>
+ * Copyright (c) 2026 Passada contributors
+ *
+ * This file is part of Passada, a fork of FitoTrack.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ *     it under the terms of the GNU General Public License as published by
+ *     the Free Software Foundation, either version 3 of the License, or
+ *     (at your option) any later version.
+ *
+ *     This program is distributed in the hope that it will be useful,
+ *     but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *     GNU General Public License for more details.
+ *
+ *     You should have received a copy of the GNU General Public License
+ *     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
 package de.tadris.fitness.ui.theme
 
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
-val primaryLight = Color(0xFFFB8C00)
-val onPrimaryLight = Color(0xFFFFFFFF)
-val primaryContainerLight = Color(0xFFFFDCC2)
-val onPrimaryContainerLight = Color(0xFF6B3A05)
-val secondaryLight = Color(0xFF745944)
-val onSecondaryLight = Color(0xFFFFFFFF)
-val secondaryContainerLight = Color(0xFFFFDCC2)
-val onSecondaryContainerLight = Color(0xFF5A422E)
-val tertiaryLight = Color(0xFF5B6237)
-val onTertiaryLight = Color(0xFFFFFFFF)
-val tertiaryContainerLight = Color(0xFFE0E7B1)
-val onTertiaryContainerLight = Color(0xFF444A22)
-val errorLight = Color(0xFFBA1A1A)
-val onErrorLight = Color(0xFFFFFFFF)
-val errorContainerLight = Color(0xFFFFDAD6)
-val onErrorContainerLight = Color(0xFF93000A)
-val backgroundLight = Color(0xFFFFF8F5)
-val onBackgroundLight = Color(0xFF221A14)
-val surfaceLight = Color(0xFFFFF8F5)
-val onSurfaceLight = Color(0xFF221A14)
-val surfaceVariantLight = Color(0xFFF3DFD1)
-val onSurfaceVariantLight = Color(0xFF51443B)
-val outlineLight = Color(0xFF847469)
-val outlineVariantLight = Color(0xFFD6C3B6)
-val scrimLight = Color(0xFF000000)
-val inverseSurfaceLight = Color(0xFF382F28)
-val inverseOnSurfaceLight = Color(0xFFFEEEE4)
-val inversePrimaryLight = Color(0xFFFFB77B)
-val surfaceDimLight = Color(0xFFE7D7CD)
-val surfaceBrightLight = Color(0xFFFFF8F5)
-val surfaceContainerLowestLight = Color(0xFFFFFFFF)
-val surfaceContainerLowLight = Color(0xFFFFF1E8)
-val surfaceContainerLight = Color(0xFFFBEBE1)
-val surfaceContainerHighLight = Color(0xFFF5E5DB)
-val surfaceContainerHighestLight = Color(0xFFEFE0D6)
+/** Cores fixas da marca Passada (identidade "Pulso"). */
+object Brand {
+    val Coral = Color(0xFFFF4B3E)
+    val Lime = Color(0xFFC6F432)
+    val Ink = Color(0xFF0E1116)
+    val Steel = Color(0xFF191D24)
+    val Ice = Color(0xFFF4F6F8)
+}
 
-val primaryLightMediumContrast = Color(0xFF552C00)
-val onPrimaryLightMediumContrast = Color(0xFFFFFFFF)
-val primaryContainerLightMediumContrast = Color(0xFF99602A)
-val onPrimaryContainerLightMediumContrast = Color(0xFFFFFFFF)
-val secondaryLightMediumContrast = Color(0xFF48311F)
-val onSecondaryLightMediumContrast = Color(0xFFFFFFFF)
-val secondaryContainerLightMediumContrast = Color(0xFF846751)
-val onSecondaryContainerLightMediumContrast = Color(0xFFFFFFFF)
-val tertiaryLightMediumContrast = Color(0xFF333913)
-val onTertiaryLightMediumContrast = Color(0xFFFFFFFF)
-val tertiaryContainerLightMediumContrast = Color(0xFF6A7144)
-val onTertiaryContainerLightMediumContrast = Color(0xFFFFFFFF)
-val errorLightMediumContrast = Color(0xFF740006)
-val onErrorLightMediumContrast = Color(0xFFFFFFFF)
-val errorContainerLightMediumContrast = Color(0xFFCF2C27)
-val onErrorContainerLightMediumContrast = Color(0xFFFFFFFF)
-val backgroundLightMediumContrast = Color(0xFFFFF8F5)
-val onBackgroundLightMediumContrast = Color(0xFF221A14)
-val surfaceLightMediumContrast = Color(0xFFFFF8F5)
-val onSurfaceLightMediumContrast = Color(0xFF17100A)
-val surfaceVariantLightMediumContrast = Color(0xFFF3DFD1)
-val onSurfaceVariantLightMediumContrast = Color(0xFF40342B)
-val outlineLightMediumContrast = Color(0xFF5D5046)
-val outlineVariantLightMediumContrast = Color(0xFF796A5F)
-val scrimLightMediumContrast = Color(0xFF000000)
-val inverseSurfaceLightMediumContrast = Color(0xFF382F28)
-val inverseOnSurfaceLightMediumContrast = Color(0xFFFEEEE4)
-val inversePrimaryLightMediumContrast = Color(0xFFFFB77B)
-val surfaceDimLightMediumContrast = Color(0xFFD2C4BA)
-val surfaceBrightLightMediumContrast = Color(0xFFFFF8F5)
-val surfaceContainerLowestLightMediumContrast = Color(0xFFFFFFFF)
-val surfaceContainerLowLightMediumContrast = Color(0xFFFFF1E8)
-val surfaceContainerLightMediumContrast = Color(0xFFF5E5DB)
-val surfaceContainerHighLightMediumContrast = Color(0xFFE9DAD0)
-val surfaceContainerHighestLightMediumContrast = Color(0xFFDECFC5)
+/**
+ * Tokens do Passada que o Material 3 não cobre: textos de destaque e
+ * uma cor fixa por métrica (distância, tempo, ritmo, velocidade, energia, altitude).
+ */
+@Immutable
+data class PassadaColors(
+    val isDark: Boolean,
+    val bg: Color,
+    val s1: Color,
+    val s2: Color,
+    val line: Color,
+    val ink: Color,
+    val muted: Color,
+    val faint: Color,
+    val coral: Color,
+    val coralText: Color,
+    val lime: Color,
+    val limeText: Color,
+    val onLime: Color,
+    val distance: Color,
+    val time: Color,
+    val pace: Color,
+    val speed: Color,
+    val energy: Color,
+    val altitude: Color,
+)
 
-val primaryLightHighContrast = Color(0xFF462300)
-val onPrimaryLightHighContrast = Color(0xFFFFFFFF)
-val primaryContainerLightHighContrast = Color(0xFF6E3D08)
-val onPrimaryContainerLightHighContrast = Color(0xFFFFFFFF)
-val secondaryLightHighContrast = Color(0xFF3D2815)
-val onSecondaryLightHighContrast = Color(0xFFFFFFFF)
-val secondaryContainerLightHighContrast = Color(0xFF5D4430)
-val onSecondaryContainerLightHighContrast = Color(0xFFFFFFFF)
-val tertiaryLightHighContrast = Color(0xFF292F09)
-val onTertiaryLightHighContrast = Color(0xFFFFFFFF)
-val tertiaryContainerLightHighContrast = Color(0xFF464C24)
-val onTertiaryContainerLightHighContrast = Color(0xFFFFFFFF)
-val errorLightHighContrast = Color(0xFF600004)
-val onErrorLightHighContrast = Color(0xFFFFFFFF)
-val errorContainerLightHighContrast = Color(0xFF98000A)
-val onErrorContainerLightHighContrast = Color(0xFFFFFFFF)
-val backgroundLightHighContrast = Color(0xFFFFF8F5)
-val onBackgroundLightHighContrast = Color(0xFF221A14)
-val surfaceLightHighContrast = Color(0xFFFFF8F5)
-val onSurfaceLightHighContrast = Color(0xFF000000)
-val surfaceVariantLightHighContrast = Color(0xFFF3DFD1)
-val onSurfaceVariantLightHighContrast = Color(0xFF000000)
-val outlineLightHighContrast = Color(0xFF352A21)
-val outlineVariantLightHighContrast = Color(0xFF54473D)
-val scrimLightHighContrast = Color(0xFF000000)
-val inverseSurfaceLightHighContrast = Color(0xFF382F28)
-val inverseOnSurfaceLightHighContrast = Color(0xFFFFFFFF)
-val inversePrimaryLightHighContrast = Color(0xFFFFB77B)
-val surfaceDimLightHighContrast = Color(0xFFC4B6AD)
-val surfaceBrightLightHighContrast = Color(0xFFFFF8F5)
-val surfaceContainerLowestLightHighContrast = Color(0xFFFFFFFF)
-val surfaceContainerLowLightHighContrast = Color(0xFFFEEEE4)
-val surfaceContainerLightHighContrast = Color(0xFFEFE0D6)
-val surfaceContainerHighLightHighContrast = Color(0xFFE1D2C8)
-val surfaceContainerHighestLightHighContrast = Color(0xFFD2C4BA)
+val PassadaDark = PassadaColors(
+    isDark = true,
+    bg = Color(0xFF0E1116), s1 = Color(0xFF191D24), s2 = Color(0xFF232831), line = Color(0xFF2C323C),
+    ink = Color(0xFFF4F6F8), muted = Color(0xFFA3ABB7), faint = Color(0xFF6F7785),
+    coral = Brand.Coral, coralText = Color(0xFFFF7A6E),
+    lime = Brand.Lime, limeText = Brand.Lime, onLime = Brand.Ink,
+    distance = Color(0xFFFF7A6E), time = Color(0xFF7CC4FF), pace = Brand.Lime,
+    speed = Color(0xFFB69CFF), energy = Color(0xFFFFB547), altitude = Color(0xFF4FD1C5),
+)
 
-val primaryDark = Color(0xFFFFB77B)
-val onPrimaryDark = Color(0xFF4C2700)
-val primaryContainerDark = Color(0xFF6B3A05)
-val onPrimaryContainerDark = Color(0xFFFFDCC2)
-val secondaryDark = Color(0xFFE3C0A5)
-val onSecondaryDark = Color(0xFF412C19)
-val secondaryContainerDark = Color(0xFF5A422E)
-val onSecondaryContainerDark = Color(0xFFFFDCC2)
-val tertiaryDark = Color(0xFFC4CB97)
-val onTertiaryDark = Color(0xFF2D330D)
-val tertiaryContainerDark = Color(0xFF444A22)
-val onTertiaryContainerDark = Color(0xFFE0E7B1)
-val errorDark = Color(0xFFFFB4AB)
-val onErrorDark = Color(0xFF690005)
-val errorContainerDark = Color(0xFF93000A)
-val onErrorContainerDark = Color(0xFFFFDAD6)
-val backgroundDark = Color(0xFF19120C)
-val onBackgroundDark = Color(0xFFEFE0D6)
-val surfaceDark = Color(0xFF19120C)
-val onSurfaceDark = Color(0xFFEFE0D6)
-val surfaceVariantDark = Color(0xFF51443B)
-val onSurfaceVariantDark = Color(0xFFD6C3B6)
-val outlineDark = Color(0xFF9E8E82)
-val outlineVariantDark = Color(0xFF51443B)
+val PassadaLight = PassadaColors(
+    isDark = false,
+    bg = Color(0xFFF4F6F8), s1 = Color(0xFFFFFFFF), s2 = Color(0xFFEBEEF2), line = Color(0xFFDCE1E7),
+    ink = Color(0xFF0E1116), muted = Color(0xFF5A6270), faint = Color(0xFF8A919C),
+    coral = Brand.Coral, coralText = Color(0xFFD42F22),
+    lime = Brand.Lime, limeText = Color(0xFF4D7C0F), onLime = Brand.Ink,
+    distance = Color(0xFFD42F22), time = Color(0xFF1D6FD1), pace = Color(0xFF4D7C0F),
+    speed = Color(0xFF6D4BD8), energy = Color(0xFFB26A00), altitude = Color(0xFF0F8A80),
+)
+
+val PassadaOled = PassadaDark.copy(bg = Color(0xFF000000), s1 = Color(0xFF111318), s2 = Color(0xFF1A1D23), line = Color(0xFF23272E))
+
+// ---- Material 3: tema escuro (padrão) ----
+val primaryDark = Brand.Coral
+val onPrimaryDark = Color(0xFFFFFFFF)
+val primaryContainerDark = Color(0xFF4A1A15)
+val onPrimaryContainerDark = Color(0xFFFFDAD5)
+val secondaryDark = Brand.Lime
+val onSecondaryDark = Brand.Ink
+val secondaryContainerDark = Color(0xFF2A3317)
+val onSecondaryContainerDark = Color(0xFFE4FBA0)
+val tertiaryDark = Color(0xFF7CC4FF)
+val onTertiaryDark = Brand.Ink
+val tertiaryContainerDark = Color(0xFF17324A)
+val onTertiaryContainerDark = Color(0xFFCFE8FF)
+val errorDark = Color(0xFFFF8A80)
+val onErrorDark = Color(0xFF3B0906)
+val errorContainerDark = Color(0xFF5C1A15)
+val onErrorContainerDark = Color(0xFFFFDAD5)
+val backgroundDark = Brand.Ink
+val onBackgroundDark = Brand.Ice
+val surfaceDark = Brand.Ink
+val onSurfaceDark = Brand.Ice
+val surfaceVariantDark = Color(0xFF232831)
+val onSurfaceVariantDark = Color(0xFFA3ABB7)
+val outlineDark = Color(0xFF4A515C)
+val outlineVariantDark = Color(0xFF2C323C)
 val scrimDark = Color(0xFF000000)
-val inverseSurfaceDark = Color(0xFFEFE0D6)
-val inverseOnSurfaceDark = Color(0xFF382F28)
-val inversePrimaryDark = Color(0xFF88511D)
-val surfaceDimDark = Color(0xFF19120C)
-val surfaceBrightDark = Color(0xFF413731)
-val surfaceContainerLowestDark = Color(0xFF140D08)
-val surfaceContainerLowDark = Color(0xFF221A14)
-val surfaceContainerDark = Color(0xFF261E18)
-val surfaceContainerHighDark = Color(0xFF312822)
-val surfaceContainerHighestDark = Color(0xFF3C332C)
+val inverseSurfaceDark = Brand.Ice
+val inverseOnSurfaceDark = Brand.Ink
+val inversePrimaryDark = Color(0xFFD42F22)
+val surfaceDimDark = Brand.Ink
+val surfaceBrightDark = Color(0xFF2C323C)
+val surfaceContainerLowestDark = Color(0xFF0A0C10)
+val surfaceContainerLowDark = Color(0xFF14171D)
+val surfaceContainerDark = Brand.Steel
+val surfaceContainerHighDark = Color(0xFF1F242C)
+val surfaceContainerHighestDark = Color(0xFF262B34)
 
-val primaryDarkMediumContrast = Color(0xFFFFD4B3)
-val onPrimaryDarkMediumContrast = Color(0xFF3D1E00)
-val primaryContainerDarkMediumContrast = Color(0xFFC3824A)
-val onPrimaryContainerDarkMediumContrast = Color(0xFF000000)
-val secondaryDarkMediumContrast = Color(0xFFFAD5BA)
-val onSecondaryDarkMediumContrast = Color(0xFF352110)
-val secondaryContainerDarkMediumContrast = Color(0xFFAA8B73)
-val onSecondaryContainerDarkMediumContrast = Color(0xFF000000)
-val tertiaryDarkMediumContrast = Color(0xFFDAE1AB)
-val onTertiaryDarkMediumContrast = Color(0xFF232804)
-val tertiaryContainerDarkMediumContrast = Color(0xFF8E9565)
-val onTertiaryContainerDarkMediumContrast = Color(0xFF000000)
-val errorDarkMediumContrast = Color(0xFFFFD2CC)
-val onErrorDarkMediumContrast = Color(0xFF540003)
-val errorContainerDarkMediumContrast = Color(0xFFFF5449)
-val onErrorContainerDarkMediumContrast = Color(0xFF000000)
-val backgroundDarkMediumContrast = Color(0xFF19120C)
-val onBackgroundDarkMediumContrast = Color(0xFFEFE0D6)
-val surfaceDarkMediumContrast = Color(0xFF19120C)
-val onSurfaceDarkMediumContrast = Color(0xFFFFFFFF)
-val surfaceVariantDarkMediumContrast = Color(0xFF51443B)
-val onSurfaceVariantDarkMediumContrast = Color(0xFFECD9CB)
-val outlineDarkMediumContrast = Color(0xFFC1AFA2)
-val outlineVariantDarkMediumContrast = Color(0xFF9E8D82)
-val scrimDarkMediumContrast = Color(0xFF000000)
-val inverseSurfaceDarkMediumContrast = Color(0xFFEFE0D6)
-val inverseOnSurfaceDarkMediumContrast = Color(0xFF312822)
-val inversePrimaryDarkMediumContrast = Color(0xFF6D3C06)
-val surfaceDimDarkMediumContrast = Color(0xFF19120C)
-val surfaceBrightDarkMediumContrast = Color(0xFF4C433B)
-val surfaceContainerLowestDarkMediumContrast = Color(0xFF0C0603)
-val surfaceContainerLowDarkMediumContrast = Color(0xFF241C16)
-val surfaceContainerDarkMediumContrast = Color(0xFF2F2620)
-val surfaceContainerHighDarkMediumContrast = Color(0xFF3A312A)
-val surfaceContainerHighestDarkMediumContrast = Color(0xFF453C35)
+// ---- Material 3: tema claro ----
+val primaryLight = Color(0xFFD42F22) // coral mais escuro para texto passar de 4,5:1 no branco
+val onPrimaryLight = Color(0xFFFFFFFF)
+val primaryContainerLight = Color(0xFFFFE1DD)
+val onPrimaryContainerLight = Color(0xFF5C120C)
+val secondaryLight = Color(0xFF4D7C0F)
+val onSecondaryLight = Color(0xFFFFFFFF)
+val secondaryContainerLight = Color(0xFFE4F7B0)
+val onSecondaryContainerLight = Color(0xFF1F3300)
+val tertiaryLight = Color(0xFF1D6FD1)
+val onTertiaryLight = Color(0xFFFFFFFF)
+val tertiaryContainerLight = Color(0xFFD8E8FB)
+val onTertiaryContainerLight = Color(0xFF0B2A52)
+val errorLight = Color(0xFFB3261E)
+val onErrorLight = Color(0xFFFFFFFF)
+val errorContainerLight = Color(0xFFF9DEDC)
+val onErrorContainerLight = Color(0xFF410E0B)
+val backgroundLight = Brand.Ice
+val onBackgroundLight = Brand.Ink
+val surfaceLight = Brand.Ice
+val onSurfaceLight = Brand.Ink
+val surfaceVariantLight = Color(0xFFEBEEF2)
+val onSurfaceVariantLight = Color(0xFF5A6270)
+val outlineLight = Color(0xFF8A919C)
+val outlineVariantLight = Color(0xFFDCE1E7)
+val scrimLight = Color(0xFF000000)
+val inverseSurfaceLight = Brand.Steel
+val inverseOnSurfaceLight = Brand.Ice
+val inversePrimaryLight = Color(0xFFFF7A6E)
+val surfaceDimLight = Color(0xFFDCE1E7)
+val surfaceBrightLight = Color(0xFFFFFFFF)
+val surfaceContainerLowestLight = Color(0xFFFFFFFF)
+val surfaceContainerLowLight = Color(0xFFFFFFFF)
+val surfaceContainerLight = Color(0xFFFFFFFF)
+val surfaceContainerHighLight = Color(0xFFEEF1F4)
+val surfaceContainerHighestLight = Color(0xFFE6EAEF)
 
-val primaryDarkHighContrast = Color(0xFFFFEDE1)
-val onPrimaryDarkHighContrast = Color(0xFF000000)
-val primaryContainerDarkHighContrast = Color(0xFFFCB376)
-val onPrimaryContainerDarkHighContrast = Color(0xFF170800)
-val secondaryDarkHighContrast = Color(0xFFFFEDE1)
-val onSecondaryDarkHighContrast = Color(0xFF000000)
-val secondaryContainerDarkHighContrast = Color(0xFFDFBCA2)
-val onSecondaryContainerDarkHighContrast = Color(0xFF170800)
-val tertiaryDarkHighContrast = Color(0xFFEEF5BE)
-val onTertiaryDarkHighContrast = Color(0xFF000000)
-val tertiaryContainerDarkHighContrast = Color(0xFFC0C793)
-val onTertiaryContainerDarkHighContrast = Color(0xFF0A0D00)
-val errorDarkHighContrast = Color(0xFFFFECE9)
-val onErrorDarkHighContrast = Color(0xFF000000)
-val errorContainerDarkHighContrast = Color(0xFFFFAEA4)
-val onErrorContainerDarkHighContrast = Color(0xFF220001)
-val backgroundDarkHighContrast = Color(0xFF19120C)
-val onBackgroundDarkHighContrast = Color(0xFFEFE0D6)
-val surfaceDarkHighContrast = Color(0xFF19120C)
-val onSurfaceDarkHighContrast = Color(0xFFFFFFFF)
-val surfaceVariantDarkHighContrast = Color(0xFF51443B)
-val onSurfaceVariantDarkHighContrast = Color(0xFFFFFFFF)
-val outlineDarkHighContrast = Color(0xFFFFEDE1)
-val outlineVariantDarkHighContrast = Color(0xFFD2BFB2)
-val scrimDarkHighContrast = Color(0xFF000000)
-val inverseSurfaceDarkHighContrast = Color(0xFFEFE0D6)
-val inverseOnSurfaceDarkHighContrast = Color(0xFF000000)
-val inversePrimaryDarkHighContrast = Color(0xFF6D3C06)
-val surfaceDimDarkHighContrast = Color(0xFF19120C)
-val surfaceBrightDarkHighContrast = Color(0xFF584E47)
-val surfaceContainerLowestDarkHighContrast = Color(0xFF000000)
-val surfaceContainerLowDarkHighContrast = Color(0xFF261E18)
-val surfaceContainerDarkHighContrast = Color(0xFF382F28)
-val surfaceContainerHighDarkHighContrast = Color(0xFF433A33)
-val surfaceContainerHighestDarkHighContrast = Color(0xFF4F453E)
-val signalStrongLight = Color(0xFF2E6B34)
-val signalStrongDark = Color(0xFF8FD694)
-val signalModerateLight = Color(0xFF745A00)
-val signalModerateDark = Color(0xFFF0C24B)
+// ---- Sinal do GPS / sensores ----
+val signalStrongLight = Color(0xFF4D7C0F)
+val signalStrongDark = Brand.Lime
+val signalModerateLight = Color(0xFFB26A00)
+val signalModerateDark = Color(0xFFFFB547)
 val signalWeakLight = errorLight
 val signalWeakDark = errorDark
-val signalNoneLight = Color(0xFF847469)
-val signalNoneDark = Color(0xFF9E8E82)
-
-
-
-
+val signalNoneLight = Color(0xFF8A919C)
+val signalNoneDark = Color(0xFF6F7785)

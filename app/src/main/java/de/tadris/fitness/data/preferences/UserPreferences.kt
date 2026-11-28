@@ -105,7 +105,7 @@ class UserPreferences(private val context: Context) : PreferenceProvider {
 
     var energyUnit by StringSharedPreference("energyUnit", "kcal")
 
-    var themeSetting by StringSharedPreference("themeSetting", "0")
+    var themeSetting by StringSharedPreference("themeSetting", "1")
 
     var useSystemColors by BooleanSharedPreference("useSystemColors", false)
 

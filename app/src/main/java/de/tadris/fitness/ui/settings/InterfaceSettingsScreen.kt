@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.settings
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
@@ -112,7 +114,7 @@ fun InterfaceSettingsScreen(onBack: () -> Unit) {
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = PhIcons.ArrowBack,
                             contentDescription = null,
                         )
                     }
