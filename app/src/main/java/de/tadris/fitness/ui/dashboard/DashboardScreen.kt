@@ -32,6 +32,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import androidx.compose.foundation.layout.Arrangement
@@ -86,6 +87,7 @@ fun DashboardScreen(
     onStatistics: () -> Unit = {},
     onStepDetails: () -> Unit = {},
     onActiveMinuteStats: () -> Unit = {},
+    onHistory: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val stepSensorSupported = remember(context) {
@@ -165,12 +167,19 @@ fun DashboardScreen(
     }
 
     Scaffold(
+        containerColor = de.tadris.fitness.ui.theme.PassadaTheme.colors.bg,
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = stringResource(R.string.app_name).uppercase(),
-                        style = PassadaType.title1,
+            PassadaTopBar(
+                title = stringResource(R.string.app_name),
+                actions = {
+                    SquareIconButton(
+                        painter = painterResource(R.drawable.ph_bell),
+                        contentDescription = stringResource(R.string.notifications),
+                        onClick = {
+                            val intent = android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
+                            runCatching { context.startActivity(intent) }
+                        },
                     )
                 },
             )
@@ -182,7 +191,7 @@ fun DashboardScreen(
                     when (tab) {
                         PassadaTab.HOME -> Unit
                         PassadaTab.STATS -> onStatistics()
-                        PassadaTab.STEPS -> onStepDetails()
+                        PassadaTab.HISTORY -> onHistory()
                         PassadaTab.PROFILE -> onSettings()
                     }
                 },
@@ -192,13 +201,35 @@ fun DashboardScreen(
     ) { innerPadding ->
         LazyColumn(
             contentPadding = PaddingValues(
-                top = innerPadding.calculateTopPadding() + 8.dp,
+                top = innerPadding.calculateTopPadding() + 6.dp,
                 bottom = innerPadding.calculateBottomPadding() + 16.dp,
                 start = 16.dp,
                 end = 16.dp,
             ),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            if (workouts.isEmpty()) {
+                item { EmptyDashboard(onRecord = { fabExpanded = true }, onImport = onImport) }
+            } else {
+                item { ThisWeekCard(allWorkouts = workouts) }
+                item {
+                    SectionTitle(stringResource(R.string.recent_activities)) {
+                        Text(
+                            text = stringResource(R.string.see_history),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = de.tadris.fitness.ui.theme.PassadaTheme.colors.coralText,
+                            modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onHistory).padding(4.dp),
+                        )
+                    }
+                }
+                items(workouts.take(10), key = { it.id }) { workout ->
+                    WorkoutListItem(
+                        workout = workout,
+                        onClick = { onWorkoutClick(workout) },
+                        onLongClick = { workoutToDelete = workout },
+                    )
+                }
+            }
             if (vm.stepTrackingEnabled || todaySteps > 0) {
                 item {
                     StepsTodayCard(
@@ -209,35 +240,6 @@ fun DashboardScreen(
                         weeklyStepChart = weeklyStepChart,
                         onGoalClick = { showGoalDialog = true },
                         onActiveMinuteClick = onActiveMinuteStats,
-                    )
-                }
-            } else if (stepSensorSupported && !stepTrackingPromptDismissed) {
-                item {
-                    StepTrackingPromptCard(
-                        onMore = onStepDetails,
-                        onDismiss = { vm.dismissStepTrackingPrompt() },
-                    )
-                }
-            }
-            if (weeklyWorkouts.isNotEmpty()) {
-                item {
-                    ThisWeekCard(
-                        weeklyWorkouts = weeklyWorkouts,
-                        rangeStartMillis = vm.last7DaysStartMillis,
-                    )
-                }
-            }
-            if (workouts.isEmpty()) {
-                item {
-                    EmptyDashboard(onRecord = { fabExpanded = true }, onImport = onImport)
-                }
-            } else {
-                item { SectionTitle(stringResource(R.string.recent_activities)) }
-                items(workouts, key = { it.id }) { workout ->
-                    WorkoutListItem(
-                        workout = workout,
-                        onClick = { onWorkoutClick(workout) },
-                        onLongClick = { workoutToDelete = workout },
                     )
                 }
             }

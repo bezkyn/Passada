@@ -27,131 +27,93 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import de.tadris.fitness.Instance
 import de.tadris.fitness.R
 import de.tadris.fitness.data.Workout
-import de.tadris.fitness.ui.components.IconTile
 import de.tadris.fitness.ui.components.MetricNumber
 import de.tadris.fitness.ui.components.PassadaCard
 import de.tadris.fitness.ui.components.PassadaLabel
 import de.tadris.fitness.ui.components.SkewBar
 import de.tadris.fitness.ui.components.diagonalAccent
+import de.tadris.fitness.ui.passada.DAY_MS
+import de.tadris.fitness.ui.passada.shortDuration
+import de.tadris.fitness.ui.passada.startOfDay
+import de.tadris.fitness.ui.passada.startOfWeek
+import de.tadris.fitness.ui.theme.PassadaTheme
 import de.tadris.fitness.ui.theme.PassadaType
-import de.tadris.fitness.util.Icon
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
-
-private const val DAY_MS = 24L * 60 * 60 * 1000
 
 /**
- * Cartão principal do Início: resumo dos últimos 7 dias com a faixa diagonal da marca,
- * número grande de distância, tempo e quantidade, barras por dia e os esportes mais feitos.
+ * Cartão "Esta semana" (proposta, página 23): faixa diagonal coral e lima, distância
+ * em número XL, tempo · kcal · atividades e as barras de segunda a domingo.
  */
 @Composable
-internal fun ThisWeekCard(
-    weeklyWorkouts: List<Workout>,
-    rangeStartMillis: Long,
-) {
+internal fun ThisWeekCard(allWorkouts: List<Workout>) {
     val context = LocalContext.current
-    val instance = Instance.getInstance(context)
+    val units = Instance.getInstance(context).distanceUnitUtils
+    val now = System.currentTimeMillis()
+    val weekStart = remember(now / DAY_MS) { startOfWeek(now) }
+    val week = remember(allWorkouts, weekStart) { allWorkouts.filter { it.start >= weekStart && it.start < weekStart + 7 * DAY_MS } }
+    val todayIndex = ((startOfDay(now) - weekStart) / DAY_MS).toInt().coerceIn(0, 6)
 
-    val totalDistance = weeklyWorkouts.sumOf { it.distance }.toInt()
-    val totalDuration = weeklyWorkouts.sumOf { it.activeDuration }
-    val workoutCount = weeklyWorkouts.size
-    val useDistance = totalDistance > 0
-
-    val mainValue = if (useDistance) instance.distanceUnitUtils.getDistance(totalDistance)
-    else instance.distanceUnitUtils.getHourMinuteTime(totalDuration)
-    val timeText = instance.distanceUnitUtils.getHourMinuteTime(totalDuration)
-    val kcal = weeklyWorkouts.sumOf { it.kcal }.toInt()
-
-    // Um valor por dia (distância, ou tempo se não houver distância)
-    val days = remember(weeklyWorkouts, rangeStartMillis) {
-        val start = Calendar.getInstance().apply {
-            timeInMillis = rangeStartMillis
-            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-        }.timeInMillis
-        val fmt = SimpleDateFormat("EEEEE", Locale.getDefault())
-        (0 until 7).map { i ->
-            val from = start + i * DAY_MS
-            val inDay = weeklyWorkouts.filter { it.start in from until from + DAY_MS }
-            val v = if (useDistance) inDay.sumOf { it.distance } else inDay.sumOf { it.activeDuration }.toDouble()
-            fmt.format(Date(from)).uppercase() to v
-        }
+    val distance = week.sumOf { it.distance }.toInt()
+    val duration = week.sumOf { it.activeDuration }
+    val kcal = week.sumOf { it.kcal }.toInt()
+    val perDay = (0 until 7).map { i ->
+        val from = weekStart + i * DAY_MS
+        val inDay = week.filter { it.start in from until from + DAY_MS }
+        if (distance > 0) inDay.sumOf { it.distance } else inDay.sumOf { it.activeDuration }.toDouble()
     }
-    val maxDay = days.maxOfOrNull { it.second }?.takeIf { it > 0 } ?: 1.0
-
-    val byType = remember(weeklyWorkouts) {
-        weeklyWorkouts.groupBy { it.workoutTypeId }.entries.sortedByDescending { it.value.size }.take(3)
-    }
+    val maxDay = perDay.maxOrNull()?.takeIf { it > 0 } ?: 1.0
+    val dayLabels = stringResource(R.string.week_days_short).split(',')
+    val pc = PassadaTheme.colors
 
     PassadaCard(modifier = Modifier.fillMaxWidth(), contentPadding = 0.dp) {
-        Box(modifier = Modifier.fillMaxWidth().diagonalAccent()) {
-            Column(modifier = Modifier.padding(18.dp).fillMaxWidth(0.72f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PassadaLabel(stringResource(R.string.homeLast7DaysWorkouts))
-                MetricNumber(value = mainValue, style = PassadaType.numberXL)
+        Box(modifier = Modifier.fillMaxWidth().diagonalAccent(stripeWidth = 112.dp, limeWidth = 12.dp, gap = 22.dp)) {
+            Column(
+                modifier = Modifier.padding(18.dp).widthIn(max = 230.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                PassadaLabel(stringResource(R.string.this_week))
+                MetricNumber(
+                    value = if (distance > 0 || week.isEmpty()) units.getDistance(distance) else shortDuration(duration),
+                    style = PassadaType.numberXL,
+                )
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    if (useDistance) Text(timeText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    if (kcal > 0) Text("$kcal kcal", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(
-                        "$workoutCount ${stringResource(R.string.workouts).lowercase()}",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    val st = MaterialTheme.typography.bodyMedium
+                    val c = MaterialTheme.colorScheme.onSurfaceVariant
+                    Text(shortDuration(duration), style = st, color = c)
+                    Text("$kcal kcal", style = st, color = c)
+                    Text(pluralStringResource(R.plurals.activities_count, week.size, week.size), style = st, color = c)
                 }
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(6.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.Bottom) {
-                    days.forEachIndexed { i, (label, v) ->
+                    perDay.forEachIndexed { i, v ->
                         val active = v > 0
-                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
                             SkewBar(
                                 width = 16.dp,
-                                height = if (active) (6 + 38 * (v / maxDay)).dp else 5.dp,
-                                color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest,
+                                height = if (active) (8 + 36 * (v / maxDay)).dp else 5.dp,
+                                color = if (active) pc.coral else pc.s2,
                             )
                             Text(
-                                label,
+                                dayLabels.getOrElse(i) { "" },
                                 style = MaterialTheme.typography.labelSmall,
-                                fontWeight = if (i == 6) FontWeight.Bold else FontWeight.Normal,
-                                color = if (active || i == 6) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
+                                fontWeight = if (active || i == todayIndex) FontWeight.Bold else FontWeight.Medium,
+                                color = if (active || i == todayIndex) pc.ink else pc.faint,
                             )
                         }
-                    }
-                }
-            }
-        }
-        if (byType.size > 1) {
-            val resources = LocalResources.current
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, bottom = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
-            ) {
-                byType.forEach { (_, workouts) ->
-                    val type = workouts.first().getWorkoutType(context)
-                    val dist = workouts.sumOf { it.distance }.toInt()
-                    val reps = workouts.sumOf { it.repetitions }
-                    val metric = if (dist == 0 && reps > 0) {
-                        "$reps ${resources.getQuantityString(type.repeatingExerciseNameOrDefault, reps)}"
-                    } else instance.distanceUnitUtils.getDistance(dist)
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        IconTile(painterResource(Icon.getIcon(type.icon)), Color(type.color), size = 26.dp)
-                        Text(metric, style = MaterialTheme.typography.labelMedium)
                     }
                 }
             }

@@ -57,6 +57,8 @@ data class PassadaColors(
     val speed: Color,
     val energy: Color,
     val altitude: Color,
+    val map: Color = Color(0xFF151920),
+    val road: Color = Color(0xFF232933),
 )
 
 val PassadaDark = PassadaColors(
@@ -77,6 +79,7 @@ val PassadaLight = PassadaColors(
     lime = Brand.Lime, limeText = Color(0xFF4D7C0F), onLime = Brand.Ink,
     distance = Color(0xFFD42F22), time = Color(0xFF1D6FD1), pace = Color(0xFF4D7C0F),
     speed = Color(0xFF6D4BD8), energy = Color(0xFFB26A00), altitude = Color(0xFF0F8A80),
+    map = Color(0xFFE9ECEF), road = Color(0xFFFFFFFF),
 )
 
 val PassadaOled = PassadaDark.copy(bg = Color(0xFF000000), s1 = Color(0xFF111318), s2 = Color(0xFF1A1D23), line = Color(0xFF23272E))

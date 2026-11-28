@@ -62,15 +62,14 @@ internal fun WorkoutListItem(
     val workoutType = workout.getWorkoutType(context)
     val units = instance.distanceUnitUtils
 
-    val dateText = instance.userDateTimeUtils.formatDateTime(Date(workout.start))
-    val durationText = units.getHourMinuteTime(workout.activeDuration)
+    val dateText = de.tadris.fitness.ui.passada.friendlyWhen(context, workout.start)
+    val durationText = units.getHourMinuteSecondTime(workout.activeDuration).removePrefix("0:")
     val hasDistance = workout.distance > 0.0
     val hasReps = !hasDistance && workout.repetitions > 0
     val repsText = if (hasReps) {
         "${workout.repetitions} ${LocalResources.current.getQuantityString(workoutType.getRepeatingExerciseNameOrDefault(), workout.repetitions)}"
     } else ""
-    val comment = workout.comment?.lineSequence()?.firstOrNull()?.takeIf { it.isNotBlank() }
-    val title = if (comment != null) "${workoutType.title} · $comment" else workoutType.title
+    val title = de.tadris.fitness.ui.passada.workoutTitle(context, workout)
 
     PassadaCard(
         modifier = Modifier.fillMaxWidth(),
@@ -82,7 +81,7 @@ internal fun WorkoutListItem(
             IconTile(
                 painter = painterResource(Icon.getIcon(workoutType.icon)),
                 tint = Color(workoutType.color),
-                size = 42.dp,
+                size = 40.dp,
                 contentDescription = workoutType.title,
             )
             Column(modifier = Modifier.weight(1f)) {
@@ -105,13 +104,17 @@ internal fun WorkoutListItem(
                 modifier = Modifier.size(18.dp),
             )
         }
+        if (hasDistance) {
+            Spacer(Modifier.height(12.dp))
+            de.tadris.fitness.ui.passada.RouteThumbnail(workoutId = workout.id, height = 112.dp)
+        }
         Spacer(Modifier.height(12.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             when {
                 hasDistance -> {
-                    LabeledMetric(stringResource(R.string.workoutDistance), units.getDistance(workout.distance.toInt()), Modifier.weight(1f))
-                    LabeledMetric(stringResource(R.string.workoutDuration), durationText, Modifier.weight(1f))
-                    LabeledMetric(stringResource(R.string.workoutPace), units.getPace(workout.averagePaceActive), Modifier.weight(1f))
+                    LabeledMetric(stringResource(R.string.workoutDistance), units.getDistance(workout.distance.toInt()), Modifier.weight(1f), de.tadris.fitness.ui.theme.PassadaType.numberM.copy(fontSize = androidx.compose.ui.unit.TextUnit(22f, androidx.compose.ui.unit.TextUnitType.Sp)))
+                    LabeledMetric(stringResource(R.string.time), durationText, Modifier.weight(1f), de.tadris.fitness.ui.theme.PassadaType.numberM.copy(fontSize = androidx.compose.ui.unit.TextUnit(22f, androidx.compose.ui.unit.TextUnitType.Sp)))
+                    LabeledMetric(stringResource(R.string.pace_short), units.getPace(workout.averagePaceActive), Modifier.weight(1f), de.tadris.fitness.ui.theme.PassadaType.numberM.copy(fontSize = androidx.compose.ui.unit.TextUnit(22f, androidx.compose.ui.unit.TextUnitType.Sp)))
                 }
                 hasReps -> {
                     LabeledMetric(workoutType.title, repsText, Modifier.weight(1f))
