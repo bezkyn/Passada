@@ -16,9 +16,9 @@
  *     You should have received a copy of the GNU General Public License
  *     along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+
 package de.tadris.fitness.ui.dashboard
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,13 +27,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -49,12 +44,25 @@ import androidx.compose.ui.unit.dp
 import de.tadris.fitness.Instance
 import de.tadris.fitness.R
 import de.tadris.fitness.data.Workout
-import de.tadris.fitness.data.WorkoutType
+import de.tadris.fitness.ui.components.IconTile
+import de.tadris.fitness.ui.components.MetricNumber
+import de.tadris.fitness.ui.components.PassadaCard
+import de.tadris.fitness.ui.components.PassadaLabel
+import de.tadris.fitness.ui.components.SkewBar
+import de.tadris.fitness.ui.components.diagonalAccent
+import de.tadris.fitness.ui.theme.PassadaType
 import de.tadris.fitness.util.Icon
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
+private const val DAY_MS = 24L * 60 * 60 * 1000
+
+/**
+ * Cartão principal do Início: resumo dos últimos 7 dias com a faixa diagonal da marca,
+ * número grande de distância, tempo e quantidade, barras por dia e os esportes mais feitos.
+ */
 @Composable
 internal fun ThisWeekCard(
     weeklyWorkouts: List<Workout>,
@@ -66,157 +74,87 @@ internal fun ThisWeekCard(
     val totalDistance = weeklyWorkouts.sumOf { it.distance }.toInt()
     val totalDuration = weeklyWorkouts.sumOf { it.activeDuration }
     val workoutCount = weeklyWorkouts.size
+    val useDistance = totalDistance > 0
 
-    val distanceText = instance.distanceUnitUtils.getDistance(totalDistance)
+    val mainValue = if (useDistance) instance.distanceUnitUtils.getDistance(totalDistance)
+    else instance.distanceUnitUtils.getHourMinuteTime(totalDuration)
     val timeText = instance.distanceUnitUtils.getHourMinuteTime(totalDuration)
+    val kcal = weeklyWorkouts.sumOf { it.kcal }.toInt()
 
-    val todayLabel = stringResource(R.string.today)
-    val rangeStartLabel = remember(rangeStartMillis) {
-        SimpleDateFormat("EEE d", Locale.getDefault()).format(Date(rangeStartMillis))
+    // Um valor por dia (distância, ou tempo se não houver distância)
+    val days = remember(weeklyWorkouts, rangeStartMillis) {
+        val start = Calendar.getInstance().apply {
+            timeInMillis = rangeStartMillis
+            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val fmt = SimpleDateFormat("EEEEE", Locale.getDefault())
+        (0 until 7).map { i ->
+            val from = start + i * DAY_MS
+            val inDay = weeklyWorkouts.filter { it.start in from until from + DAY_MS }
+            val v = if (useDistance) inDay.sumOf { it.distance } else inDay.sumOf { it.activeDuration }.toDouble()
+            fmt.format(Date(from)).uppercase() to v
+        }
     }
-    val weekRangeText = "$rangeStartLabel — ${todayLabel.lowercase()}"
+    val maxDay = days.maxOfOrNull { it.second }?.takeIf { it > 0 } ?: 1.0
 
     val byType = remember(weeklyWorkouts) {
-        weeklyWorkouts.groupBy { it.workoutTypeId }
-            .entries.sortedByDescending { it.value.size }
-            .take(3)
+        weeklyWorkouts.groupBy { it.workoutTypeId }.entries.sortedByDescending { it.value.size }.take(3)
     }
 
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.homeLast7DaysWorkouts).uppercase(),
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = weekRangeText,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-
-            Spacer(Modifier.height(12.dp))
-
-            Row(modifier = Modifier.fillMaxWidth()) {
-                SummaryStatColumn(
-                    label = "Distance",
-                    value = distanceText,
-                    modifier = Modifier.weight(1f),
-                )
-                SummaryStatColumn(
-                    label = "Time",
-                    value = timeText,
-                    modifier = Modifier.weight(1f),
-                )
-                SummaryStatColumn(
-                    label = "Workouts",
-                    value = workoutCount.toString(),
-                    modifier = Modifier.weight(1f),
-                )
-            }
-
-            if (byType.isNotEmpty()) {
-                Spacer(Modifier.height(12.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    val resources = LocalResources.current
-                    byType.forEach { (_, workouts) ->
-                        val workoutType = workouts.first().getWorkoutType(context)
-                        val totalDistance = workouts.sumOf { it.distance }.toInt()
-                        val totalReps = workouts.sumOf { it.repetitions }
-                        val metric = if (totalDistance == 0 && totalReps > 0) {
-                            "$totalReps ${
-                                resources.getQuantityString(
-                                    workoutType.repeatingExerciseNameOrDefault,
-                                    totalReps
-                                )
-                            }"
-                        } else {
-                            instance.distanceUnitUtils.getDistance(totalDistance)
+    PassadaCard(modifier = Modifier.fillMaxWidth(), contentPadding = 0.dp) {
+        Box(modifier = Modifier.fillMaxWidth().diagonalAccent()) {
+            Column(modifier = Modifier.padding(18.dp).fillMaxWidth(0.72f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                PassadaLabel(stringResource(R.string.homeLast7DaysWorkouts))
+                MetricNumber(value = mainValue, style = PassadaType.numberXL)
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (useDistance) Text(timeText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (kcal > 0) Text("$kcal kcal", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        "$workoutCount ${stringResource(R.string.workouts).lowercase()}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Spacer(Modifier.height(4.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.Bottom) {
+                    days.forEachIndexed { i, (label, v) ->
+                        val active = v > 0
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            SkewBar(
+                                width = 16.dp,
+                                height = if (active) (6 + 38 * (v / maxDay)).dp else 5.dp,
+                                color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest,
+                            )
+                            Text(
+                                label,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = if (i == 6) FontWeight.Bold else FontWeight.Normal,
+                                color = if (active || i == 6) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
+                            )
                         }
-                        SportTypeCard(
-                            workoutType = workoutType,
-                            metric = metric,
-                            count = workouts.size,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                    repeat(3 - byType.size) {
-                        Spacer(modifier = Modifier.weight(1f))
                     }
                 }
             }
         }
-    }
-}
-
-@Composable
-internal fun SummaryStatColumn(
-    label: String,
-    value: String,
-    modifier: Modifier = Modifier,
-) {
-    Column(modifier = modifier) {
-        Text(
-            text = label.uppercase(),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.Bold,
-        )
-    }
-}
-
-@Composable
-internal fun SportTypeCard(
-    workoutType: WorkoutType,
-    metric: String,
-    count: Int,
-    modifier: Modifier = Modifier,
-) {
-    Card(
-        modifier = modifier,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Column(modifier = Modifier.padding(10.dp)) {
-            Surface(
-                modifier = Modifier.size(32.dp),
-                shape = CircleShape,
-                color = Color(workoutType.color),
+        if (byType.size > 1) {
+            val resources = LocalResources.current
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, bottom = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        painter = painterResource(Icon.getIcon(workoutType.icon)),
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(18.dp),
-                    )
+                byType.forEach { (_, workouts) ->
+                    val type = workouts.first().getWorkoutType(context)
+                    val dist = workouts.sumOf { it.distance }.toInt()
+                    val reps = workouts.sumOf { it.repetitions }
+                    val metric = if (dist == 0 && reps > 0) {
+                        "$reps ${resources.getQuantityString(type.repeatingExerciseNameOrDefault, reps)}"
+                    } else instance.distanceUnitUtils.getDistance(dist)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        IconTile(painterResource(Icon.getIcon(type.icon)), Color(type.color), size = 26.dp)
+                        Text(metric, style = MaterialTheme.typography.labelMedium)
+                    }
                 }
             }
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = metric,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold,
-            )
-            Text(
-                text = "${workoutType.title} · ${count}×",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
     }
 }

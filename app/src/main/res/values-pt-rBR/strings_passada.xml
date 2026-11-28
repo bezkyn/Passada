@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos novos do Passada (o restante vem do FitoTrack). -->
+<resources>
+    <string name="nav_home">Início</string>
+    <string name="nav_stats">Estatísticas</string>
+    <string name="nav_steps">Passos</string>
+    <string name="nav_profile">Perfil</string>
+    <string name="new_activity">Nova atividade</string>
+    <string name="new_activity_record_type">Gravar %1$s</string>
+    <string name="new_activity_record_other">Gravar outra atividade</string>
+    <string name="new_activity_record_other_sub">Escolha o tipo e comece com GPS</string>
+    <string name="new_activity_manual_sub">Distância, tempo e data</string>
+    <string name="new_activity_import_sub">GPX de outro app ou relógio</string>
+    <string name="recent_activities">Recentes</string>
+    <string name="empty_title">Bora dar a primeira passada?</string>
+    <string name="empty_text">Grave uma caminhada, corrida ou pedal com GPS. Tudo fica no seu celular, sem conta e sem nuvem.</string>
+    <string name="record_now">Gravar agora</string>
+    <string name="recording_state">Gravando</string>
+    <string name="paused_state">Pausado</string>
+    <string name="moving_time">tempo em movimento</string>
+    <string name="best_split">Melhor km %1$s</string>
+</resources>
