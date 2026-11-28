@@ -36,18 +36,25 @@ jobs:
           ./gradlew assembleDebug --stacktrace
 
       # A cota de artefatos da conta é compartilhada e pode lotar.
-      # Por isso o APK vai para uma pré-release "dev" (releases não contam na cota).
-      - name: Publicar o APK na pré-release "dev" (só na main)
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      # Por isso o APK vai para pré-releases (releases não contam na cota):
+      #   main          -> "dev"   (build de desenvolvimento)
+      #   outros branch -> "teste" (para testar um pull request antes de juntar)
+      - name: Publicar o APK numa pré-release
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            TAG=dev; TITLE="Passada · build de desenvolvimento"
+          else
+            TAG=teste; TITLE="Passada · teste do branch ${GITHUB_REF_NAME}"
+          fi
           APK=$(ls app/build/outputs/apk/debug/*.apk | head -n1)
           cp "$APK" passada-debug.apk
-          NOTES="APK de debug gerado automaticamente a partir do commit ${GITHUB_SHA::7}. Não é uma versão estável."
-          if gh release view dev >/dev/null 2>&1; then
-            gh release edit dev --prerelease --title "Passada · build de desenvolvimento" --notes "$NOTES" --target "$GITHUB_SHA"
+          NOTES="APK de debug gerado automaticamente do branch ${GITHUB_REF_NAME}, commit ${GITHUB_SHA::7}. Não é uma versão estável."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --prerelease --title "$TITLE" --notes "$NOTES"
           else
-            gh release create dev --prerelease --title "Passada · build de desenvolvimento" --notes "$NOTES" --target "$GITHUB_SHA"
+            gh release create "$TAG" --prerelease --title "$TITLE" --notes "$NOTES" --target "$GITHUB_SHA"
           fi
-          gh release upload dev passada-debug.apk --clobber
+          gh release upload "$TAG" passada-debug.apk --clobber
