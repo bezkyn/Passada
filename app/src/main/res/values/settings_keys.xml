@@ -39,6 +39,7 @@
         <item>offline</item>
     </string-array>
     <string-array name="pref_map_theme_values">
+        <item>passada</item>
         <item>auto</item>
         <item>light</item>
         <item>dark</item>

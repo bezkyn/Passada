@@ -44,10 +44,10 @@
         <item>@string/offline_local_map_file_with_local_render_theme</item>
     </string-array>
     <string-array name="pref_map_theme">
+        <item>@string/map_theme_passada</item>
         <item>@string/auto</item>
         <item>@string/light_theme</item>
         <item>@string/dark_theme</item>
-        <item>@string/oled_theme</item>
     </string-array>
     <string-array name="pref_track_style_usage">
         <item>@string/always_track_style</item>
@@ -66,6 +66,7 @@
         <item>@string/system_theme</item>
         <item>@string/light_theme</item>
         <item>@string/dark_theme</item>
+        <item>@string/oled_theme</item>
     </string-array>
     <string-array name="pref_languages">
         <item>@string/system_default</item>

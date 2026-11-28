@@ -93,4 +93,5 @@
     <string name="more_details">Mais detalhes</string>
     <string name="less_details">Menos detalhes</string>
     <string name="time_range">%1$s às %2$s</string>
+    <string name="map_theme_passada">Passada (neutro, segue o app)</string>
 </resources>

@@ -53,7 +53,7 @@ class UserPreferences(private val context: Context) : PreferenceProvider {
 
     var mapStyle by StringSharedPreference("mapStyle", "osm.mapnik")
 
-    var mapTheme by StringSharedPreference("mapTheme", "light")
+    var mapTheme by StringSharedPreference("mapTheme", "passada")
 
     var trackStyle by StringSharedPreference("trackStyle", "purple_rain")
 
