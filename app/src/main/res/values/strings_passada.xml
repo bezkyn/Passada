@@ -103,4 +103,8 @@
     <string name="steps_label">Steps</string>
     <string name="estimated">estimated</string>
     <string name="steps_in_workout">Steps during this activity</string>
+    <string name="cd_toggle">Toggle</string>
+    <string name="cd_select_property">Select property</string>
+    <string name="debug_row_counts">Row counts</string>
+    <string name="unknown_error">Unknown error</string>
 </resources>

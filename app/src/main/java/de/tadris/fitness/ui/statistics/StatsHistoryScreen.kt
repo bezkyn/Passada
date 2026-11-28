@@ -191,7 +191,7 @@ fun StatsHistoryScreen() {
                             IconButton(onClick = { exploreSummed = !exploreSummed }) {
                                 Icon(
                                     painter = painterResource(R.drawable.ic_swap_vertical),
-                                    contentDescription = "Toggle"
+                                    contentDescription = androidx.compose.ui.res.stringResource(de.tadris.fitness.R.string.cd_toggle)
                                 )
                             }
                         }
@@ -199,7 +199,7 @@ fun StatsHistoryScreen() {
                             IconButton(onClick = { expanded = true }) {
                                 Icon(
                                     imageVector = PhIcons.MoreVert,
-                                    contentDescription = "Select property"
+                                    contentDescription = androidx.compose.ui.res.stringResource(de.tadris.fitness.R.string.cd_select_property)
                                 )
                             }
                             DropdownMenu(
@@ -315,7 +315,7 @@ private fun HistoryChartSection(
                 IconButton(onClick = onToggle) {
                     Icon(
                         painter = painterResource(R.drawable.ic_swap_vertical),
-                        contentDescription = "Toggle"
+                        contentDescription = androidx.compose.ui.res.stringResource(de.tadris.fitness.R.string.cd_toggle)
                     )
                 }
             }

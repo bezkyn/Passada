@@ -102,7 +102,7 @@ fun DetailStatsScreen(
                 title = { Text(title) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(PhIcons.ArrowBack, contentDescription = "Back")
+                        Icon(PhIcons.ArrowBack, contentDescription = androidx.compose.ui.res.stringResource(de.tadris.fitness.R.string.actionBack))
                     }
                 }
             )

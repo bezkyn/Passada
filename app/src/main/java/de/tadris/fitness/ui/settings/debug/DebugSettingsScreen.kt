@@ -124,7 +124,7 @@ fun DebugSettingsScreen(
             item {
                 val stats = dbStats
                 ClickableSettingsItem(
-                    title = "Row counts",
+                    title = androidx.compose.ui.res.stringResource(de.tadris.fitness.R.string.debug_row_counts),
                     supporting = if (stats == null) "Loading…" else
                         "Workouts: ${stats.workouts} · Route samples: ${stats.routeSamples} · " +
                         "Repetition samples: ${stats.repetitionSamples} · HR samples: ${stats.heartRateSamples} · " +

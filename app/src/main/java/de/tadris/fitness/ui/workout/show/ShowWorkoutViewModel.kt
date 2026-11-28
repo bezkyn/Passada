@@ -71,7 +71,7 @@ class ShowWorkoutViewModel(
                     val isLastWorkout = dao.getLastWorkout()?.id == workout.id
                     WorkoutUiState.Success(workout, data, calculatedValues, sets, isLastWorkout)
                 } catch (e: Exception) {
-                    WorkoutUiState.Error(e.message ?: "Unknown error")
+                    WorkoutUiState.Error(e.message ?: getApplication<android.app.Application>().getString(de.tadris.fitness.R.string.unknown_error))
                 }
             }
         }
