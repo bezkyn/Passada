@@ -142,7 +142,7 @@ fun VoiceAnnouncementsSettingsScreen(onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.voiceAnnouncementsTitle)) },
+                title = { Text(stringResource(R.string.voiceAnnouncementsTitle).uppercase()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(PhIcons.ArrowBack, contentDescription = null)
@@ -240,7 +240,7 @@ private fun SpeechConfigDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.pref_announcements_config_title)) },
+        title = { Text(stringResource(R.string.pref_announcements_config_title).uppercase()) },
         text = {
             Column {
                 Text(
@@ -311,7 +311,7 @@ private fun PaceControlDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.pref_announcements_pace_control_title)) },
+        title = { Text(stringResource(R.string.pref_announcements_pace_control_title).uppercase()) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(

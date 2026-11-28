@@ -201,7 +201,7 @@ fun AutoStartOverlay(
 fun StopConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.stopRecordingQuestion)) },
+        title = { Text(stringResource(R.string.stopRecordingQuestion).uppercase()) },
         text = { Text(stringResource(R.string.stopRecordingQuestionMessage)) },
         confirmButton = {
             TextButton(onClick = onConfirm) {
@@ -221,7 +221,7 @@ fun CommentDialog(onConfirm: (String) -> Unit, existingComment: String = "") {
     var comment by rememberSaveable() { mutableStateOf(existingComment) }
     AlertDialog(
         onDismissRequest = { onConfirm(comment) },
-        title = { Text(stringResource(R.string.enterComment)) },
+        title = { Text(stringResource(R.string.enterComment).uppercase()) },
         text = {
             OutlinedTextField(
                 value = comment,

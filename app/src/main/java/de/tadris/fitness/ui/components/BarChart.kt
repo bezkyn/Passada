@@ -67,7 +67,7 @@ fun BarChart(
 ) {
     val (entries, labels, horizontal) = data
     val barColor = MaterialTheme.colorScheme.primary
-    val barSelectedColor = MaterialTheme.colorScheme.primary.darker()
+    val barSelectedColor = de.tadris.fitness.ui.theme.PassadaTheme.colors.lime
     val labelStyle = MaterialTheme.typography.labelSmall
     val labelColor = MaterialTheme.colorScheme.onSurfaceVariant
     val pillColor = MaterialTheme.colorScheme.surfaceVariant
@@ -132,12 +132,16 @@ fun BarChart(
                 val top = barAreaHeight - barHeight
                 val radius = minOf(8.dp.toPx(), minOf(barWidth / 2, barHeight / 2))
 
-                drawRoundRect(
-                    color = if (index == selectedIndex) barSelectedColor else barColor,
-                    topLeft = Offset(left, top),
-                    size = Size(barWidth, barHeight),
-                    cornerRadius = CornerRadius(radius, radius),
-                )
+                // Barra inclinada (paralelogramo), assinatura visual do Passada
+                val skew = minOf(barHeight * 0.176f, barWidth * 0.35f) // ~10 graus
+                val bar = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(left + skew, top)
+                    lineTo(left + barWidth, top)
+                    lineTo(left + barWidth - skew, top + barHeight)
+                    lineTo(left, top + barHeight)
+                    close()
+                }
+                drawPath(bar, color = if (index == selectedIndex) barSelectedColor else barColor)
             }
 
             // Horizontal reference line

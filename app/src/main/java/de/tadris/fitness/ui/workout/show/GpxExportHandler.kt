@@ -87,7 +87,7 @@ internal fun rememberGpxExportState(data: WorkoutData): GpxExportState {
     if (loading) {
         AlertDialog(
             onDismissRequest = {},
-            title = { Text(stringResource(R.string.exporting)) },
+            title = { Text(stringResource(R.string.exporting).uppercase()) },
             text = { CircularProgressIndicator() },
             confirmButton = {},
         )
@@ -96,7 +96,7 @@ internal fun rememberGpxExportState(data: WorkoutData): GpxExportState {
     errorMessage?.let { msg ->
         AlertDialog(
             onDismissRequest = { errorMessage = null },
-            title = { Text(stringResource(R.string.error)) },
+            title = { Text(stringResource(R.string.error).uppercase()) },
             text = { Text(msg) },
             confirmButton = {
                 TextButton(onClick = { errorMessage = null }) {

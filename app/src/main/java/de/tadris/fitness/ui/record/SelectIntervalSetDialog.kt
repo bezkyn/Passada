@@ -49,7 +49,7 @@ fun SelectIntervalSetDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.selectIntervalSet)) },
+        title = { Text(stringResource(R.string.selectIntervalSet).uppercase()) },
         text = {
             LazyColumn(modifier = Modifier.fillMaxWidth()) {
                 items(sets) { set ->

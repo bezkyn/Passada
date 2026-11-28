@@ -218,7 +218,7 @@ private fun EditWorkoutStartEndContent(
         containerColor = androidx.compose.ui.graphics.Color.Transparent,
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.editWorkoutStartEnd)) },
+                title = { Text(stringResource(R.string.editWorkoutStartEnd).uppercase()) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
                 ),
@@ -303,7 +303,7 @@ private fun EditWorkoutStartEndContent(
     if (showHelpDialog) {
         AlertDialog(
             onDismissRequest = { showHelpDialog = false },
-            title = { Text(stringResource(R.string.editWorkoutStartEnd)) },
+            title = { Text(stringResource(R.string.editWorkoutStartEnd).uppercase()) },
             text = { Text(stringResource(R.string.editStartEndHelp)) },
             confirmButton = {
                 TextButton(onClick = { showHelpDialog = false }) {
@@ -316,7 +316,7 @@ private fun EditWorkoutStartEndContent(
     if (showConfirmDialog) {
         AlertDialog(
             onDismissRequest = { showConfirmDialog = false },
-            title = { Text(stringResource(R.string.saveChangesQuestion)) },
+            title = { Text(stringResource(R.string.saveChangesQuestion).uppercase()) },
             text = { Text(stringResource(R.string.saveChangesQuestionMessage)) },
             confirmButton = {
                 TextButton(onClick = {

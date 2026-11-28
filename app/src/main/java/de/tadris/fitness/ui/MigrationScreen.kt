@@ -61,7 +61,7 @@ fun MigrationScreen(state: InitState, onErrorDismiss: () -> Unit) {
             is InitState.Error -> {
                 AlertDialog(
                     onDismissRequest = onErrorDismiss,
-                    title = { Text(stringResource(R.string.launchError)) },
+                    title = { Text(stringResource(R.string.launchError).uppercase()) },
                     text = { Text(state.exception.message ?: "") },
                     confirmButton = {
                         TextButton(onClick = onErrorDismiss) {

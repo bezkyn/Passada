@@ -184,7 +184,7 @@ private fun ConverterPickerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.selectColoring)) },
+        title = { Text(stringResource(R.string.selectColoring).uppercase()) },
         text = {
             Column {
                 available.forEach { converter ->

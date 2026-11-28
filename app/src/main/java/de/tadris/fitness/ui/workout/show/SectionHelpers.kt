@@ -64,14 +64,12 @@ private fun RowScope.KeyValueText(label: String, value: String) {
     Column(Modifier.weight(1f)) {
         Text(
             label,
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodyLarge,
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Medium,
+        de.tadris.fitness.ui.components.MetricNumber(
+            value = value,
+            style = de.tadris.fitness.ui.theme.PassadaType.numberL,
         )
     }
 }

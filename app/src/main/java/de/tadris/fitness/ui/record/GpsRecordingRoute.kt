@@ -102,7 +102,7 @@ fun GpsRecordingRoute(
     if (showActivityConsent) {
         AlertDialog(
             onDismissRequest = { showActivityConsent = false; vm.finish() },
-            title = { Text(stringResource(R.string.recordingPermissionNotGrantedTitle)) },
+            title = { Text(stringResource(R.string.recordingPermissionNotGrantedTitle).uppercase()) },
             text = { Text(stringResource(R.string.recordingActivityPermissionMessage)) },
             confirmButton = {
                 TextButton(onClick = {
@@ -137,7 +137,7 @@ fun GpsRecordingRoute(
     if (showLocationConsent) {
         AlertDialog(
             onDismissRequest = { showLocationConsent = false; vm.finish() },
-            title = { Text(stringResource(R.string.recordingPermissionNotGrantedTitle)) },
+            title = { Text(stringResource(R.string.recordingPermissionNotGrantedTitle).uppercase()) },
             text = { Text(stringResource(R.string.recordingPermissionNotGrantedMessage)) },
             confirmButton = {
                 TextButton(onClick = {
@@ -163,7 +163,7 @@ fun GpsRecordingRoute(
     if (showNoGpsDialog) {
         AlertDialog(
             onDismissRequest = {},
-            title = { Text(stringResource(R.string.noGpsTitle)) },
+            title = { Text(stringResource(R.string.noGpsTitle).uppercase()) },
             text = { Text(stringResource(R.string.noGpsMessage)) },
             confirmButton = {
                 TextButton(onClick = {

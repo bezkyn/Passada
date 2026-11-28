@@ -110,7 +110,7 @@ fun InterfaceSettingsScreen(onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.preferencesUserInterfaceTitle)) },
+                title = { Text(stringResource(R.string.preferencesUserInterfaceTitle).uppercase()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(

@@ -19,6 +19,9 @@
 
 package de.tadris.fitness.ui.statistics2
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import de.tadris.fitness.ui.theme.PhIcons
 
 import android.app.Application
@@ -150,7 +153,7 @@ private fun StatisticsProgressCard(
                 )
                 Text(
                     text = formatter(data.total),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = de.tadris.fitness.ui.theme.PassadaType.numberXL,
                 )
             }
         }
@@ -185,15 +188,16 @@ private fun StatisticsProgressCard(
                         )
                     }
                     Text(
-                        text = "${formatter(data.dailyAverage)} / ${formatter(data.dailyGoal)}",
-                        style = MaterialTheme.typography.titleMedium,
+                        text = formatter(data.dailyAverage),
+                        style = de.tadris.fitness.ui.theme.PassadaType.numberXL,
+                    )
+                    Text(
+                        text = "/ ${formatter(data.dailyGoal)}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Text(
-                    text = "$pct%",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                de.tadris.fitness.ui.components.PassadaTag(text = "$pct%")
             }
             LinearProgressIndicator(
                 progress = { displayedProgress },
@@ -215,13 +219,33 @@ private fun PeriodChipRow(
     selected: StatisticsPeriod,
     onSelect: (StatisticsPeriod) -> Unit,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    // Controle segmentado: item ativo em coral
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.medium)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
         StatisticsPeriod.entries.forEach { period ->
-            FilterChip(
-                selected = selected == period,
-                onClick = { onSelect(period) },
-                label = { Text(stringResource(period.labelRes)) },
-            )
+            val isSel = selected == period
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(36.dp)
+                    .clip(MaterialTheme.shapes.small)
+                    .background(if (isSel) MaterialTheme.colorScheme.primary else androidx.compose.ui.graphics.Color.Transparent)
+                    .clickable { onSelect(period) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    stringResource(period.labelRes),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (isSel) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                )
+            }
         }
     }
 }
@@ -365,7 +389,7 @@ private fun YearPickerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.selectYear)) },
+        title = { Text(stringResource(R.string.selectYear).uppercase()) },
         text = {
             LazyColumn(state = listState) {
                 items(years) { year ->

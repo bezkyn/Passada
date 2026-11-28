@@ -258,7 +258,7 @@ fun ConfigureExportTargetsScreen(sourceId: String, onBack: () -> Unit) {
     if (showLocalNetworkDialog) {
         AlertDialog(
             onDismissRequest = { showLocalNetworkDialog = false },
-            title = { Text(stringResource(R.string.localNetworkPermissionTitle)) },
+            title = { Text(stringResource(R.string.localNetworkPermissionTitle).uppercase()) },
             text = { Text(stringResource(R.string.localNetworkPermissionMessage)) },
             confirmButton = {
                 TextButton(onClick = {
@@ -277,7 +277,7 @@ fun ConfigureExportTargetsScreen(sourceId: String, onBack: () -> Unit) {
     if (showLocalNetworkDeniedDialog) {
         AlertDialog(
             onDismissRequest = { showLocalNetworkDeniedDialog = false },
-            title = { Text(stringResource(R.string.localNetworkPermissionTitle)) },
+            title = { Text(stringResource(R.string.localNetworkPermissionTitle).uppercase()) },
             text = { Text(stringResource(R.string.localNetworkPermissionDeniedMessage)) },
             confirmButton = {
                 TextButton(onClick = {
@@ -299,7 +299,7 @@ fun ConfigureExportTargetsScreen(sourceId: String, onBack: () -> Unit) {
     pendingDelete?.let { config ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text(stringResource(R.string.delete)) },
+            title = { Text(stringResource(R.string.delete).uppercase()) },
             text = { Text(stringResource(R.string.deleteExportTargetConfirmation)) },
             confirmButton = {
                 TextButton(onClick = {
@@ -324,7 +324,7 @@ private fun SelectTargetTypeDialog(
     val targetTypes = remember { ExportTarget.exportTargetTypes }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.selectExportTarget)) },
+        title = { Text(stringResource(R.string.selectExportTarget).uppercase()) },
         text = {
             Column {
                 targetTypes.forEach { target ->
@@ -356,7 +356,7 @@ private fun HttpPostDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.configureHttpPostRequest)) },
+        title = { Text(stringResource(R.string.configureHttpPostRequest).uppercase()) },
         text = {
             Column {
                 OutlinedTextField(

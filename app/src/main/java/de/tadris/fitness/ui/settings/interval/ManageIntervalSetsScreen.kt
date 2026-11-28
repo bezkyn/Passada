@@ -67,7 +67,7 @@ fun ManageIntervalSetsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.manageIntervalSets)) },
+                title = { Text(stringResource(R.string.manageIntervalSets).uppercase()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(PhIcons.ArrowBack, contentDescription = null)
@@ -128,7 +128,7 @@ private fun CreateIntervalSetDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.createIntervalSet)) },
+        title = { Text(stringResource(R.string.createIntervalSet).uppercase()) },
         text = {
             OutlinedTextField(
                 value = name,

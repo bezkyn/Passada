@@ -61,7 +61,7 @@ fun ImportHandler(vm: ImportViewModel) {
     when (val s = state) {
         is ImportUiState.ShowingChoice -> AlertDialog(
             onDismissRequest = { vm.dismissChoice() },
-            title = { Text(stringResource(R.string.importWorkout)) },
+            title = { Text(stringResource(R.string.importWorkout).uppercase()) },
             text = { Text(stringResource(R.string.importWorkoutMultipleQuestion)) },
             confirmButton = {
                 TextButton(onClick = { fileLauncher.launch("*/*") }) {
@@ -77,7 +77,7 @@ fun ImportHandler(vm: ImportViewModel) {
 
         is ImportUiState.ShowingMassImportConfirm -> AlertDialog(
             onDismissRequest = { vm.dismissMassImportConfirm() },
-            title = { Text(stringResource(R.string.importMultipleGpxFiles)) },
+            title = { Text(stringResource(R.string.importMultipleGpxFiles).uppercase()) },
             text = { Text(stringResource(R.string.importMultipleMessageSelectFolder)) },
             confirmButton = {
                 TextButton(onClick = { folderLauncher.launch(null) }) {
@@ -127,7 +127,7 @@ fun ImportHandler(vm: ImportViewModel) {
 
         is ImportUiState.Error -> AlertDialog(
             onDismissRequest = { vm.resetState() },
-            title = { Text(stringResource(R.string.error)) },
+            title = { Text(stringResource(R.string.error).uppercase()) },
             text = { Text(s.message) },
             confirmButton = {
                 TextButton(onClick = { vm.resetState() }) {

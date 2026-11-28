@@ -85,7 +85,7 @@ internal fun OsmUploadDialog(
 
     AlertDialog(
         onDismissRequest = { if (!uploading) onDismiss() },
-        title = { Text(stringResource(R.string.actionUploadToOSM)) },
+        title = { Text(stringResource(R.string.actionUploadToOSM).uppercase()) },
         text = {
             if (uploading) {
                 Box(

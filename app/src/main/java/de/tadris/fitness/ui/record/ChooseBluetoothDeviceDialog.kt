@@ -65,7 +65,7 @@ fun ChooseBluetoothDeviceDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.selectBluetoothDevice)) },
+        title = { Text(stringResource(R.string.selectBluetoothDevice).uppercase()) },
         confirmButton = {},
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }

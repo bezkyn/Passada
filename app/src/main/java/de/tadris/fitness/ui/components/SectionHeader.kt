@@ -19,6 +19,10 @@
 
 package de.tadris.fitness.ui.components
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -50,14 +54,24 @@ fun SectionHeader(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // marca inclinada coral antes do título (assinatura do Passada)
+                Box(
+                    Modifier
+                        .padding(end = 8.dp)
+                        .size(width = 10.dp, height = 18.dp)
+                        .clip(SkewShape(16f, 1.dp))
+                        .background(de.tadris.fitness.ui.theme.Brand.Coral)
+                )
+                Text(
+                    text = title.uppercase(),
+                    style = de.tadris.fitness.ui.theme.PassadaType.title2,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
             trailingContent()
         }
-        HorizontalDivider(Modifier.padding(top = 4.dp))
+        Spacer(Modifier.height(4.dp))
     }
 }
 
