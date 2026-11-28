@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.steps
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -260,7 +262,7 @@ fun StepsSettingsScreen(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = PhIcons.ArrowBack,
                             contentDescription = null,
                         )
                     }

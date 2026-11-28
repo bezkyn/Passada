@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.settings
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
@@ -162,14 +164,14 @@ fun ConfigureExportTargetsScreen(sourceId: String, onBack: () -> Unit) {
                 title = { Text(stringResource(ExportSource.getTitle(sourceId))) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(PhIcons.ArrowBack, contentDescription = null)
                     }
                 },
             )
         },
         floatingActionButton = {
             FloatingActionButton(onClick = { showSelectTypeDialog = true }) {
-                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add))
+                Icon(PhIcons.Add, contentDescription = stringResource(R.string.add))
             }
         },
     ) { padding ->
@@ -208,7 +210,7 @@ fun ConfigureExportTargetsScreen(sourceId: String, onBack: () -> Unit) {
                             trailingContent = {
                                 IconButton(onClick = { pendingDelete = config }) {
                                     Icon(
-                                        Icons.Default.Delete,
+                                        PhIcons.Delete,
                                         contentDescription = stringResource(R.string.delete),
                                         tint = MaterialTheme.colorScheme.error,
                                     )

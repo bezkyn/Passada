@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.settings.workout_type
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -100,14 +102,14 @@ fun ManageWorkoutTypesScreen(
                 title = { Text(stringResource(R.string.customWorkoutTypesTitle)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(PhIcons.ArrowBack, contentDescription = null)
                     }
                 },
             )
         },
         floatingActionButton = {
             FloatingActionButton(onClick = { onEditType(null) }) {
-                Icon(Icons.Default.Add, contentDescription = null)
+                Icon(PhIcons.Add, contentDescription = null)
             }
         },
     ) { padding ->

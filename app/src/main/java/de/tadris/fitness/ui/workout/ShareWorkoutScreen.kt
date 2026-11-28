@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.workout
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.app.Activity
 import android.app.Application
 import android.os.Handler
@@ -145,13 +147,13 @@ private fun ShareWorkoutContent(
                 title = { Text(stringResource(R.string.share)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(PhIcons.ArrowBack, contentDescription = null)
                     }
                 },
                 actions = {
                     IconButton(onClick = { captureAndShare() }) {
                         Icon(
-                            Icons.Default.Share,
+                            PhIcons.Share,
                             contentDescription = stringResource(R.string.share)
                         )
                     }

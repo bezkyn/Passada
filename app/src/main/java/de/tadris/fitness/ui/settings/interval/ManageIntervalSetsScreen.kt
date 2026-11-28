@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.settings.interval
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -68,14 +70,14 @@ fun ManageIntervalSetsScreen(
                 title = { Text(stringResource(R.string.manageIntervalSets)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(PhIcons.ArrowBack, contentDescription = null)
                     }
                 },
             )
         },
         floatingActionButton = {
             FloatingActionButton(onClick = { showCreateDialog = true }) {
-                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.createIntervalSet))
+                Icon(PhIcons.Add, contentDescription = stringResource(R.string.createIntervalSet))
             }
         },
     ) { padding ->

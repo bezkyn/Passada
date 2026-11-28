@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.statistics2
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.app.Application
 import android.app.DatePickerDialog
 import androidx.compose.animation.core.animateFloatAsState
@@ -281,7 +283,7 @@ private fun TimeFrameNavigationRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = { onShift(-1) }) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+            Icon(PhIcons.ArrowBack, contentDescription = null)
         }
         Text(
             text = label,
@@ -295,7 +297,7 @@ private fun TimeFrameNavigationRow(
             style = MaterialTheme.typography.bodyLarge,
         )
         IconButton(onClick = { onShift(+1) }, enabled = canShiftForward) {
-            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
+            Icon(PhIcons.ArrowForward, contentDescription = null)
         }
     }
 

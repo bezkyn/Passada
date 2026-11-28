@@ -18,6 +18,8 @@
  */
 package de.tadris.fitness.ui.dashboard
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.content.Context
 import android.hardware.Sensor
 import android.hardware.SensorManager
@@ -151,7 +153,7 @@ fun DashboardScreen(
                     }
                     IconButton(onClick = onSettings) {
                         Icon(
-                            imageVector = Icons.Default.Settings,
+                            imageVector = PhIcons.Settings,
                             contentDescription = stringResource(R.string.settings),
                         )
                     }

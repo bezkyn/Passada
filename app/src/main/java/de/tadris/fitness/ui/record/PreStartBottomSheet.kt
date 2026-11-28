@@ -18,6 +18,8 @@
  */
 package de.tadris.fitness.ui.record
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -135,7 +137,7 @@ fun PreStartBottomSheet(
 
             IconButton(onClick = onSettings) {
                 Icon(
-                    imageVector = Icons.Default.Settings,
+                    imageVector = PhIcons.Settings,
                     contentDescription = null,
                 )
             }
@@ -204,7 +206,7 @@ fun PreStartBottomSheet(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Default.PlayArrow,
+                        imageVector = PhIcons.PlayArrow,
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(20.dp),

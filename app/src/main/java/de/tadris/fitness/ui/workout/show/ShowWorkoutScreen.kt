@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.workout.show
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.app.Activity
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -200,7 +202,7 @@ private fun ShowWorkoutContent(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            PhIcons.ArrowBack,
                             contentDescription = stringResource(R.string.actionBack)
                         )
                     }
@@ -208,7 +210,7 @@ private fun ShowWorkoutContent(
                 actions = {
                     IconButton(onClick = { showMenu = true }) {
                         Icon(
-                            Icons.Default.MoreVert,
+                            PhIcons.MoreVert,
                             contentDescription = stringResource(R.string.more)
                         )
                     }

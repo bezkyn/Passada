@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.settings
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -63,7 +65,7 @@ fun ProfileSettingsScreen(onBack: () -> Unit) {
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = PhIcons.ArrowBack,
                             contentDescription = null,
                         )
                     }

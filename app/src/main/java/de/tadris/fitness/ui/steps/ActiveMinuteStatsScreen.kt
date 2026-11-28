@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.steps
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.app.Application
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -51,7 +53,7 @@ fun ActiveMinuteStatsScreen(onBack: () -> Unit) {
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = PhIcons.ArrowBack,
                             contentDescription = null,
                         )
                     }

@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.dashboard
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -95,7 +97,7 @@ internal fun DashboardFab(
 
         FloatingActionButton(onClick = onToggle) {
             Icon(
-                imageVector = if (expanded) Icons.Default.Close else Icons.Default.Add,
+                imageVector = if (expanded) PhIcons.Close else PhIcons.Add,
                 contentDescription = null,
             )
         }

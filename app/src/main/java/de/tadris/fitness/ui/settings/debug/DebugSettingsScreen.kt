@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.settings.debug
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
@@ -111,7 +113,7 @@ fun DebugSettingsScreen(
                 title = { Text(stringResource(R.string.preferencesDebugTitle)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(PhIcons.ArrowBack, contentDescription = null)
                     }
                 },
             )

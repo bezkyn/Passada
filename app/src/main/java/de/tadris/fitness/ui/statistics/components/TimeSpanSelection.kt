@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.statistics.components
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -184,7 +186,7 @@ fun TimeSpanSelection(
                         .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
                         .fillMaxWidth(),
                     text = stringResource(selectedAggregationSpan.title),
-                    icon = Icons.Default.ArrowDropDown,
+                    icon = PhIcons.ArrowDropDown,
                     onClick = { dropdownExpanded = true }
                 )
                 
@@ -212,7 +214,7 @@ fun TimeSpanSelection(
                 
                 SelectorButton(
                     text = dateFormatter.format(GregorianCalendar().apply { timeInMillis = selectedDateMillis }),
-                    icon = Icons.Default.DateRange,
+                    icon = PhIcons.DateRange,
                     onClick = { showDatePicker = true },
                     modifier = Modifier.weight(1f)
                 )

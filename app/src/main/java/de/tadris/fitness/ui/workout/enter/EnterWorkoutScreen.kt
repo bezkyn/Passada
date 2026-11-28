@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.workout.enter
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.app.Application
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
@@ -142,13 +144,13 @@ private fun EnterWorkoutContent(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(PhIcons.ArrowBack, contentDescription = null)
                     }
                 },
                 actions = {
                     IconButton(onClick = { vm.save() }) {
                         Icon(
-                            Icons.Default.Check,
+                            PhIcons.Check,
                             contentDescription = stringResource(R.string.actionSave)
                         )
                     }

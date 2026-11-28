@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.settings
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.Manifest
 import android.content.Intent
 import android.net.Uri
@@ -171,7 +173,7 @@ fun BackupSettingsScreen(
                 title = { Text(stringResource(R.string.preferencesBackupTitle)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(PhIcons.ArrowBack, contentDescription = null)
                     }
                 },
             )

@@ -18,6 +18,8 @@
  */
 package de.tadris.fitness.ui.statistics
 
+import de.tadris.fitness.ui.theme.PhIcons
+
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -196,7 +198,7 @@ fun StatsHistoryScreen() {
                         Box {
                             IconButton(onClick = { expanded = true }) {
                                 Icon(
-                                    imageVector = Icons.Default.MoreVert,
+                                    imageVector = PhIcons.MoreVert,
                                     contentDescription = "Select property"
                                 )
                             }
