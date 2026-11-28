@@ -94,4 +94,13 @@
     <string name="less_details">Menos detalhes</string>
     <string name="time_range">%1$s às %2$s</string>
     <string name="map_theme_passada">Passada (neutro, segue o app)</string>
+    <string name="steps_today">Passos hoje</string>
+    <string name="goal_reached">Meta batida</string>
+    <string name="active_minutes_short">%1$d min ativos</string>
+    <string name="steps_prompt_title">Contador de passos</string>
+    <string name="steps_prompt_text">Conte seus passos o dia todo com o sensor do celular, gastando pouquíssima bateria.</string>
+    <string name="not_now">Agora não</string>
+    <string name="steps_label">Passos</string>
+    <string name="estimated">estimado</string>
+    <string name="steps_in_workout">Passos nesta atividade</string>
 </resources>

@@ -94,4 +94,13 @@
     <string name="less_details">Less details</string>
     <string name="time_range">%1$s to %2$s</string>
     <string name="map_theme_passada">Passada (neutral, follows app)</string>
+    <string name="steps_today">Steps today</string>
+    <string name="goal_reached">Goal reached</string>
+    <string name="active_minutes_short">%1$d active min</string>
+    <string name="steps_prompt_title">Step counter</string>
+    <string name="steps_prompt_text">Count your steps all day, using the phone sensor with very little battery.</string>
+    <string name="not_now">Not now</string>
+    <string name="steps_label">Steps</string>
+    <string name="estimated">estimated</string>
+    <string name="steps_in_workout">Steps during this activity</string>
 </resources>

@@ -208,10 +208,32 @@ fun DashboardScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            val stepsItem: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
+                // Pedômetro do dia (ou convite para ativar)
+                if (vm.stepTrackingEnabled) {
+                    item {
+                        PassadaStepsCard(
+                            todaySteps = todaySteps,
+                            stepGoal = stepGoal,
+                            todayActiveMinutes = todayActiveMinutes,
+                            todayDistanceMeters = todayDistanceMeters,
+                            weekly = weeklyStepChart,
+                            onClick = onStepDetails,
+                            onGoalClick = { showGoalDialog = true },
+                        )
+                    }
+                } else if (stepSensorSupported && !stepTrackingPromptDismissed) {
+                    item {
+                        PassadaStepsPrompt(onEnable = onStepDetails, onDismiss = { vm.dismissStepTrackingPrompt() })
+                    }
+                }
+            }
             if (workouts.isEmpty()) {
+                stepsItem()
                 item { EmptyDashboard(onRecord = { fabExpanded = true }, onImport = onImport) }
             } else {
                 item { ThisWeekCard(allWorkouts = workouts) }
+                stepsItem()
                 item {
                     SectionTitle(stringResource(R.string.recent_activities)) {
                         Text(
@@ -227,19 +249,6 @@ fun DashboardScreen(
                         workout = workout,
                         onClick = { onWorkoutClick(workout) },
                         onLongClick = { workoutToDelete = workout },
-                    )
-                }
-            }
-            if (vm.stepTrackingEnabled || todaySteps > 0) {
-                item {
-                    StepsTodayCard(
-                        todaySteps = todaySteps,
-                        stepGoal = stepGoal,
-                        todayActiveMinutes = todayActiveMinutes,
-                        todayDistanceMeters = todayDistanceMeters,
-                        weeklyStepChart = weeklyStepChart,
-                        onGoalClick = { showGoalDialog = true },
-                        onActiveMinuteClick = onActiveMinuteStats,
                     )
                 }
             }
