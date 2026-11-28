@@ -18,8 +18,15 @@
   -->
 
 <resources>
-    <color name="colorPrimary">#FB8C00</color>
-    <color name="colorPrimaryDark">#EF6C00</color>
+    <!-- Passada: cores da marca -->
+    <color name="passada_coral">#FF4B3E</color>
+    <color name="passada_lime">#C6F432</color>
+    <color name="passada_ink">#0E1116</color>
+    <color name="passada_steel">#191D24</color>
+    <color name="passada_ice">#F4F6F8</color>
+
+    <color name="colorPrimary">#FF4B3E</color>
+    <color name="colorPrimaryDark">#D42F22</color>
     <color name="colorPrimaryDebug">#005DD7</color>
 
     <color name="colorPrimaryRunning">#43A047</color>
@@ -31,7 +38,7 @@
     <color name="colorPrimarySkating">#D6CC00</color>
     <color name="colorPrimaryDarkSkating">#9E9600</color>
 
-    <color name="colorAccent">#4CAF50</color>
+    <color name="colorAccent">#FF4B3E</color>
 
     <color name="colorPrimaryHiking">#009688</color>
     <color name="colorPrimaryDarkHiking">#007267</color>
@@ -53,7 +60,7 @@
     <color name="heartRateStateFailed">#F44336</color>
 
     <color name="diagramHeight">#0078B8</color>
-    <color name="diagramSpeed">#FB8C00</color>
+    <color name="diagramSpeed">#FF4B3E</color>
     <color name="diagramHeartRate">#F44336</color>
     <color name="diagramInclination">#009688</color>
     <color name="diagramFrequency">#FB8C00</color>
@@ -69,5 +76,5 @@
     <color name="locationCircleStroke">#ffffff</color>
     <color name="locationCircle">#2a7fff</color>
 
-    <color name="colorGpsFix">#ff6600</color>
+    <color name="colorGpsFix">#FF4B3E</color>
 </resources>

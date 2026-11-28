@@ -199,7 +199,7 @@ private fun ShareWorkoutContent(
                     painter = painterResource(R.drawable.logo_small),
                     contentDescription = null,
                     tint = Color.Unspecified,
-                    modifier = Modifier.size(35.dp, 45.dp),
+                    modifier = Modifier.size(40.dp),
                 )
                 Text(
                     text = stringResource(R.string.app_name),
