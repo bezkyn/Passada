@@ -71,4 +71,17 @@
     <string name="about_version_line">Versão %1$s · código aberto · sem anúncios</string>
     <string name="about_credit">Baseado no FitoTrack, de Jannis Scheibe e colaboradores. Obrigado a todos que construíram a base.</string>
     <string name="advanced_options">Opções avançadas</string>
+    <string name="lock_screen">Bloquear tela</string>
+    <string name="finish">Finalizar</string>
+    <string name="hold_to_confirm">segure para confirmar</string>
+    <string name="completed">Concluída</string>
+    <string name="completed_title">Boa, %1$s concluída!</string>
+    <string name="pace_per_km">ritmo /km</string>
+    <string name="field_name">Nome</string>
+    <string name="field_name_hint">%1$s · 1º dia</string>
+    <string name="field_type">Tipo</string>
+    <string name="field_comment_hint">Como foi? (opcional)</string>
+    <string name="discard">Descartar</string>
+    <string name="screen_locked">Tela bloqueada</string>
+    <string name="hold_to_unlock">Segure para desbloquear</string>
 </resources>

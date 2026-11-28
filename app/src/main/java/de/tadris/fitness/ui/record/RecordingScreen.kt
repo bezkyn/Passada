@@ -18,6 +18,7 @@
  */
 package de.tadris.fitness.ui.record
 
+import androidx.compose.foundation.border
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -66,30 +67,34 @@ fun InfoSlotsGrid(
     recordingState: RecordingState,
     onSlotClick: (slot: Int, isLongClick: Boolean) -> Unit,
 ) {
-    // Grade 2x2 de cartões: linha de cima = 0,1; de baixo = 2,3. Toque troca o dado, toque longo abre opções.
-    val accents = listOf(
-        de.tadris.fitness.ui.theme.PassadaTheme.colors.distance,
-        de.tadris.fitness.ui.theme.PassadaTheme.colors.pace,
-        de.tadris.fitness.ui.theme.PassadaTheme.colors.speed,
-        de.tadris.fitness.ui.theme.PassadaTheme.colors.energy,
+    val pc = de.tadris.fitness.ui.theme.PassadaTheme.colors
+    val look = listOf(
+        de.tadris.fitness.R.drawable.ph_path to pc.distance,
+        de.tadris.fitness.R.drawable.ph_lightning to pc.pace,
+        de.tadris.fitness.R.drawable.ph_gauge to pc.speed,
+        de.tadris.fitness.R.drawable.ph_fire to pc.energy,
     )
     Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
         for (row in 0..1) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
                 for (slot in (row * 2)..(row * 2 + 1)) {
                     val info = slots.getOrNull(slot)
-                    Box(
+                    Row(
                         modifier = Modifier
                             .weight(1f)
                             .clip(MaterialTheme.shapes.large)
-                            .background(MaterialTheme.colorScheme.surfaceContainer)
-                            .combinedClickable(
-                                onClick = { onSlotClick(slot, false) },
-                                onLongClick = { onSlotClick(slot, true) }
-                            )
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                            .background(pc.s1)
+                            .androidx_border(pc.line)
+                            .combinedClickable(onClick = { onSlotClick(slot, false) }, onLongClick = { onSlotClick(slot, true) })
+                            .padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp),
                     ) {
-                        InfoSlotCell(info, accents[slot])
+                        de.tadris.fitness.ui.components.IconTile(painterResource(look[slot].first), look[slot].second, size = 36.dp)
+                        Column {
+                            de.tadris.fitness.ui.components.MetricNumber(info?.value ?: "", style = de.tadris.fitness.ui.theme.PassadaType.numberL)
+                            Text(info?.title ?: "", style = MaterialTheme.typography.labelSmall, color = pc.muted, maxLines = 1)
+                        }
                     }
                 }
             }
@@ -97,20 +102,8 @@ fun InfoSlotsGrid(
     }
 }
 
-@Composable
-private fun InfoSlotCell(info: InfoSlot?, accent: androidx.compose.ui.graphics.Color) {
-    Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(8.dp).clip(de.tadris.fitness.ui.components.SkewShape(12f, 1.dp)).background(accent))
-            androidx.compose.foundation.layout.Spacer(Modifier.size(6.dp))
-            de.tadris.fitness.ui.components.PassadaLabel(info?.title ?: "")
-        }
-        de.tadris.fitness.ui.components.MetricNumber(
-            value = info?.value ?: "",
-            style = de.tadris.fitness.ui.theme.PassadaType.numberL.copy(fontSize = 30.sp, lineHeight = 30.sp),
-        )
-    }
-}
+private fun Modifier.androidx_border(c: androidx.compose.ui.graphics.Color) =
+    this.then(Modifier.border(1.dp, c, androidx.compose.foundation.shape.RoundedCornerShape(18.dp)))
 
 @Composable
 fun RecordingTimeDisplay(activeDuration: Long, distanceUnitUtils: DistanceUnitUtils) {

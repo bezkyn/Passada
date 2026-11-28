@@ -16,18 +16,19 @@
  *     You should have received a copy of the GNU General Public License
  *     along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+
 package de.tadris.fitness.ui.record
 
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.clickable
 import android.widget.Toast
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,13 +43,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -60,26 +58,37 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import de.tadris.fitness.R
-import de.tadris.fitness.recording.RecordingState
+import de.tadris.fitness.recording.event.RecordingState
+import de.tadris.fitness.ui.components.IconTile
+import de.tadris.fitness.ui.components.MetricNumber
+import de.tadris.fitness.ui.components.PassadaTag
+import de.tadris.fitness.ui.components.SkewShape
+import de.tadris.fitness.ui.theme.Brand
+import de.tadris.fitness.ui.theme.PassadaTheme
+import de.tadris.fitness.ui.theme.PassadaType
 import de.tadris.fitness.util.unit.DistanceUnitUtils
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+/**
+ * Parte de baixo da gravação (proposta, páginas 26 e 27): tag de estado e tipo, cronômetro de 84 sp,
+ * quatro cartões de métrica e os controles (bloquear, pausar, mapa) ou, pausado, Retomar e Finalizar.
+ */
 @Composable
 fun RecordingActiveBottomSheet(
     activeDuration: Long,
@@ -89,208 +98,117 @@ fun RecordingActiveBottomSheet(
     onPauseResume: () -> Unit,
     onStop: () -> Unit,
     onSlotClick: (slot: Int, isLongClick: Boolean) -> Unit,
+    workoutTypeTitle: String = "",
+    onLock: () -> Unit = {},
+    onToggleMap: () -> Unit = {},
 ) {
-    val navBottomPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val pc = PassadaTheme.colors
+    val nav = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val paused = recordingState == RecordingState.MANUAL_PAUSE || recordingState == RecordingState.AUTO_PAUSE
+    val haptic = LocalHapticFeedback.current
 
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
+        Modifier.fillMaxSize().background(pc.bg).padding(horizontal = 16.dp).padding(bottom = nav + 18.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Estado (tag inclinada) e cronômetro grande
-        val paused = recordingState == RecordingState.MANUAL_PAUSE
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (paused) {
-                de.tadris.fitness.ui.components.PassadaTag(
-                    text = stringResource(R.string.paused_state),
-                    icon = painterResource(R.drawable.ic_pause),
-                )
-            } else {
-                de.tadris.fitness.ui.components.PassadaTag(
-                    text = stringResource(R.string.recording_state),
-                    container = de.tadris.fitness.ui.theme.Brand.Coral,
-                    content = androidx.compose.ui.graphics.Color.White,
-                    icon = painterResource(R.drawable.ic_record_24dp),
-                )
-            }
+        Spacer(Modifier.height(10.dp))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (paused) PassadaTag(stringResource(R.string.paused_state), icon = painterResource(R.drawable.ph_pause_fill))
+            else PassadaTag(stringResource(R.string.recording_state), container = Brand.Coral, content = Color.White, icon = painterResource(R.drawable.ic_record_24dp))
+            if (workoutTypeTitle.isNotEmpty()) Text(workoutTypeTitle, style = MaterialTheme.typography.bodyMedium, color = pc.muted)
         }
         Text(
-            text = distanceUnitUtils.getHourMinuteSecondTime(activeDuration),
-            style = de.tadris.fitness.ui.theme.PassadaType.display,
+            distanceUnitUtils.getHourMinuteSecondTime(activeDuration).removePrefix("0:"),
+            style = PassadaType.display, color = pc.ink, textAlign = TextAlign.Center, maxLines = 1,
             modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-            maxLines = 1,
         )
-        Text(
-            text = stringResource(R.string.moving_time),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-        )
+        Text(stringResource(R.string.moving_time), style = MaterialTheme.typography.bodySmall, color = pc.muted)
+        Spacer(Modifier.height(14.dp))
+        InfoSlotsGrid(slots = infoSlots, recordingState = recordingState, onSlotClick = onSlotClick)
+        Spacer(Modifier.weight(1f))
 
-        Spacer(modifier = Modifier.height(14.dp))
-
-        // Info slots grid
-        InfoSlotsGrid(
-            slots = infoSlots,
-            recordingState = recordingState,
-            onSlotClick = onSlotClick,
-        )
-
-        Spacer(modifier = Modifier.height(18.dp))
-
-        // Action row
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = navBottomPadding + 8.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            // Left placeholder for symmetry
-            Box(modifier = Modifier.size(64.dp))
-
-            // Center: Pause/Resume FAB
-            val haptic = LocalHapticFeedback.current
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                val pauseLabel = if (recordingState == RecordingState.MANUAL_PAUSE) stringResource(R.string.recording_resume) else stringResource(R.string.recording_pause)
-                Box(
-                    modifier = Modifier
-                        .size(width = 92.dp, height = 72.dp)
-                        .clip(de.tadris.fitness.ui.components.SkewShape(10f, 18.dp))
-                        .background(if (recordingState == RecordingState.MANUAL_PAUSE) de.tadris.fitness.ui.theme.Brand.Lime else de.tadris.fitness.ui.theme.Brand.Coral)
-                        .semantics { contentDescription = pauseLabel }
-                        .clickable { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onPauseResume() },
-                    contentAlignment = Alignment.Center,
+        if (paused) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(
+                    Modifier.weight(1f).height(64.dp).clip(RoundedCornerShape(16.dp)).background(Brand.Lime)
+                        .clickable(role = Role.Button) { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onPauseResume() },
+                    horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(
-                        painter = if (recordingState == RecordingState.MANUAL_PAUSE) {
-                            painterResource(R.drawable.ic_resume)
-                        } else {
-                            painterResource(R.drawable.ic_pause)
-                        },
-                        contentDescription = null,
-                        tint = if (recordingState == RecordingState.MANUAL_PAUSE) de.tadris.fitness.ui.theme.Brand.Ink else androidx.compose.ui.graphics.Color.White,
-                        modifier = Modifier.size(32.dp),
-                    )
+                    Icon(painterResource(R.drawable.ph_play_fill), null, tint = Brand.Ink, modifier = Modifier.size(22.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.recording_resume).uppercase(), style = PassadaType.title2, color = Brand.Ink)
                 }
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = if (recordingState == RecordingState.MANUAL_PAUSE) stringResource(R.string.recording_resume) else stringResource(
-                        R.string.recording_pause
-                    ),
-                    style = MaterialTheme.typography.labelSmall,
-                )
+                HoldToFinishButton(onStop, Modifier.weight(1f))
             }
-
-            // Right: Hold to stop button
-            HoldToStopButton(onStop = onStop)
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(26.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+                SquareControl(R.drawable.ph_lock, stringResource(R.string.lock_screen), onLock)
+                val pauseLabel = stringResource(R.string.recording_pause)
+                Box(
+                    Modifier.size(92.dp, 76.dp)
+                        .shadow(14.dp, SkewShape(10f, 18.dp), ambientColor = Brand.Coral, spotColor = Brand.Coral)
+                        .clip(SkewShape(10f, 18.dp)).background(Brand.Coral)
+                        .semantics { contentDescription = pauseLabel }
+                        .clickable(role = Role.Button) { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onPauseResume() },
+                    contentAlignment = Alignment.Center,
+                ) { Icon(painterResource(R.drawable.ph_pause_fill), null, tint = Color.White, modifier = Modifier.size(34.dp)) }
+                SquareControl(R.drawable.ph_map, stringResource(R.string.workoutRoute), onToggleMap)
+            }
         }
     }
 }
 
 @Composable
-fun HoldToStopButton(onStop: () -> Unit) {
+private fun SquareControl(icon: Int, label: String, onClick: () -> Unit) {
+    val pc = PassadaTheme.colors
+    Box(
+        Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)).background(pc.s1).border(1.dp, pc.line, RoundedCornerShape(16.dp))
+            .semantics { contentDescription = label }.clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Icon(painterResource(icon), null, tint = pc.ink, modifier = Modifier.size(22.dp)) }
+}
+
+/** "Finalizar": segure por 2 s para confirmar; a borda vai se preenchendo em coral. */
+@Composable
+fun HoldToFinishButton(onStop: () -> Unit, modifier: Modifier = Modifier) {
+    val pc = PassadaTheme.colors
     val progress = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
     val currentOnStop by rememberUpdatedState(onStop)
     val haptic = LocalHapticFeedback.current
     var pressing by remember { mutableStateOf(false) }
     val context = LocalContext.current
-    val errorColor = MaterialTheme.colorScheme.error
-    val errorContainerColor = MaterialTheme.colorScheme.errorContainer
-    val onErrorContainerColor = MaterialTheme.colorScheme.onErrorContainer
+    LaunchedEffect(pressing) { if (pressing) while (true) { delay(100); haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick) } }
 
-    LaunchedEffect(pressing) {
-        if (pressing) {
-            while (true) {
-                delay(100)
-                haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+    Box(
+        modifier.height(64.dp).clip(RoundedCornerShape(16.dp)).background(pc.s1).border(1.dp, pc.line, RoundedCornerShape(16.dp))
+            .pointerInput(Unit) {
+                detectTapGestures(onPress = {
+                    pressing = true
+                    val job = scope.launch {
+                        progress.animateTo(1f, tween(2000, easing = LinearEasing))
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        currentOnStop()
+                    }
+                    tryAwaitRelease()
+                    pressing = false
+                    if (job.isActive) {
+                        job.cancel()
+                        if (progress.value < 0.3f) Toast.makeText(context, R.string.recording_hold_to_stop, Toast.LENGTH_SHORT).show()
+                        scope.launch { progress.animateTo(0f, tween(200)) }
+                    }
+                })
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.fillMaxSize()) { drawRect(Brand.Coral.copy(alpha = 0.22f), size = size.copy(width = size.width * progress.value)) }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(painterResource(R.drawable.ph_flag_fill), null, tint = pc.coralText, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.finish).uppercase(), style = PassadaType.title2, color = pc.coralText)
             }
+            Text(stringResource(R.string.hold_to_confirm), style = MaterialTheme.typography.labelSmall, color = pc.muted)
         }
-    }
-
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(
-            modifier = Modifier
-                .size(64.dp)
-                .pointerInput(Unit) {
-                    detectTapGestures(
-                        onPress = {
-                            pressing = true
-                            val job = scope.launch {
-                                progress.animateTo(
-                                    1f,
-                                    animationSpec = tween(2000, easing = LinearEasing),
-                                )
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                currentOnStop()
-                            }
-                            tryAwaitRelease()
-                            pressing = false
-                            if (job.isActive) {
-                                job.cancel()
-                                if (progress.value < 0.3f) {
-                                    Toast.makeText(
-                                        context,
-                                        R.string.recording_hold_to_stop,
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                }
-                                scope.launch {
-                                    progress.animateTo(0f, animationSpec = tween(200))
-                                }
-                            }
-                        }
-                    )
-                },
-            contentAlignment = Alignment.Center,
-        ) {
-            // Background circle
-            Surface(
-                shape = CircleShape,
-                color = errorContainerColor,
-                modifier = Modifier.size(52.dp),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    // Stop square icon
-                    Box(
-                        modifier = Modifier
-                            .size(16.dp)
-                            .background(onErrorContainerColor, RoundedCornerShape(2.dp)),
-                    )
-                }
-            }
-
-            // Progress arc ring
-            val p = progress.value
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                if (p > 0f) {
-                    val strokeWidth = 4.dp.toPx()
-                    drawArc(
-                        color = errorColor,
-                        startAngle = -90f,
-                        sweepAngle = 360f * p,
-                        useCenter = false,
-                        style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
-                        topLeft = Offset(strokeWidth / 2, strokeWidth / 2),
-                        size = Size(size.width - strokeWidth, size.height - strokeWidth),
-                    )
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = stringResource(R.string.stop),
-            style = MaterialTheme.typography.labelSmall,
-        )
     }
 }

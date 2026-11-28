@@ -237,11 +237,8 @@ abstract class RecordingViewModel(application: Application) : AndroidViewModel(a
         val current = AggregatedRecordingValuesEvent.getCurrent()
         EventBus.getDefault().post(WorkoutActionStop(reason))
         if (current.recordedSomething) {
-            if (instance.userPreferences.askForComment) {
-                _showCommentDialog.value = true
-            } else {
-                finish()
-            }
+            // Passada: sempre mostra a tela "Concluir e salvar"
+            _showCommentDialog.value = true
         } else {
             if (current.currentState == RecordingState.IDLE) {
                 showToast(R.string.noWorkoutStarted)
@@ -291,10 +288,19 @@ abstract class RecordingViewModel(application: Application) : AndroidViewModel(a
         _selectInfoDialogSlot.value = null
     }
 
+    /** Passada: descarta a atividade recém-gravada (botão "Descartar"). */
+    fun discardLastWorkout() {
+        val workout = instance.db.workoutDao().getLastWorkout()
+        if (workout != null) instance.db.workoutDao().deleteWorkout(workout)
+        _showCommentDialog.value = false
+        showToast(de.tadris.fitness.R.string.workoutDiscarded)
+        finish()
+    }
+
     fun onCommentEntered(comment: String) {
         val workout = instance.db.workoutDao().getLastWorkout()
         if (workout != null) {
-            instance.db.workoutDao().updateWorkout(workout.copy(comment = comment))
+            instance.db.workoutDao().updateWorkout(workout.copy(comment = comment.ifBlank { workout.comment }))
         }
         _showCommentDialog.value = false
         finish()

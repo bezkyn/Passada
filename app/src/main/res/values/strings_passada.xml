@@ -71,4 +71,17 @@
     <string name="about_version_line">Version %1$s · open source · no ads</string>
     <string name="about_credit">Based on FitoTrack, by Jannis Scheibe and contributors. Thanks to everyone who built the foundation.</string>
     <string name="advanced_options">Advanced options</string>
+    <string name="lock_screen">Lock screen</string>
+    <string name="finish">Finish</string>
+    <string name="hold_to_confirm">hold to confirm</string>
+    <string name="completed">Completed</string>
+    <string name="completed_title">Nice, %1$s completed!</string>
+    <string name="pace_per_km">pace /km</string>
+    <string name="field_name">Name</string>
+    <string name="field_name_hint">%1$s · day 1</string>
+    <string name="field_type">Type</string>
+    <string name="field_comment_hint">How did it go? (optional)</string>
+    <string name="discard">Discard</string>
+    <string name="screen_locked">Screen locked</string>
+    <string name="hold_to_unlock">Hold to unlock</string>
 </resources>
