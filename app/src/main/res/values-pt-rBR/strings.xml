@@ -438,6 +438,7 @@
     <string name="pref_use_system_colors">Cores Dinâmicas (Material You)</string>
     <string name="system_theme">Sistema</string>
     <string name="light_theme">Claro</string>
+    <string name="oled_theme">Escuro OLED (preto puro)</string>
     <string name="dark_theme">Escuro</string>
     <string name="metric_unit_system">Métrico</string>
     <string name="metric_with_m_s_unit_system">Métrico com m/s</string>

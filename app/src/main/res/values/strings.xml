@@ -597,6 +597,7 @@
     <string name="system_theme">System</string>
     <string name="light_theme">Light</string>
     <string name="dark_theme">Dark</string>
+    <string name="oled_theme">Dark OLED (pure black)</string>
     <string name="metric_unit_system">Metric</string>
     <string name="metric_with_m_s_unit_system">Metric with m/s</string>
     <string name="imperial_unit_system">Imperial</string>

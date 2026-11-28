@@ -26,6 +26,9 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
@@ -120,32 +123,72 @@ val unspecified_scheme = ColorFamily(
     Color.Unspecified, Color.Unspecified, Color.Unspecified, Color.Unspecified
 )
 
+/** Tokens extras do Passada (cores de métricas, destaques). Use `PassadaTheme.colors`. */
+val LocalPassadaColors = staticCompositionLocalOf { PassadaDark }
+
+object PassadaTheme {
+    val colors: PassadaColors
+        @Composable @ReadOnlyComposable get() = LocalPassadaColors.current
+}
+
+/** Valores da preferência "themeSetting". */
+object ThemeSetting {
+    const val SYSTEM = "0"
+    const val DARK = "1"
+    const val LIGHT = "2"
+    const val OLED = "3"
+}
+
 @Composable
-fun FitoTrackTheme(
+fun PassadaTheme(
     content: @Composable () -> Unit
 ) {
   val context = LocalContext.current
   val prefs = remember { Instance.getInstance(context).userPreferences }
   val themeSetting = remember { prefs.themeSetting }
   val useSystemColors = remember { prefs.useSystemColors }
+  val systemDark = isSystemInDarkTheme()
+  val oled = themeSetting == ThemeSetting.OLED
   val darkTheme = when (themeSetting) {
-      "1" -> true
-      "2" -> false
-      else -> isSystemInDarkTheme()
+      ThemeSetting.DARK, ThemeSetting.OLED -> true
+      ThemeSetting.LIGHT -> false
+      else -> systemDark
   }
 
-  val colorScheme = when {
+  val baseScheme = when {
       useSystemColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
           if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
       }
-
       darkTheme -> darkScheme
       else -> lightScheme
   }
+  val colorScheme = if (oled) baseScheme.copy(
+      background = PassadaOled.bg,
+      surface = PassadaOled.bg,
+      surfaceDim = PassadaOled.bg,
+      surfaceContainerLowest = PassadaOled.bg,
+      surfaceContainerLow = Color(0xFF08090B),
+      surfaceContainer = PassadaOled.s1,
+      surfaceContainerHigh = PassadaOled.s2,
+      surfaceContainerHighest = PassadaOled.line,
+  ) else baseScheme
 
-  MaterialTheme(
-    colorScheme = colorScheme,
-    typography = AppTypography,
-    content = content
-  )
+  val passadaColors = when {
+      oled -> PassadaOled
+      darkTheme -> PassadaDark
+      else -> PassadaLight
+  }
+
+  CompositionLocalProvider(LocalPassadaColors provides passadaColors) {
+      MaterialTheme(
+        colorScheme = colorScheme,
+        typography = AppTypography,
+        shapes = PassadaShapes,
+        content = content
+      )
+  }
 }
+
+/** Nome antigo, mantido para não mexer em todas as telas de uma vez. */
+@Composable
+fun FitoTrackTheme(content: @Composable () -> Unit) = PassadaTheme(content)

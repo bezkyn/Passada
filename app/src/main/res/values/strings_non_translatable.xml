@@ -47,6 +47,7 @@
         <item>@string/auto</item>
         <item>@string/light_theme</item>
         <item>@string/dark_theme</item>
+        <item>@string/oled_theme</item>
     </string-array>
     <string-array name="pref_track_style_usage">
         <item>@string/always_track_style</item>
