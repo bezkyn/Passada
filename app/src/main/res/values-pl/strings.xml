@@ -34,7 +34,7 @@
     <string name="exporting">Eksportowanie</string>
     <string name="delete">Usuń</string>
     <string name="stop">Zatrzymaj</string>
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">Passada</string>
     <string name="pref_voice_announcements_summary">Skonfiguruj komunikaty głosowe, które będą Cię informować podczas treningu</string>
     <string name="announcementWorkoutActions">Akcje treningu (wstrzymanie, wznowienie itd.)</string>
     <string name="announcementGPSStatus">Status GPS</string>
@@ -64,7 +64,7 @@
     <string name="recordingStateIdle">Bezczynny</string>
     <string name="speechConfigNoSpeech">Brak powiadomienia</string>
     <string name="actionGrant">Przyznaj</string>
-    <string name="recordingPermissionNotGrantedMessage">FitoTrack potrzebuje uprawnień do lokalizacji, aby śledzić Twój ruch podczas treningu. FitoTrack zbiera również dane o lokalizacji, gdy aplikacja działa w tle lub ekran jest wyłączony, aby nagrywać treningi. Dane o lokalizacji zawsze pozostają w telefonie bez Twojej wyraźnej zgody na ich udostępnienie.</string>
+    <string name="recordingPermissionNotGrantedMessage">Passada potrzebuje uprawnień do lokalizacji, aby śledzić Twój ruch podczas treningu. Passada zbiera również dane o lokalizacji, gdy aplikacja działa w tle lub ekran jest wyłączony, aby nagrywać treningi. Dane o lokalizacji zawsze pozostają w telefonie bez Twojej wyraźnej zgody na ich udostępnienie.</string>
     <string name="recordingPermissionNotGrantedTitle">Nie przyznano uprawnień</string>
     <string name="unitFootSingular">Stopa</string>
     <string name="unitFootPlural">Stopy</string>
@@ -392,7 +392,7 @@
     <string name="workoutTypeEditIdErrorCharacters">Dozwolone znaki: a–z, A–Z, 0–9, _, -</string>
     <string name="pref_render_theme_style_info">Brak dostępnego menu dla wybranego motywu</string>
     <string name="pref_map_directory">Katalog map offline</string>
-    <string name="recordingActivityPermissionMessage">FitoTrack potrzebuje uprawnienia do śledzenia Twojej aktywności fizycznej, aby nagrywać treningi w pomieszczeniach.</string>
+    <string name="recordingActivityPermissionMessage">Passada potrzebuje uprawnienia do śledzenia Twojej aktywności fizycznej, aby nagrywać treningi w pomieszczeniach.</string>
     <string name="pref_step_length">Długość kroku</string>
     <plurals name="workoutPushUp">
         <item quantity="one">Pompka</item>
@@ -576,7 +576,7 @@
     <string name="zoom_out">Pomniejsz</string>
     <string name="ignore">Zignoruj</string>
     <string name="localNetworkPermissionTitle">Dostęp do sieci lokalnej</string>
-    <string name="localNetworkPermissionMessage">Jeśli wprowadzony URL wskazuje na komputer lokalny w Twojej sieci, FitoTrack potrzebuje uprawnienia od Androida, aby uzyskać do niego dostęp. Jeśli URL jest publicznie dostępny w Internecie, możesz to zignorować.</string>
+    <string name="localNetworkPermissionMessage">Jeśli wprowadzony URL wskazuje na komputer lokalny w Twojej sieci, Passada potrzebuje uprawnienia od Androida, aby uzyskać do niego dostęp. Jeśli URL jest publicznie dostępny w Internecie, możesz to zignorować.</string>
     <string name="localNetworkPermissionDeniedMessage">Dostęp do sieci lokalnej został trwale odrzucony. Aby go przyznać, otwórz ustawienia aplikacji.</string>
     <string name="openSettings">Otwórz ustawienia</string>
     <string name="pref_use_system_colors">Dynamiczne kolory (Material You)</string>

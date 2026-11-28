@@ -17,7 +17,7 @@
   ~     You should have received a copy of the GNU General Public License
   ~     along with this program.  If not, see <http://www.gnu.org/licenses/>.
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">Passada</string>
     <string name="stop">Ferma</string>
     <string name="delete">Elimina</string>
     <string name="exporting">Esportazione</string>
@@ -310,8 +310,8 @@
     <string name="actionImportMultiple">Importazione multipla</string>
     <string name="actionImport">Importa</string>
     <string name="importWorkoutMultipleQuestion">Vuoi importare un solo file GPX o una serie di file?</string>
-    <string name="recordingActivityPermissionMessage">FitoTrack ha bisogno dell\'autorizzazione per monitorare la tua attività fisica per registrare gli allenamenti al chiuso.</string>
-    <string name="recordingPermissionNotGrantedMessage">FitoTrack necessita il permesso di accedere alla tua posizione per tracciare i tuoi movimenti durante l\'allenamento. FitoTrack accede alla tua posizione per registrare i tuoi allenamenti anche quando la applicazione è eseguita in sfondo o lo schermo è spento. I dati di geolocalizzazione rimangono sul telefono se non acconsenti esplicitamente a condividerli.</string>
+    <string name="recordingActivityPermissionMessage">Passada ha bisogno dell\'autorizzazione per monitorare la tua attività fisica per registrare gli allenamenti al chiuso.</string>
+    <string name="recordingPermissionNotGrantedMessage">Passada necessita il permesso di accedere alla tua posizione per tracciare i tuoi movimenti durante l\'allenamento. Passada accede alla tua posizione per registrare i tuoi allenamenti anche quando la applicazione è eseguita in sfondo o lo schermo è spento. I dati di geolocalizzazione rimangono sul telefono se non acconsenti esplicitamente a condividerli.</string>
     <string name="editWorkoutStartEnd">Modifica inizio/fine</string>
     <string name="unitHertzLong">Hertz</string>
     <string name="unitHeartBeatsPerMinute">bpm</string>
@@ -565,7 +565,7 @@
     <string name="recording_status_gps_searching">Ricerca GPS…</string>
     <string name="ignore">Ignora</string>
     <string name="localNetworkPermissionTitle">Accesso rete locale</string>
-    <string name="localNetworkPermissionMessage">Se l\'indirizzo inserito punta a un computer locale nella tua rete, FitoTrack necessita dei permessi da Android per accedervi. Se l\'indirizzo punta invece ad un sito internet pubblico, si può ignorare questo messaggio.</string>
+    <string name="localNetworkPermissionMessage">Se l\'indirizzo inserito punta a un computer locale nella tua rete, Passada necessita dei permessi da Android per accedervi. Se l\'indirizzo punta invece ad un sito internet pubblico, si può ignorare questo messaggio.</string>
     <string name="localNetworkPermissionDeniedMessage">Accesso alla rete locale permanentemente disabilitato. Per abilitarlo, apri le impostazioni dell\'applicazione.</string>
     <string name="openSettings">Apri impostazioni</string>
     <string name="recording_waiting_gps_start_anyway">In attesa del GPS — cominciare comunque?</string>

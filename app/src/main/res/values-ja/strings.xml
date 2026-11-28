@@ -65,7 +65,7 @@
     <string name="workoutRecordingTypeGps">屋外ワークアウト</string>
     <string name="workoutRecordingTypeIndoor">室内ワークアウト</string>
     <string name="gpsLost">GPS信号消失</string>
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">Passada</string>
     <string name="uploading">アップロード中</string>
     <string name="authenticationFailed">認証に失敗しました。</string>
     <string name="uploadSuccessful">アップロード成功</string>
@@ -267,8 +267,8 @@
     <string name="aboutTitle">アプリ情報</string>
     <string name="aboutVersion">バージョン</string>
     <string name="recordingPermissionNotGrantedTitle">権限がありません</string>
-    <string name="recordingPermissionNotGrantedMessage">FitoTrackは、ワークアウト中の動きを追跡するために位置情報の許可が必要です。またFitoTrackは、アプリがバックグラウンドで動作していたり画面がオフの場合でも、ワークアウトを記録するために位置情報を収集します。位置情報はあなたの明確な同意がない限り、常にあなたの端末上に保存され、共有されることはありません。</string>
-    <string name="recordingActivityPermissionMessage">FitoTrackは、屋内ワークアウトを記録するために、あなたの身体活動を追跡する許可を必要とします。</string>
+    <string name="recordingPermissionNotGrantedMessage">Passadaは、ワークアウト中の動きを追跡するために位置情報の許可が必要です。またPassadaは、アプリがバックグラウンドで動作していたり画面がオフの場合でも、ワークアウトを記録するために位置情報を収集します。位置情報はあなたの明確な同意がない限り、常にあなたの端末上に保存され、共有されることはありません。</string>
+    <string name="recordingActivityPermissionMessage">Passadaは、屋内ワークアウトを記録するために、あなたの身体活動を追跡する許可を必要とします。</string>
     <string name="actionGrant">許可</string>
     <string name="speechConfigNoSpeech">アナウンスなし</string>
     <string name="recordingStateIdle">アイドリング</string>

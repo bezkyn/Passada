@@ -17,7 +17,7 @@
   ~     You should have received a copy of the GNU General Public License
   ~     along with this program.  If not, see <http://www.gnu.org/licenses/>.
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_name">FitoTrack</string>
+    <string name="app_name">Passada</string>
     <string name="stop">Stop</string>
     <string name="delete">Slet</string>
     <string name="exporting">Eksporterer</string>
@@ -307,7 +307,7 @@
     <string name="hintManageWorkoutTypes">Klik på plus for at tilføje tilpassede træningstyper.</string>
     <string name="workoutTypeAdd">Tilføje</string>
     <string name="downloadSuccess">Downloadet</string>
-    <string name="recordingPermissionNotGrantedMessage">FitoTrack har brug for denne tilladelse til at spore dine bevægelser under din træning. FitoTrack indsamler også lokationsdata mens appen kører i baggrunden eller skærmen er slukket for at indsamle dine træninger. Lokationsdata forbliver altid på din enhed uden din tilladelse til at dele det.</string>
+    <string name="recordingPermissionNotGrantedMessage">Passada har brug for denne tilladelse til at spore dine bevægelser under din træning. Passada indsamler også lokationsdata mens appen kører i baggrunden eller skærmen er slukket for at indsamle dine træninger. Lokationsdata forbliver altid på din enhed uden din tilladelse til at dele det.</string>
     <string name="actionImportMultiple">Importér flere</string>
     <string name="actionImport">Importér</string>
     <string name="auto">Auto</string>
@@ -488,7 +488,7 @@
     <string name="preferencesDebugTitle">Fejlfinding</string>
     <string name="unitHeartRateSensorBattery">%</string>
     <string name="unitHertzLong">Hertz</string>
-    <string name="recordingActivityPermissionMessage">FitoTrack kræver tilladelse til at tracke din fysiske aktivitet for at optage indendørs træning.</string>
+    <string name="recordingActivityPermissionMessage">Passada kræver tilladelse til at tracke din fysiske aktivitet for at optage indendørs træning.</string>
     <string name="preferenceCategoryRenderThemeCategories">Kategorier</string>
     <string name="pref_render_theme_style_info">Ingen menu tilgængelig for det valgte tema.</string>
     <string name="exportIntervalTitle">Backup interval</string>
@@ -556,7 +556,7 @@
     <string name="recording_status_gps_searching">GPS søger…</string>
     <string name="ignore">Ignorér</string>
     <string name="localNetworkPermissionTitle">Lokal netværksadgang</string>
-    <string name="localNetworkPermissionMessage">Hvis den indtastede URL peger på en lokal computer på dit netværk, skal FitoTrack bruge en tilladelse fra Android for at tilgå den. Hvis URL\'en er offentligt tilgængelig på internettet kan du ignorere dette.</string>
+    <string name="localNetworkPermissionMessage">Hvis den indtastede URL peger på en lokal computer på dit netværk, skal Passada bruge en tilladelse fra Android for at tilgå den. Hvis URL\'en er offentligt tilgængelig på internettet kan du ignorere dette.</string>
     <string name="localNetworkPermissionDeniedMessage">Lokal netværksadgang er permanent nægtet. Åbn app indstillinger for at give tillade den.</string>
     <string name="openSettings">Åbn indstillinger</string>
     <string name="recording_waiting_gps_start_anyway">Afventer GPS-lås — start alligevel?</string>
