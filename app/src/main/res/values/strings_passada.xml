@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos novos do Passada (o restante vem do FitoTrack). -->
+<resources>
+    <string name="nav_home">Home</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_steps">Steps</string>
+    <string name="nav_profile">Profile</string>
+    <string name="new_activity">New activity</string>
+    <string name="new_activity_record_type">Record %1$s</string>
+    <string name="new_activity_record_other">Record another activity</string>
+    <string name="new_activity_record_other_sub">Choose the type and start with GPS</string>
+    <string name="new_activity_manual_sub">Distance, time and date</string>
+    <string name="new_activity_import_sub">GPX from another app or watch</string>
+    <string name="recent_activities">Recent</string>
+    <string name="empty_title">Ready for your first stride?</string>
+    <string name="empty_text">Record a walk, run or ride with GPS. Everything stays on your phone, with no account and no cloud.</string>
+    <string name="record_now">Record now</string>
+    <string name="recording_state">Recording</string>
+    <string name="paused_state">Paused</string>
+    <string name="moving_time">moving time</string>
+    <string name="best_split">Best km %1$s</string>
+    <string name="auto_pause_on">Auto-pause on</string>
+    <string name="auto_pause_off">Auto-pause off</string>
+</resources>

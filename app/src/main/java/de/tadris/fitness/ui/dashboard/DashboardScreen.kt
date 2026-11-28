@@ -21,6 +21,17 @@ package de.tadris.fitness.ui.dashboard
 import de.tadris.fitness.ui.theme.PhIcons
 
 import android.content.Context
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import androidx.compose.foundation.layout.Arrangement
@@ -56,6 +67,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.tadris.fitness.Instance
 import de.tadris.fitness.R
+import de.tadris.fitness.ui.components.SectionTitle
+import de.tadris.fitness.ui.theme.PassadaType
 import de.tadris.fitness.data.Workout
 import de.tadris.fitness.data.WorkoutType
 import de.tadris.fitness.ui.steps.StepGoalDialog
@@ -140,46 +153,51 @@ fun DashboardScreen(
         )
     }
 
+    if (fabExpanded) {
+        NewActivitySheet(
+            lastWorkoutType = lastWorkoutType,
+            onDismiss = { fabExpanded = false },
+            onRecord = { fabExpanded = false; onRecord() },
+            onRecordLast = { type -> fabExpanded = false; onRecordLast(type) },
+            onEnterWorkout = { fabExpanded = false; onEnterWorkout() },
+            onImport = { fabExpanded = false; onImport() },
+        )
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.app_name)) },
-                actions = {
-                    IconButton(onClick = onStatistics) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_bar_chart),
-                            contentDescription = stringResource(R.string.workout_statistics),
-                        )
-                    }
-                    IconButton(onClick = onSettings) {
-                        Icon(
-                            imageVector = PhIcons.Settings,
-                            contentDescription = stringResource(R.string.settings),
-                        )
-                    }
+                title = {
+                    Text(
+                        text = stringResource(R.string.app_name).uppercase(),
+                        style = PassadaType.title1,
+                    )
                 },
             )
         },
-        floatingActionButton = {
-            DashboardFab(
-                expanded = fabExpanded,
-                lastWorkoutType = lastWorkoutType,
-                onToggle = { fabExpanded = !fabExpanded },
-                onRecord = { fabExpanded = false; onRecord() },
-                onRecordLast = { type -> fabExpanded = false; onRecordLast(type) },
-                onEnterWorkout = { fabExpanded = false; onEnterWorkout() },
-                onImport = { fabExpanded = false; onImport() },
+        bottomBar = {
+            PassadaBottomBar(
+                selected = PassadaTab.HOME,
+                onSelect = { tab ->
+                    when (tab) {
+                        PassadaTab.HOME -> Unit
+                        PassadaTab.STATS -> onStatistics()
+                        PassadaTab.STEPS -> onStepDetails()
+                        PassadaTab.PROFILE -> onSettings()
+                    }
+                },
+                onNewActivity = { fabExpanded = true },
             )
         },
     ) { innerPadding ->
         LazyColumn(
             contentPadding = PaddingValues(
                 top = innerPadding.calculateTopPadding() + 8.dp,
-                bottom = innerPadding.calculateBottomPadding() + 88.dp,
+                bottom = innerPadding.calculateBottomPadding() + 16.dp,
                 start = 16.dp,
                 end = 16.dp,
             ),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (vm.stepTrackingEnabled || todaySteps > 0) {
                 item {
@@ -211,17 +229,10 @@ fun DashboardScreen(
             }
             if (workouts.isEmpty()) {
                 item {
-                    Text(
-                        text = stringResource(R.string.hintAddWorkout),
-                        style = MaterialTheme.typography.bodyLarge,
-                        textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 32.dp, start = 16.dp, end = 16.dp),
-                    )
+                    EmptyDashboard(onRecord = { fabExpanded = true }, onImport = onImport)
                 }
             } else {
+                item { SectionTitle(stringResource(R.string.recent_activities)) }
                 items(workouts, key = { it.id }) { workout ->
                     WorkoutListItem(
                         workout = workout,
@@ -230,6 +241,49 @@ fun DashboardScreen(
                     )
                 }
             }
+        }
+    }
+}
+
+/** Primeiro uso: convite para gravar ou importar, em vez de uma lista vazia. */
+@Composable
+private fun EmptyDashboard(onRecord: () -> Unit, onImport: () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(top = 32.dp, start = 12.dp, end = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(140.dp)
+                .clip(RoundedCornerShape(38.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.logo_monochrome),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.outline,
+                modifier = Modifier.size(120.dp),
+            )
+        }
+        Text(
+            text = stringResource(R.string.empty_title).uppercase(),
+            style = PassadaType.title1,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            text = stringResource(R.string.empty_text),
+            style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(4.dp))
+        BigActionButton(stringResource(R.string.record_now), painterResource(R.drawable.ic_record_24dp), onRecord)
+        OutlinedButton(onClick = onImport, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(14.dp)) {
+            Icon(painterResource(R.drawable.ic_storage), contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.importWorkout))
         }
     }
 }

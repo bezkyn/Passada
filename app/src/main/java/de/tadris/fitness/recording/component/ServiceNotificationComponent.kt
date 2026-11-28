@@ -95,6 +95,8 @@ class ServiceNotificationComponent(private val context: Context) : RecorderServi
             .setContentText(contentText)
             .setStyle(Notification.BigTextStyle().bigText(contentText))
             .setSmallIcon(R.drawable.notification)
+            .setColor(0xFFFF4B3E.toInt()) // coral do Passada
+            .setOnlyAlertOnce(true)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationHelper.createChannels(context)
             builder.setChannelId(NotificationHelper.CHANNEL_WORKOUT)

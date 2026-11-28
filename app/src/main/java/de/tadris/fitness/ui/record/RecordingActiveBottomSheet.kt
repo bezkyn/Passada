@@ -18,6 +18,10 @@
  */
 package de.tadris.fitness.ui.record
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
 import android.widget.Toast
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -95,25 +99,43 @@ fun RecordingActiveBottomSheet(
     ) {
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Elapsed label
+        // Estado (tag inclinada) e cronômetro grande
+        val paused = recordingState == RecordingState.MANUAL_PAUSE
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (paused) {
+                de.tadris.fitness.ui.components.PassadaTag(
+                    text = stringResource(R.string.paused_state),
+                    icon = painterResource(R.drawable.ic_pause),
+                )
+            } else {
+                de.tadris.fitness.ui.components.PassadaTag(
+                    text = stringResource(R.string.recording_state),
+                    container = de.tadris.fitness.ui.theme.Brand.Coral,
+                    content = androidx.compose.ui.graphics.Color.White,
+                    icon = painterResource(R.drawable.ic_record_24dp),
+                )
+            }
+        }
         Text(
-            text = stringResource(R.string.recording_elapsed).uppercase(),
-            style = MaterialTheme.typography.labelSmall,
+            text = distanceUnitUtils.getHourMinuteSecondTime(activeDuration),
+            style = de.tadris.fitness.ui.theme.PassadaType.display,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+        )
+        Text(
+            text = stringResource(R.string.moving_time),
+            style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
         )
 
-        // Time display
-        Text(
-            text = distanceUnitUtils.getHourMinuteSecondTime(activeDuration),
-            fontSize = 48.sp,
-            fontWeight = FontWeight.Light,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-        )
-
-        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+        Spacer(modifier = Modifier.height(14.dp))
 
         // Info slots grid
         InfoSlotsGrid(
@@ -122,7 +144,7 @@ fun RecordingActiveBottomSheet(
             onSlotClick = onSlotClick,
         )
 
-        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+        Spacer(modifier = Modifier.height(18.dp))
 
         // Action row
         Row(
@@ -138,10 +160,15 @@ fun RecordingActiveBottomSheet(
             // Center: Pause/Resume FAB
             val haptic = LocalHapticFeedback.current
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                FloatingActionButton(
-                    onClick = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onPauseResume() },
-                    modifier = Modifier.size(72.dp),
-                    containerColor = MaterialTheme.colorScheme.primary,
+                val pauseLabel = if (recordingState == RecordingState.MANUAL_PAUSE) stringResource(R.string.recording_resume) else stringResource(R.string.recording_pause)
+                Box(
+                    modifier = Modifier
+                        .size(width = 92.dp, height = 72.dp)
+                        .clip(de.tadris.fitness.ui.components.SkewShape(10f, 18.dp))
+                        .background(if (recordingState == RecordingState.MANUAL_PAUSE) de.tadris.fitness.ui.theme.Brand.Lime else de.tadris.fitness.ui.theme.Brand.Coral)
+                        .semantics { contentDescription = pauseLabel }
+                        .clickable { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onPauseResume() },
+                    contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         painter = if (recordingState == RecordingState.MANUAL_PAUSE) {
@@ -150,6 +177,7 @@ fun RecordingActiveBottomSheet(
                             painterResource(R.drawable.ic_pause)
                         },
                         contentDescription = null,
+                        tint = if (recordingState == RecordingState.MANUAL_PAUSE) de.tadris.fitness.ui.theme.Brand.Ink else androidx.compose.ui.graphics.Color.White,
                         modifier = Modifier.size(32.dp),
                     )
                 }

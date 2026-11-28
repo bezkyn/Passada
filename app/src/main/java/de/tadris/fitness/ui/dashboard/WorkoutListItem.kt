@@ -19,45 +19,38 @@
 
 package de.tadris.fitness.ui.dashboard
 
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.tadris.fitness.Instance
+import de.tadris.fitness.R
 import de.tadris.fitness.data.Workout
-import de.tadris.fitness.data.WorkoutType
+import de.tadris.fitness.ui.components.IconTile
+import de.tadris.fitness.ui.components.LabeledMetric
+import de.tadris.fitness.ui.components.PassadaCard
 import de.tadris.fitness.ui.theme.FitoTrackTheme
-import de.tadris.fitness.ui.theme.spacing
 import de.tadris.fitness.util.Icon
 import java.util.Date
 
+/** Cartão de atividade: tipo, nome e data; três números (distância, tempo, ritmo). */
 @Composable
 internal fun WorkoutListItem(
     workout: Workout,
@@ -67,96 +60,70 @@ internal fun WorkoutListItem(
     val context = LocalContext.current
     val instance = Instance.getInstance(context)
     val workoutType = workout.getWorkoutType(context)
+    val units = instance.distanceUnitUtils
 
     val dateText = instance.userDateTimeUtils.formatDateTime(Date(workout.start))
-    val distanceText = if (workout.distance == 0.0 && workout.repetitions > 0) {
-        val reps = workout.repetitions
-        "$reps ${LocalResources.current.getQuantityString(workoutType.getRepeatingExerciseNameOrDefault(), reps)}"
-    } else {
-        instance.distanceUnitUtils.getDistance(workout.distance.toInt())
-    }
-    val durationText = instance.distanceUnitUtils.getHourMinuteTime(workout.activeDuration)
-    // Time-only workouts have neither distance nor repetitions: show the duration as primary value
-    val showDurationOnly = workoutType.isTimeOnly && workout.distance == 0.0 && workout.repetitions == 0
+    val durationText = units.getHourMinuteTime(workout.activeDuration)
+    val hasDistance = workout.distance > 0.0
+    val hasReps = !hasDistance && workout.repetitions > 0
+    val repsText = if (hasReps) {
+        "${workout.repetitions} ${LocalResources.current.getQuantityString(workoutType.getRepeatingExerciseNameOrDefault(), workout.repetitions)}"
+    } else ""
+    val comment = workout.comment?.lineSequence()?.firstOrNull()?.takeIf { it.isNotBlank() }
+    val title = if (comment != null) "${workoutType.title} · $comment" else workoutType.title
 
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(CardDefaults.shape)
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+    PassadaCard(
+        modifier = Modifier.fillMaxWidth(),
+        onClick = onClick,
+        onLongClick = onLongClick,
+        contentPadding = 14.dp,
     ) {
-        Row(
-            modifier = Modifier.padding(MaterialTheme.spacing.defaultFull),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            WorkoutListIcon(workoutType)
-            Spacer(modifier = Modifier.width(MaterialTheme.spacing.defaultFull))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            IconTile(
+                painter = painterResource(Icon.getIcon(workoutType.icon)),
+                tint = Color(workoutType.color),
+                size = 42.dp,
+                contentDescription = workoutType.title,
+            )
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = dateText,
+                    text = title,
                     style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = workoutType.title,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    val comment = workout.comment
-                    if (comment != null) {
-                        Spacer(Modifier.padding(MaterialTheme.spacing.defaultFull))
-                        Text(
-                            text = comment,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Right,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
+                Text(
+                    text = dateText,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Icon(
+                painter = painterResource(R.drawable.ic_arrow_right),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.outline,
+                modifier = Modifier.size(18.dp),
+            )
+        }
+        Spacer(Modifier.height(12.dp))
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            when {
+                hasDistance -> {
+                    LabeledMetric(stringResource(R.string.workoutDistance), units.getDistance(workout.distance.toInt()), Modifier.weight(1f))
+                    LabeledMetric(stringResource(R.string.workoutDuration), durationText, Modifier.weight(1f))
+                    LabeledMetric(stringResource(R.string.workoutPace), units.getPace(workout.averagePaceActive), Modifier.weight(1f))
                 }
-                Spacer(modifier = Modifier.height(MaterialTheme.spacing.defaultHalf))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Text(
-                        text = if (showDurationOnly) durationText else distanceText,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    if (!showDurationOnly) {
-                        Text(
-                            text = durationText,
-                            style = MaterialTheme.typography.headlineSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                hasReps -> {
+                    LabeledMetric(workoutType.title, repsText, Modifier.weight(1f))
+                    LabeledMetric(stringResource(R.string.workoutDuration), durationText, Modifier.weight(1f))
+                    Spacer(Modifier.weight(1f))
+                }
+                else -> {
+                    LabeledMetric(stringResource(R.string.workoutDuration), durationText, Modifier.weight(1f))
+                    if (workout.kcal > 0) LabeledMetric("kcal", "${workout.kcal.toInt()}", Modifier.weight(1f)) else Spacer(Modifier.weight(1f))
+                    Spacer(Modifier.weight(1f))
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun WorkoutListIcon(workoutType: WorkoutType) {
-    Surface(
-        modifier = Modifier.size(48.dp),
-        shape = CircleShape,
-        color = Color(workoutType.color),
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Icon(
-                painter = painterResource(Icon.getIcon(workoutType.icon)),
-                contentDescription = workoutType.title,
-                tint = Color.White,
-                modifier = Modifier.size(28.dp),
-            )
         }
     }
 }
@@ -170,7 +137,7 @@ private fun WorkoutListItemPreview() {
         start = System.currentTimeMillis() - 3_600_000,
         end = System.currentTimeMillis(),
         activeDuration = 3_600_000,
-        comment = "Morning run\nSecond line Morning run Morning run Morning run ",
+        comment = "Morning run",
         distance = 10_000.0,
         repetitions = 0,
         energy = 1_500_000.0,

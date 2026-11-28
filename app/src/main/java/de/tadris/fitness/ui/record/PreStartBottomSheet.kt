@@ -98,23 +98,14 @@ fun PreStartBottomSheet(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            // Workout type icon box
+            // Tipo de atividade (bloco colorido)
             val iconResId = Icon.getIcon(workoutType.icon)
-            Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = Color(workoutType.color),
-                modifier = Modifier.size(56.dp),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    if (iconResId != 0) {
-                        Icon(
-                            painter = painterResource(iconResId),
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(32.dp),
-                        )
-                    }
-                }
+            if (iconResId != 0) {
+                de.tadris.fitness.ui.components.IconTile(
+                    painter = painterResource(iconResId),
+                    tint = Color(workoutType.color),
+                    size = 52.dp,
+                )
             }
 
             // Title and subtitle
@@ -124,10 +115,10 @@ fun PreStartBottomSheet(
                     .padding(start = 12.dp),
             ) {
                 Text(
-                    text = workoutType.title,
-                    style = MaterialTheme.typography.titleLarge,
+                    text = workoutType.title.uppercase(),
+                    style = de.tadris.fitness.ui.theme.PassadaType.title1,
                 )
-                val subtitle = if (useAutoPause) "Auto-pause on" else "Auto-pause off"
+                val subtitle = stringResource(if (useAutoPause) R.string.auto_pause_on else R.string.auto_pause_off)
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
@@ -199,23 +190,24 @@ fun PreStartBottomSheet(
                 modifier = Modifier
                     .weight(1f)
                     .height(56.dp),
-                shape = RoundedCornerShape(28.dp),
+                shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(workoutType.color),
+                    containerColor = de.tadris.fitness.ui.theme.Brand.Coral,
                 ),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = PhIcons.PlayArrow,
+                        painter = painterResource(R.drawable.ic_record_24dp),
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(20.dp),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Start ${workoutType.title}",
+                        text = stringResource(R.string.new_activity_record_type, workoutType.title).uppercase(),
                         color = Color.White,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = de.tadris.fitness.ui.theme.PassadaType.title2,
+                        maxLines = 1,
                     )
                 }
             }

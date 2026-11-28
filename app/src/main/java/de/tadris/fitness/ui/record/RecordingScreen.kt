@@ -18,6 +18,7 @@
  */
 package de.tadris.fitness.ui.record
 
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -65,39 +66,31 @@ fun InfoSlotsGrid(
     recordingState: RecordingState,
     onSlotClick: (slot: Int, isLongClick: Boolean) -> Unit,
 ) {
-    // 2x2 grid: top row = slots 0,1; bottom row = slots 2,3
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Row(modifier = Modifier.fillMaxWidth()) {
-            for (slot in 0..1) {
-                val info = slots.getOrNull(slot)
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .combinedClickable(
-                            onClick = { onSlotClick(slot, false) },
-                            onLongClick = { onSlotClick(slot, true) }
-                        )
-                        .padding(8.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    InfoSlotCell(info)
-                }
-            }
-        }
-        Row(modifier = Modifier.fillMaxWidth()) {
-            for (slot in 2..3) {
-                val info = slots.getOrNull(slot)
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .combinedClickable(
-                            onClick = { onSlotClick(slot, false) },
-                            onLongClick = { onSlotClick(slot, true) }
-                        )
-                        .padding(8.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    InfoSlotCell(info)
+    // Grade 2x2 de cartões: linha de cima = 0,1; de baixo = 2,3. Toque troca o dado, toque longo abre opções.
+    val accents = listOf(
+        de.tadris.fitness.ui.theme.PassadaTheme.colors.distance,
+        de.tadris.fitness.ui.theme.PassadaTheme.colors.pace,
+        de.tadris.fitness.ui.theme.PassadaTheme.colors.speed,
+        de.tadris.fitness.ui.theme.PassadaTheme.colors.energy,
+    )
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+        for (row in 0..1) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+                for (slot in (row * 2)..(row * 2 + 1)) {
+                    val info = slots.getOrNull(slot)
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(MaterialTheme.shapes.large)
+                            .background(MaterialTheme.colorScheme.surfaceContainer)
+                            .combinedClickable(
+                                onClick = { onSlotClick(slot, false) },
+                                onLongClick = { onSlotClick(slot, true) }
+                            )
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                    ) {
+                        InfoSlotCell(info, accents[slot])
+                    }
                 }
             }
         }
@@ -105,18 +98,16 @@ fun InfoSlotsGrid(
 }
 
 @Composable
-private fun InfoSlotCell(info: InfoSlot?) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            text = info?.title ?: "",
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontWeight = FontWeight.Bold,
-            ),
-        )
-        Text(
-            text = info?.value ?: "",
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
+private fun InfoSlotCell(info: InfoSlot?, accent: androidx.compose.ui.graphics.Color) {
+    Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(8.dp).clip(de.tadris.fitness.ui.components.SkewShape(12f, 1.dp)).background(accent))
+            androidx.compose.foundation.layout.Spacer(Modifier.size(6.dp))
+            de.tadris.fitness.ui.components.PassadaLabel(info?.title ?: "")
+        }
+        de.tadris.fitness.ui.components.MetricNumber(
+            value = info?.value ?: "",
+            style = de.tadris.fitness.ui.theme.PassadaType.numberL.copy(fontSize = 30.sp, lineHeight = 30.sp),
         )
     }
 }
@@ -125,8 +116,7 @@ private fun InfoSlotCell(info: InfoSlot?) {
 fun RecordingTimeDisplay(activeDuration: Long, distanceUnitUtils: DistanceUnitUtils) {
     Text(
         text = distanceUnitUtils.getHourMinuteSecondTime(activeDuration),
-        fontSize = 36.sp,
-        fontWeight = FontWeight.Bold,
+        style = de.tadris.fitness.ui.theme.PassadaType.numberXL,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )
