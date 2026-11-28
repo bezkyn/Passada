@@ -84,4 +84,13 @@
     <string name="discard">Discard</string>
     <string name="screen_locked">Screen locked</string>
     <string name="hold_to_unlock">Hold to unlock</string>
+    <string name="ascent_tag">Ascent %1$s</string>
+    <string name="descent_tag">Descent %1$s</string>
+    <string name="max_speed">max. %1$s</string>
+    <string name="time_per_band">time in each band</string>
+    <string name="splits_title">Splits</string>
+    <string name="every_km">every 1 km</string>
+    <string name="more_details">More details</string>
+    <string name="less_details">Less details</string>
+    <string name="time_range">%1$s to %2$s</string>
 </resources>
