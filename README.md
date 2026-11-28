@@ -45,6 +45,7 @@ Passada é software livre, distribuído sob a **GNU General Public License v3.0 
 
 - Fontes Barlow e Barlow Condensed, de Jeremy Tribby: SIL Open Font License 1.1
 - Ícones [Phosphor](https://phosphoricons.com), de Helena Zhang e Tobias Fried: licença MIT
+- Ícones de tipo de atividade adaptados do [Font Awesome Free](https://fontawesome.com), da Fonticons, Inc.: CC BY 4.0 (alterados: inclinados 10° e com rastros de velocidade)
 - Mapas © colaboradores do OpenStreetMap
 
 ---

@@ -319,6 +319,11 @@ fun PassadaAboutScreen(onBack: () -> Unit, onAdvanced: () -> Unit) {
                 SettingsRowP(R.drawable.ph_user_bold, pc.coralText, stringResource(R.string.passadaMaintainer), stringResource(R.string.about_maintainer_role)) { open(context.getString(R.string.urlPassadaMaintainer)) }
                 SettingsRowP(R.drawable.ph_bug_duo, pc.energy, stringResource(R.string.advanced_options), last = true, onClick = onAdvanced)
             }
+            Text(
+                stringResource(R.string.about_third_party),
+                style = MaterialTheme.typography.bodySmall, color = pc.faint,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp),
+            )
             Spacer(Modifier.width(1.dp))
         }
     }
