@@ -291,7 +291,10 @@ abstract class RecordingViewModel(application: Application) : AndroidViewModel(a
     /** Passada: descarta a atividade recém-gravada (botão "Descartar"). */
     fun discardLastWorkout() {
         val workout = instance.db.workoutDao().getLastWorkout()
-        if (workout != null) instance.db.workoutDao().deleteWorkout(workout)
+        // só apaga se for a atividade que acabou de ser gravada (terminou há menos de 10 min)
+        if (workout != null && System.currentTimeMillis() - workout.end < 10 * 60 * 1000) {
+            instance.db.workoutDao().deleteWorkout(workout)
+        }
         _showCommentDialog.value = false
         showToast(de.tadris.fitness.R.string.workoutDiscarded)
         finish()
