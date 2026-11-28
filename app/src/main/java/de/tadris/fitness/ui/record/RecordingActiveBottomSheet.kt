@@ -73,7 +73,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import de.tadris.fitness.R
-import de.tadris.fitness.recording.event.RecordingState
+import de.tadris.fitness.recording.RecordingState
 import de.tadris.fitness.ui.components.IconTile
 import de.tadris.fitness.ui.components.MetricNumber
 import de.tadris.fitness.ui.components.PassadaTag
