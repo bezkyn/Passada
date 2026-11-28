@@ -1,9 +1,1 @@
-First release
-
-- Record workouts
-- List workouts
-- Show workout data (map, speed diagram, energy) + Delete workouts
-- Import/Export data
-- Export Workouts as GPX
-- Change units
-- Change weight
+First Passada release: new name, icon, colors, fonts and icons; new Home, recording and workout details.

@@ -253,9 +253,9 @@ fun SliderPickerDialog(
 @Composable
 fun SettingsCategory(title: String) {
     Text(
-        text = title,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
+        text = title.uppercase(),
+        style = de.tadris.fitness.ui.theme.PassadaType.label,
+        color = de.tadris.fitness.ui.theme.PassadaTheme.colors.coralText,
         modifier = Modifier.padding(start = 16.dp, top = 24.dp, end = 16.dp, bottom = 8.dp),
     )
 }

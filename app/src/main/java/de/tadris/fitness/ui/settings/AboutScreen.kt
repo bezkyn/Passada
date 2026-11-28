@@ -19,6 +19,7 @@
 
 package de.tadris.fitness.ui.settings
 
+import androidx.compose.ui.unit.sp
 import de.tadris.fitness.ui.theme.PhIcons
 
 import android.content.Intent
@@ -97,12 +98,17 @@ fun AboutScreen(
                     Image(
                         painter = painterResource(R.drawable.logo_combined),
                         contentDescription = null,
-                        modifier = Modifier.size(72.dp).clip(CircleShape),
+                        modifier = Modifier.size(84.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp)),
                     )
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        text = "${stringResource(R.string.aboutVersion)} ${BuildConfig.VERSION_NAME}",
+                        text = stringResource(R.string.app_name).uppercase(),
+                        style = de.tadris.fitness.ui.theme.PassadaType.title1.copy(fontSize = 36.sp),
+                    )
+                    Text(
+                        text = "${stringResource(R.string.aboutVersion)} ${BuildConfig.VERSION_NAME} · ${stringResource(R.string.about_tagline)}",
                         style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -153,10 +159,27 @@ fun AboutScreen(
                 ClickableSettingsItem(
                     title = stringResource(R.string.aboutSendFeedback),
                     icon = { Icon(painterResource(R.drawable.ic_email), contentDescription = null) },
-                    onClick = { openUrl("mailto:$emailAuthor") },
+                    onClick = { openUrl(urlBugReport) },
                 )
             }
             item { SettingsCategory(stringResource(R.string.aboutAuthor)) }
+            item {
+                ClickableSettingsItem(
+                    title = stringResource(R.string.passadaMaintainer),
+                    supporting = stringResource(R.string.about_maintainer_role),
+                    icon = { Icon(painterResource(R.drawable.ic_person), contentDescription = null) },
+                    onClick = { openUrl(context.getString(R.string.urlPassadaMaintainer)) },
+                )
+            }
+            item { SettingsCategory(stringResource(R.string.about_based_on)) }
+            item {
+                ClickableSettingsItem(
+                    title = "FitoTrack",
+                    supporting = stringResource(R.string.about_based_on_text),
+                    icon = { Icon(painterResource(R.drawable.ic_code), contentDescription = null) },
+                    onClick = { openUrl(context.getString(R.string.urlFitoTrack)) },
+                )
+            }
             item {
                 ClickableSettingsItem(
                     title = stringResource(R.string.authorName),

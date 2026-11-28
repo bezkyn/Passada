@@ -19,6 +19,13 @@
 
 package de.tadris.fitness.ui.settings
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.Modifier
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.clickable
 import de.tadris.fitness.ui.theme.PhIcons
 
 import androidx.compose.foundation.lazy.LazyColumn
@@ -63,68 +70,81 @@ fun SettingsScreen(
             )
         },
     ) { padding ->
-        LazyColumn(contentPadding = padding) {
+        val pc = de.tadris.fitness.ui.theme.PassadaTheme.colors
+        LazyColumn(
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                top = padding.calculateTopPadding() + 4.dp,
+                bottom = padding.calculateBottomPadding() + 24.dp,
+                start = 16.dp, end = 16.dp,
+            ),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+        ) {
+            item { SettingsGroupLabel(stringResource(R.string.settings_group_you)) }
             item {
-                ClickableSettingsItem(
-                    title = stringResource(R.string.preferencesProfileTitle),
-                    supporting = stringResource(R.string.preferencesProfileSummary),
-                    icon = { Icon(painter = painterResource(R.drawable.ic_person), contentDescription = null) },
-                    onClick = onNavigateToProfile,
-                )
+                SettingsGroup {
+                    SettingsRow(R.drawable.ic_person, pc.coralText, stringResource(R.string.preferencesProfileTitle), stringResource(R.string.preferencesProfileSummary), onNavigateToProfile)
+                    SettingsRow(R.drawable.ic_palette, pc.speed, stringResource(R.string.preferencesUserInterfaceTitle), stringResource(R.string.preferencesUserInterfaceSummary), onNavigateToInterfaceSettings, last = true)
+                }
             }
+            item { SettingsGroupLabel(stringResource(R.string.settings_group_recording)) }
             item {
-                ClickableSettingsItem(
-                    title = stringResource(R.string.preferencesUserInterfaceTitle),
-                    supporting = stringResource(R.string.preferencesUserInterfaceSummary),
-                    icon = { Icon(painter = painterResource(R.drawable.ic_palette), contentDescription = null) },
-                    onClick = onNavigateToInterfaceSettings,
-                )
+                SettingsGroup {
+                    SettingsRow(R.drawable.ic_record_24dp, pc.coralText, stringResource(R.string.preferencesRecordingTitle), stringResource(R.string.preferencesRecordingSummary), onNavigateToRecordingSettings)
+                    SettingsRow(R.drawable.ic_steps, pc.limeText, stringResource(R.string.stepTrackingTitle), stringResource(R.string.stepTrackingDescription), onNavigateToStepTracking)
+                    SettingsRow(R.drawable.ic_walk, pc.altitude, stringResource(R.string.customWorkoutTypesTitle), null, onNavigateToWorkoutTypes, last = true)
+                }
             }
+            item { SettingsGroupLabel(stringResource(R.string.settings_group_data)) }
             item {
-                ClickableSettingsItem(
-                    title = stringResource(R.string.preferencesRecordingTitle),
-                    supporting = stringResource(R.string.preferencesRecordingSummary),
-                    icon = { Icon(painter = painterResource(R.drawable.ic_walk), contentDescription = null) },
-                    onClick = onNavigateToRecordingSettings,
-                )
-            }
-            item {
-                ClickableSettingsItem(
-                    title = stringResource(R.string.stepTrackingTitle),
-                    supporting = stringResource(R.string.stepTrackingDescription),
-                    icon = { Icon(painter = painterResource(R.drawable.ic_steps), contentDescription = null) },
-                    onClick = onNavigateToStepTracking,
-                )
-            }
-            item {
-                ClickableSettingsItem(
-                    title = stringResource(R.string.customWorkoutTypesTitle),
-                    icon = { Icon(painter = painterResource(R.drawable.ic_list), contentDescription = null) },
-                    onClick = onNavigateToWorkoutTypes,
-                )
-            }
-            item {
-                ClickableSettingsItem(
-                    title = stringResource(R.string.preferencesBackupTitle),
-                    supporting = stringResource(R.string.preferencesBackupSummary),
-                    icon = { Icon(painter = painterResource(R.drawable.ic_database), contentDescription = null) },
-                    onClick = onNavigateToBackupSettings,
-                )
-            }
-            item {
-                ClickableSettingsItem(
-                    title = stringResource(R.string.preferencesDebugTitle),
-                    icon = { Icon(painter = painterResource(R.drawable.ic_bug_report), contentDescription = null) },
-                    onClick = onNavigateToDebugSettings,
-                )
-            }
-            item {
-                ClickableSettingsItem(
-                    title = stringResource(R.string.aboutTitle),
-                    icon = { Icon(painter = painterResource(R.drawable.ic_info), contentDescription = null) },
-                    onClick = onNavigateToAbout,
-                )
+                SettingsGroup {
+                    SettingsRow(R.drawable.ic_database, pc.time, stringResource(R.string.preferencesBackupTitle), stringResource(R.string.preferencesBackupSummary), onNavigateToBackupSettings)
+                    SettingsRow(R.drawable.ic_info, pc.muted, stringResource(R.string.aboutTitle), null, onNavigateToAbout)
+                    SettingsRow(R.drawable.ic_bug_report, pc.energy, stringResource(R.string.preferencesDebugTitle), null, onNavigateToDebugSettings, last = true)
+                }
             }
         }
+    }
+}
+
+
+@Composable
+private fun SettingsGroupLabel(text: String) {
+    de.tadris.fitness.ui.components.PassadaLabel(text, modifier = Modifier.padding(start = 6.dp, top = 10.dp))
+}
+
+@Composable
+private fun SettingsGroup(content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    de.tadris.fitness.ui.components.PassadaCard(modifier = Modifier.fillMaxWidth(), contentPadding = 0.dp, content = content)
+}
+
+/** Linha de ajuste: ícone em bloco colorido, título, resumo e seta. */
+@Composable
+private fun SettingsRow(
+    icon: Int,
+    tint: androidx.compose.ui.graphics.Color,
+    title: String,
+    supporting: String?,
+    onClick: () -> Unit,
+    last: Boolean = false,
+) {
+    androidx.compose.foundation.layout.Column {
+        androidx.compose.foundation.layout.Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+        ) {
+            de.tadris.fitness.ui.components.IconTile(painterResource(icon), tint, size = 36.dp)
+            androidx.compose.foundation.layout.Column(modifier = Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.bodyLarge)
+                if (supporting != null) {
+                    Text(supporting, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+                }
+            }
+            Icon(painterResource(R.drawable.ic_arrow_right), contentDescription = null, tint = MaterialTheme.colorScheme.outline, modifier = Modifier.size(16.dp))
+        }
+        if (!last) androidx.compose.material3.HorizontalDivider(modifier = Modifier.padding(start = 62.dp), color = MaterialTheme.colorScheme.outlineVariant)
     }
 }
