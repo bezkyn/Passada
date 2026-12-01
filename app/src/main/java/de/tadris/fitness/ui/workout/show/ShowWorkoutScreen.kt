@@ -389,6 +389,7 @@ private fun ShowWorkoutContent(
                 }
             }
 
+            de.tadris.fitness.ui.motivation.WorkoutHighlights(workout.id)
             if (data.hasRouteData) {
                 AltitudeCard(data.samples, distanceUnitUtils, calculatedValues.minElevationMSL, calculatedValues.maxElevationMSL, calculatedValues.ascent, calculatedValues.descent, workout.activeDuration)
                 SpeedHistogramCard(data.samples, distanceUnitUtils, calculatedValues.topSpeed)

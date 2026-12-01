@@ -74,6 +74,7 @@ class AppInitializer(application: Application) : AndroidViewModel(application), 
             withContext(Dispatchers.IO) {
                 preferences.updateLastVersionCode()
                 instance.shortcuts.init()
+                runCatching { de.tadris.fitness.motivation.Reminders.scheduleAll(context) }
             }
 
             val runningWorkout = withContext(Dispatchers.IO) {

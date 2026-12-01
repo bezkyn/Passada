@@ -124,6 +124,7 @@ fun SaveWorkoutScreen(onSave: (String) -> Unit, onDiscard: () -> Unit) {
                     SummaryStat(units.getHourMinuteSecondTime(w.activeDuration).removePrefix("0:"), stringResource(R.string.time).lowercase(), Modifier.weight(1f))
                     SummaryStat(if (w.distance > 0) units.getPace(w.averagePaceActive).substringBefore(' ') else "—", stringResource(R.string.pace_per_km), Modifier.weight(1f))
                 }
+                de.tadris.fitness.ui.motivation.WorkoutHighlights(w.id)
             }
             Field(stringResource(R.string.field_name), name, stringResource(R.string.field_name_hint, type?.title ?: ""), R.drawable.ph_pencil) { name = it }
             Field(stringResource(R.string.field_type), type?.title ?: "", null, R.drawable.ph_walk, readOnly = true) {}

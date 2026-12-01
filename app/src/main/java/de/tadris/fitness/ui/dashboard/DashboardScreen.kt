@@ -88,6 +88,8 @@ fun DashboardScreen(
     onStepDetails: () -> Unit = {},
     onActiveMinuteStats: () -> Unit = {},
     onHistory: () -> Unit = {},
+    onReminders: () -> Unit = {},
+    onAchievements: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val stepSensorSupported = remember(context) {
@@ -105,6 +107,10 @@ fun DashboardScreen(
     val weeklyStepChart by vm.weeklyStepChart.collectAsStateWithLifecycle()
     val weeklyWorkouts by vm.weeklyWorkouts.collectAsStateWithLifecycle()
     val stepTrackingPromptDismissed by vm.stepTrackingPromptDismissed.collectAsStateWithLifecycle()
+    val motivationVm: de.tadris.fitness.motivation.MotivationViewModel = viewModel()
+    val motivation by motivationVm.snapshot.collectAsStateWithLifecycle()
+    var editGoal by rememberSaveable { mutableStateOf(false) }
+    var editChallenge by rememberSaveable { mutableStateOf(false) }
 
     var fabExpanded by rememberSaveable { mutableStateOf(false) }
     var workoutToDelete by remember { mutableStateOf<Workout?>(null) }
@@ -124,6 +130,25 @@ fun DashboardScreen(
                 showGoalDialog = false
             },
             onDismiss = { showGoalDialog = false },
+        )
+    }
+
+    if (editGoal) {
+        de.tadris.fitness.ui.motivation.DistanceGoalDialog(
+            title = stringResource(R.string.weekly_goal),
+            currentMeters = userPreferences.weeklyGoalMeters,
+            presetsKm = listOf(10, 20, 30, 50),
+            onConfirm = { motivationVm.setWeeklyGoal(it); editGoal = false },
+            onDismiss = { editGoal = false },
+        )
+    }
+    if (editChallenge) {
+        de.tadris.fitness.ui.motivation.DistanceGoalDialog(
+            title = stringResource(R.string.monthly_challenge),
+            currentMeters = userPreferences.monthlyChallengeMeters,
+            presetsKm = listOf(30, 50, 100, 200),
+            onConfirm = { motivationVm.setMonthlyChallenge(it); editChallenge = false },
+            onDismiss = { editChallenge = false },
         )
     }
 
@@ -174,12 +199,8 @@ fun DashboardScreen(
                 actions = {
                     SquareIconButton(
                         painter = painterResource(R.drawable.ph_bell),
-                        contentDescription = stringResource(R.string.notifications),
-                        onClick = {
-                            val intent = android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                                .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
-                            runCatching { context.startActivity(intent) }
-                        },
+                        contentDescription = stringResource(R.string.reminders),
+                        onClick = onReminders,
                     )
                 },
             )
@@ -232,7 +253,39 @@ fun DashboardScreen(
                 stepsItem()
                 item { EmptyDashboard(onRecord = { fabExpanded = true }, onImport = onImport) }
             } else {
-                item { ThisWeekCard(allWorkouts = workouts) }
+                item {
+                    ThisWeekCard(
+                        allWorkouts = workouts,
+                        weeklyGoal = motivation?.weeklyGoal ?: userPreferences.weeklyGoalMeters,
+                        onClick = { editGoal = true },
+                    )
+                }
+                motivation?.let { m ->
+                    item { de.tadris.fitness.ui.motivation.StreakCard(m.streak) }
+                    val typeId = m.homeTypeId
+                    if (typeId != null && m.homeRecords.isNotEmpty()) {
+                        item {
+                            SectionTitle(stringResource(R.string.personal_records_of, de.tadris.fitness.ui.motivation.typeTitle(context, typeId))) {
+                                Text(
+                                    text = stringResource(R.string.see_all),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = de.tadris.fitness.ui.theme.PassadaTheme.colors.coralText,
+                                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onAchievements).padding(4.dp),
+                                )
+                            }
+                        }
+                        item { de.tadris.fitness.ui.motivation.RecordsRow(typeId, m.homeRecords) }
+                    }
+                    if (m.monthlyChallenge > 0) {
+                        item {
+                            de.tadris.fitness.ui.motivation.ChallengeCard(
+                                monthDistance = m.monthDistance,
+                                challenge = m.monthlyChallenge,
+                                onClick = { editChallenge = true },
+                            )
+                        }
+                    }
+                }
                 stepsItem()
                 item {
                     SectionTitle(stringResource(R.string.recent_activities)) {
