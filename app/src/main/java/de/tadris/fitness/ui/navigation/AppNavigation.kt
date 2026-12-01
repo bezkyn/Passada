@@ -147,6 +147,15 @@ sealed interface Route {
     /** Passada: tema e unidades. */
     @Serializable
     data object Appearance : Route
+
+    @Serializable
+    data object Achievements : Route
+
+    @Serializable
+    data object YearReview : Route
+
+    @Serializable
+    data object Reminders : Route
 }
 
 @Composable
@@ -210,7 +219,22 @@ fun AppNavigation(
                 onStepDetails = { navController.navigate(Route.StepsOverview) },
                 onActiveMinuteStats = { navController.navigate(Route.ActiveMinuteStats) },
                 onHistory = { openTab(de.tadris.fitness.ui.dashboard.PassadaTab.HISTORY) },
+                onReminders = { navController.navigate(Route.Reminders) },
+                onAchievements = { navController.navigate(Route.Achievements) },
             )
+        }
+        composable<Route.Achievements> {
+            de.tadris.fitness.ui.motivation.AchievementsScreen(
+                onBack = { navController.popBackStack() },
+                onYearReview = { navController.navigate(Route.YearReview) },
+                onReminders = { navController.navigate(Route.Reminders) },
+            )
+        }
+        composable<Route.YearReview> {
+            de.tadris.fitness.ui.motivation.YearReviewScreen(onBack = { navController.popBackStack() })
+        }
+        composable<Route.Reminders> {
+            de.tadris.fitness.ui.motivation.RemindersScreen(onBack = { navController.popBackStack() })
         }
         composable<Route.History> {
             de.tadris.fitness.ui.passada.HistoryScreen(
@@ -288,6 +312,9 @@ fun AppNavigation(
                 onWorkoutTypes = { navController.navigate(Route.ManageWorkoutTypes) },
                 onBackup = { navController.navigate(Route.BackupSettings) },
                 onAbout = { navController.navigate(Route.About) },
+                onAchievements = { navController.navigate(Route.Achievements) },
+                onYearReview = { navController.navigate(Route.YearReview) },
+                onReminders = { navController.navigate(Route.Reminders) },
             )
         }
         composable<Route.ProfileSettings> {

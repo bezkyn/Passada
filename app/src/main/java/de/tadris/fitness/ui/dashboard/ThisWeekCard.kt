@@ -47,6 +47,7 @@ import de.tadris.fitness.ui.components.PassadaCard
 import de.tadris.fitness.ui.components.PassadaLabel
 import de.tadris.fitness.ui.components.SkewBar
 import de.tadris.fitness.ui.components.diagonalAccent
+import de.tadris.fitness.ui.motivation.SkewProgress
 import de.tadris.fitness.ui.passada.DAY_MS
 import de.tadris.fitness.ui.passada.shortDuration
 import de.tadris.fitness.ui.passada.startOfDay
@@ -59,7 +60,7 @@ import de.tadris.fitness.ui.theme.PassadaType
  * em número XL, tempo · kcal · atividades e as barras de segunda a domingo.
  */
 @Composable
-internal fun ThisWeekCard(allWorkouts: List<Workout>) {
+internal fun ThisWeekCard(allWorkouts: List<Workout>, weeklyGoal: Int = 0, onClick: (() -> Unit)? = null) {
     val context = LocalContext.current
     val units = Instance.getInstance(context).distanceUnitUtils
     val now = System.currentTimeMillis()
@@ -79,17 +80,39 @@ internal fun ThisWeekCard(allWorkouts: List<Workout>) {
     val dayLabels = stringResource(R.string.week_days_short).split(',')
     val pc = PassadaTheme.colors
 
-    PassadaCard(modifier = Modifier.fillMaxWidth(), contentPadding = 0.dp) {
+    PassadaCard(modifier = Modifier.fillMaxWidth(), contentPadding = 0.dp, onClick = onClick) {
         Box(modifier = Modifier.fillMaxWidth().diagonalAccent(stripeWidth = 112.dp, limeWidth = 12.dp, gap = 22.dp)) {
             Column(
                 modifier = Modifier.padding(18.dp).widthIn(max = 230.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                PassadaLabel(stringResource(R.string.this_week))
-                MetricNumber(
-                    value = if (distance > 0 || week.isEmpty()) units.getDistance(distance) else shortDuration(duration),
-                    style = PassadaType.numberXL,
-                )
+                val hasGoal = weeklyGoal > 0
+                PassadaLabel(stringResource(if (hasGoal) R.string.weekly_goal else R.string.this_week))
+                Row(verticalAlignment = Alignment.Bottom) {
+                    MetricNumber(
+                        value = if (hasGoal) units.getDistanceWithoutUnit(distance, true, 1)
+                        else if (distance > 0 || week.isEmpty()) units.getDistance(distance) else shortDuration(duration),
+                        style = PassadaType.numberXL,
+                    )
+                    if (hasGoal) {
+                        Text(
+                            " / " + units.getDistance(weeklyGoal).uppercase(),
+                            style = PassadaType.numberM,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(bottom = 6.dp),
+                        )
+                    }
+                }
+                if (hasGoal) {
+                    SkewProgress(distance.toFloat() / weeklyGoal)
+                    Text(
+                        if (distance >= weeklyGoal) stringResource(R.string.weekly_goal_done)
+                        else stringResource(R.string.weekly_goal_left, units.getDistance(weeklyGoal - distance)),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (distance >= weeklyGoal) PassadaTheme.colors.limeText else MaterialTheme.colorScheme.onSurface,
+                    )
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     val st = MaterialTheme.typography.bodyMedium
                     val c = MaterialTheme.colorScheme.onSurfaceVariant

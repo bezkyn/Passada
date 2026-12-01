@@ -132,6 +132,9 @@ fun PassadaProfileScreen(
     onWorkoutTypes: () -> Unit,
     onBackup: () -> Unit,
     onAbout: () -> Unit,
+    onAchievements: () -> Unit = {},
+    onYearReview: () -> Unit = {},
+    onReminders: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val pc = PassadaTheme.colors
@@ -162,6 +165,11 @@ fun PassadaProfileScreen(
                     }
                     Icon(painterResource(R.drawable.ph_caret_right), null, tint = pc.faint, modifier = Modifier.size(16.dp))
                 }
+            }
+            SettingsGroupP(stringResource(R.string.group_motivation)) {
+                SettingsRowP(R.drawable.ph_trophy_duo, pc.energy, stringResource(R.string.achievements), onClick = onAchievements)
+                SettingsRowP(R.drawable.ph_medal_duo, pc.coralText, stringResource(R.string.year_review), onClick = onYearReview)
+                SettingsRowP(R.drawable.ph_bell_ringing_duo, pc.time, stringResource(R.string.reminders), last = true, onClick = onReminders)
             }
             SettingsGroupP(stringResource(R.string.group_recording_map)) {
                 SettingsRowP(R.drawable.ph_record_duo, pc.coralText, stringResource(R.string.preferencesRecordingTitle), onClick = onRecording)

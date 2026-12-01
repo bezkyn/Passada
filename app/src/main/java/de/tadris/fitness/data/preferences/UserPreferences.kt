@@ -162,6 +162,25 @@ class UserPreferences(private val context: Context) : PreferenceProvider {
 
     var dailyStepGoal by IntSharedPreference("dailyStepGoal", 10_000)
 
+    // Passada: incentivos (tudo calculado no aparelho)
+    /** Meta de distância da semana, em metros (0 = sem meta). */
+    var weeklyGoalMeters by IntSharedPreference("passadaWeeklyGoalMeters", 20_000)
+
+    /** Distância do desafio do mês, em metros (0 = sem desafio). */
+    var monthlyChallengeMeters by IntSharedPreference("passadaMonthlyChallengeMeters", 50_000)
+
+    var reminderTrainEnabled by BooleanSharedPreference("passadaReminderTrain", false)
+
+    /** Dias do lembrete de treino, Calendar.DAY_OF_WEEK separados por vírgula (2 = segunda). */
+    var reminderTrainDays by StringSharedPreference("passadaReminderTrainDays", "2,4,6")
+
+    /** Hora do lembrete de treino em minutos desde a meia-noite. */
+    var reminderTrainMinutes by IntSharedPreference("passadaReminderTrainMinutes", 6 * 60 + 30)
+
+    var reminderStreakEnabled by BooleanSharedPreference("passadaReminderStreak", false)
+
+    var reminderStepsEnabled by BooleanSharedPreference("passadaReminderSteps", false)
+
     var stepActivityThreshold by StringSharedPreference(STEP_ACTIVITY_THRESHOLD, "medium")
 
     val lastVersionCode: Int
