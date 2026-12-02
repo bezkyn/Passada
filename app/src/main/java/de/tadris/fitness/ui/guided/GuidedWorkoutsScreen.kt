@@ -63,18 +63,20 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Um passo do treino: o que a voz anuncia e quanto tempo dura (s). */
-private data class GuidedStep(val kind: Kind, val seconds: Int) {
-    enum class Kind { WARMUP, WALK, WALK_FAST, RUN, RUN_FAST, EASY, COOLDOWN }
-}
+private enum class StepKind { WARMUP, WALK, WALK_FAST, RUN, RUN_FAST, EASY, COOLDOWN }
+
+private data class GuidedStep(val kind: StepKind, val seconds: Int)
 
 private data class GuidedTemplate(val title: Int, val description: Int, val level: Int, val steps: List<GuidedStep>) {
     val totalSeconds get() = steps.sumOf { it.seconds }
 }
 
 private fun rep(times: Int, vararg block: GuidedStep) = List(times) { block.toList() }.flatten()
-private fun s(kind: GuidedStep.Kind, min: Double) = GuidedStep(kind, (min * 60).toInt())
+private fun s(kind: StepKind, min: Double) = GuidedStep(kind, (min * 60).toInt())
 
-private val TEMPLATES = with(GuidedStep.Kind) {
+private val TEMPLATES = run {
+    val WARMUP = StepKind.WARMUP; val WALK = StepKind.WALK; val WALK_FAST = StepKind.WALK_FAST
+    val RUN = StepKind.RUN; val RUN_FAST = StepKind.RUN_FAST; val EASY = StepKind.EASY; val COOLDOWN = StepKind.COOLDOWN
     listOf(
         GuidedTemplate(R.string.guided_c25k1, R.string.guided_c25k1_desc, R.string.guided_level_beginner,
             listOf(s(WARMUP, 5.0)) + rep(8, s(RUN, 1.0), s(WALK, 1.5)) + listOf(s(COOLDOWN, 5.0))),
@@ -93,13 +95,13 @@ private val TEMPLATES = with(GuidedStep.Kind) {
 
 private fun stepText(context: Context, step: GuidedStep): String {
     val res = when (step.kind) {
-        GuidedStep.Kind.WARMUP -> R.string.guided_say_warmup
-        GuidedStep.Kind.WALK -> R.string.guided_say_walk
-        GuidedStep.Kind.WALK_FAST -> R.string.guided_say_walk_fast
-        GuidedStep.Kind.RUN -> R.string.guided_say_run
-        GuidedStep.Kind.RUN_FAST -> R.string.guided_say_run_fast
-        GuidedStep.Kind.EASY -> R.string.guided_say_easy
-        GuidedStep.Kind.COOLDOWN -> R.string.guided_say_cooldown
+        StepKind.WARMUP -> R.string.guided_say_warmup
+        StepKind.WALK -> R.string.guided_say_walk
+        StepKind.WALK_FAST -> R.string.guided_say_walk_fast
+        StepKind.RUN -> R.string.guided_say_run
+        StepKind.RUN_FAST -> R.string.guided_say_run_fast
+        StepKind.EASY -> R.string.guided_say_easy
+        StepKind.COOLDOWN -> R.string.guided_say_cooldown
     }
     val m = step.seconds / 60
     val sec = step.seconds % 60
@@ -158,9 +160,9 @@ fun GuidedWorkoutsScreen(onBack: () -> Unit, onManage: () -> Unit) {
                     Row(Modifier.fillMaxWidth().height(14.dp).clip(SkewShape(16f, 3.dp))) {
                         t.steps.forEach { st ->
                             val color = when (st.kind) {
-                                GuidedStep.Kind.RUN_FAST -> pc.coral
-                                GuidedStep.Kind.RUN, GuidedStep.Kind.WALK_FAST -> pc.coral.copy(alpha = 0.7f)
-                                GuidedStep.Kind.WARMUP, GuidedStep.Kind.COOLDOWN -> pc.s2
+                                StepKind.RUN_FAST -> pc.coral
+                                StepKind.RUN, StepKind.WALK_FAST -> pc.coral.copy(alpha = 0.7f)
+                                StepKind.WARMUP, StepKind.COOLDOWN -> pc.s2
                                 else -> pc.lime.copy(alpha = 0.55f)
                             }
                             Box(Modifier.weight(st.seconds.toFloat()).height(14.dp).background(color))
