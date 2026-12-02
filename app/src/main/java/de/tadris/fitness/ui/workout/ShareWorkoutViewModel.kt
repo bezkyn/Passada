@@ -233,6 +233,29 @@ class ShareWorkoutViewModel(
         )
     }
 
+    /** Salva o PNG (com transparência) em Imagens/Passada. No Android 9 ou antes, abre o compartilhar. */
+    fun saveBitmap(bitmap: Bitmap, context: Context) {
+        viewModelScope.launch {
+            val ok = withContext(Dispatchers.IO) {
+                runCatching {
+                    if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q) return@runCatching false
+                    val ts = System.currentTimeMillis()
+                    val values = android.content.ContentValues().apply {
+                        put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, "passada_$ts.png")
+                        put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/png")
+                        put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, android.os.Environment.DIRECTORY_PICTURES + "/Passada")
+                    }
+                    val resolver = context.contentResolver
+                    val uri = resolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return@runCatching false
+                    resolver.openOutputStream(uri)?.use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) } ?: return@runCatching false
+                    true
+                }.getOrDefault(false)
+            }
+            if (ok) android.widget.Toast.makeText(context, de.tadris.fitness.R.string.sticker_saved, android.widget.Toast.LENGTH_SHORT).show()
+            else shareBitmap(bitmap, context)
+        }
+    }
+
     fun shareBitmap(bitmap: Bitmap, context: Context) {
         viewModelScope.launch {
             try {

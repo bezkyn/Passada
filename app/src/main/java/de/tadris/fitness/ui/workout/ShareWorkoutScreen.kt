@@ -30,6 +30,20 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -156,7 +170,34 @@ private fun ShareWorkoutContent(
         vm.onCameraResult(context, ok)
     }
 
+    // ---- Figurinhas (fundo transparente) ----
+    var stickerMode by rememberSaveable { mutableStateOf(false) }
+    var sticker by rememberSaveable { mutableStateOf<StickerKind?>(null) }
+    val stickerData = remember(form) {
+        StickerData(
+            metrics = form.slots,
+            samples = form.data.samples,
+            splits = de.tadris.fitness.ui.workout.show.computeSplits(form.data.samples),
+            start = form.workout.start,
+            typeTitle = form.workoutType.title,
+        )
+    }
+    val stickerLayer = rememberGraphicsLayer()
+    val scope = rememberCoroutineScope()
+    fun exportSticker(save: Boolean) {
+        scope.launch {
+            val bmp = runCatching {
+                stickerLayer.toImageBitmap().asAndroidBitmap().copy(android.graphics.Bitmap.Config.ARGB_8888, false)
+            }.getOrNull() ?: return@launch
+            if (save) vm.saveBitmap(bmp, context) else vm.shareBitmap(bmp, context)
+        }
+    }
+
     fun captureAndShare() {
+        if (stickerMode) {
+            if (sticker != null) exportSticker(false)
+            return
+        }
         val rect = cardBoundsInWindow ?: return
         val bitmap = createBitmap(rect.width(), rect.height())
         PixelCopy.request(
@@ -199,7 +240,15 @@ private fun ShareWorkoutContent(
             )
         },
         bottomBar = {
-            ShareOptionsBar(
+          Column(Modifier.fillMaxWidth().background(PassadaTheme.colors.bg).navigationBarsPadding()) {
+            Row(
+                Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                LayoutOption(stringResource(R.string.share_mode_image), !stickerMode, Modifier.weight(1f)) { stickerMode = false }
+                LayoutOption(stringResource(R.string.share_mode_stickers), stickerMode, Modifier.weight(1f)) { stickerMode = true }
+            }
+            if (!stickerMode) ShareOptionsBar(
                 effective = effective,
                 design = design,
                 layout = layout,
@@ -216,8 +265,21 @@ private fun ShareWorkoutContent(
                 onDesign = { vm.selectDesign(it) },
                 onLayout = { vm.setLayout(it) },
             )
+          }
         },
     ) { innerPadding ->
+        if (stickerMode) {
+            StickerPane(
+                data = stickerData,
+                selected = sticker,
+                layer = stickerLayer,
+                onSelect = { sticker = it },
+                onSave = { exportSticker(true) },
+                onShare = { exportSticker(false) },
+                modifier = Modifier.fillMaxSize().padding(innerPadding),
+            )
+            return@Scaffold
+        }
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -425,7 +487,7 @@ private fun ShareOptionsBar(
 ) {
     val pc = PassadaTheme.colors
     Column(
-        Modifier.fillMaxWidth().background(pc.bg).navigationBarsPadding().padding(vertical = 10.dp),
+        Modifier.fillMaxWidth().background(pc.bg).padding(vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(
@@ -508,6 +570,64 @@ private fun LayoutOption(label: String, selected: Boolean, modifier: Modifier, o
             .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = 10.dp),
     )
+}
+
+/** Grade de figurinhas; ao tocar numa, mostra grande com Salvar e Compartilhar. */
+@Composable
+private fun StickerPane(
+    data: StickerData,
+    selected: StickerKind?,
+    layer: androidx.compose.ui.graphics.layer.GraphicsLayer,
+    onSelect: (StickerKind?) -> Unit,
+    onSave: () -> Unit,
+    onShare: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val pc = PassadaTheme.colors
+    if (selected == null) {
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            modifier = modifier.background(pc.bg),
+            contentPadding = PaddingValues(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            items(StickerKind.entries) { kind ->
+                BoxWithConstraints(
+                    Modifier.fillMaxWidth().aspectRatio(270f / 480f).clip(RoundedCornerShape(14.dp))
+                        .checkerboard().border(1.dp, pc.line, RoundedCornerShape(14.dp))
+                        .clickable(role = Role.Button) { onSelect(kind) },
+                ) {
+                    StickerContent(kind, data, k = maxWidth.value / 270f)
+                }
+            }
+        }
+        return
+    }
+    BackHandler { onSelect(null) }
+    Column(modifier.background(pc.bg)) {
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(12.dp), contentAlignment = Alignment.Center) {
+            val k = minOf(maxWidth.value / 270f, maxHeight.value / 480f)
+            Box(Modifier.clip(RoundedCornerShape(14.dp)).checkerboard()) {
+                Box(
+                    Modifier.drawWithContent {
+                        layer.record { this@drawWithContent.drawContent() }
+                        drawLayer(layer)
+                    }
+                ) {
+                    StickerContent(selected, data, k)
+                }
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            LayoutOption(stringResource(R.string.sticker_all), false, Modifier.weight(1f)) { onSelect(null) }
+            LayoutOption(stringResource(R.string.sticker_save), false, Modifier.weight(1f), onSave)
+            LayoutOption(stringResource(R.string.share), true, Modifier.weight(1f), onShare)
+        }
+    }
 }
 
 /** Métrica compacta: rótulo pequeno e valor em Barlow Condensed (unidade menor). */

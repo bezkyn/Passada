@@ -142,4 +142,11 @@
     <string name="share_m_steps">Passos</string>
     <string name="share_m_steps_estimated">Passos (est.)</string>
     <string name="share_m_ascent">Subida</string>
+    <string name="share_mode_image">Imagem</string>
+    <string name="share_mode_stickers">Figurinhas</string>
+    <string name="sticker_all">Todas</string>
+    <string name="sticker_save">Salvar</string>
+    <string name="sticker_saved">Salva em Imagens/Passada</string>
+    <string name="sticker_splits">Parciais por km</string>
+    <string name="sticker_start_time">Hora de início</string>
 </resources>
