@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Stride: ícone "bolt" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° e com rastros de velocidade -->
+<!-- Stride: ícone "bolt" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), com rastros de velocidade -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
     <path android:fillColor="#FF000000" android:fillAlpha="0.55" android:pathData="M16.0,88.8H58.0A10.0,10.0,0,0,1,58.0,108.8H16.0A10.0,10.0,0,0,1,16.0,88.8Z" />
     <path android:fillColor="#FF000000" android:fillAlpha="0.35" android:pathData="M28.0,128.0H52.0A10.0,10.0,0,0,1,52.0,148.0H28.0A10.0,10.0,0,0,1,28.0,128.0Z" />
-    <path android:fillColor="#FF000000" android:pathData="M216.62,47.92C219.77,42.73,219.18,36.67,215.18,33.33C211.18,30,204.88,30.3,199.95,34.02L88.01,118.87C83.63,122.2,81.32,127.55,82.28,132.24C83.23,136.94,87.21,140.12,92.25,140.12L134.49,140.12L93.38,208.08C90.23,213.27,90.82,219.33,94.82,222.67C98.82,226,105.12,225.7,110.05,221.98L221.99,137.13C226.37,133.8,228.68,128.45,227.72,123.76C226.77,119.06,222.82,115.92,217.74,115.92L175.5,115.92L216.62,47.92Z" />
+    <path android:fillColor="#FF000000" android:pathData="M202.5,47.92C204.74,42.73,203.07,36.67,198.49,33.33C193.9,30,187.65,30.3,183.37,34.02L86.4,118.87C82.61,122.2,81.24,127.55,83.02,132.24C84.81,136.94,89.35,140.12,94.39,140.12L136.63,140.12L107.5,208.08C105.26,213.27,106.93,219.33,111.51,222.67C116.1,226,122.35,225.7,126.63,221.98L223.6,137.13C227.39,133.8,228.76,128.45,226.98,123.76C225.19,119.06,220.69,115.92,215.61,115.92L173.37,115.92L202.5,47.92Z" />
 </vector>

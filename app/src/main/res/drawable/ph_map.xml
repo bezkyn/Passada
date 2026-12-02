@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Stride: ícone "map" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
+<!-- Stride: ícone "map" do Font Awesome Free (CC BY 4.0, https://fontawesome.com) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:pathData="M145.57,195.6L89.57,178.74L110.43,60.4L166.43,77.26L145.57,195.6ZM155.46,195.23L176.39,76.52L218.18,60.89C223.38,58.96,228,62.52,227.08,67.74L208.95,170.57C208.42,173.58,206.1,176.28,203.1,177.42L155.46,195.2ZM52.9,78.58L100.54,60.8L79.61,179.51L37.82,195.11C32.62,197.04,28,193.48,28.92,188.26L47.05,85.43C47.58,82.42,49.9,79.72,52.9,78.58Z" />
+    <path android:fillColor="#FF000000" android:pathData="M161.33,204.42L94.67,185.36L94.67,51.58L161.33,70.64L161.33,204.42ZM172.44,204.01L172.44,69.81L216.58,52.13C222.06,49.94,228,53.97,228,59.88L228,176.12C228,179.53,225.92,182.58,222.76,183.87L172.44,203.97ZM33.24,72.13L83.56,52.03L83.56,186.23L39.42,203.87C33.94,206.06,28,202.03,28,196.12L28,79.88C28,76.47,30.08,73.42,33.24,72.13Z" />
 </vector>

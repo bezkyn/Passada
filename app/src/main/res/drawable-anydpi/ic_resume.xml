@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Stride: ícone "play" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
+<!-- Stride: ícone "play" do Font Awesome Free (CC BY 4.0, https://fontawesome.com) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256"
     android:tint="#FFFFFF">
-    <path android:fillColor="@android:color/white" android:pathData="M99.22,32.15C93.39,28.13,85.2,28,77.86,31.75C70.53,35.51,65.13,42.58,63.78,50.26L36.36,205.74C35.01,213.42,37.91,220.49,43.92,224.25C49.93,228,58.18,227.82,65.41,223.85L206.33,146.11C213.32,142.27,218.37,135.42,219.68,128C220.99,120.58,218.35,113.78,212.72,109.89L99.22,32.15Z" />
+    <path android:fillColor="@android:color/white" android:pathData="M75.44,32.15C68.9,28.13,60.69,28,54.02,31.75C47.35,35.51,43.19,42.58,43.19,50.26L43.19,205.74C43.19,213.42,47.35,220.49,54.02,224.25C60.69,228,68.9,227.82,75.44,223.85L202.65,146.11C208.96,142.27,212.81,135.42,212.81,128C212.81,120.58,208.96,113.78,202.65,109.89L75.44,32.15Z" />
 </vector>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Stride: ícone "angle-down" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
+<!-- Stride: ícone "angle-down" do Font Awesome Free (CC BY 4.0, https://fontawesome.com) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:pathData="M100.18,180.11C105.41,186.45,115.71,186.45,123.18,180.11L218.72,98.89C226.18,92.54,228,82.24,222.77,75.89C217.55,69.55,207.24,69.55,199.78,75.89L117.73,145.64L60.28,75.94C55.05,69.6,44.75,69.6,37.28,75.94C29.82,82.29,28,92.59,33.23,98.94L100.12,180.16Z" />
+    <path android:fillColor="#FF000000" android:pathData="M116.42,180.59C122.83,186.99,133.23,186.99,139.63,180.59L221.6,98.62C228,92.22,228,81.82,221.6,75.41C215.19,69.01,204.79,69.01,198.39,75.41L128,145.8L57.61,75.46C51.21,69.06,40.81,69.06,34.4,75.46C28,81.87,28,92.27,34.4,98.67L116.37,180.64Z" />
 </vector>

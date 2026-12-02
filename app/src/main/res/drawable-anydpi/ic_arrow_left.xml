@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Stride: ícone "arrow-left" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
+<!-- Stride: ícone "arrow-left" do Font Awesome Free (CC BY 4.0, https://fontawesome.com) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256"
     android:tint="#FFFFFF"
     android:autoMirrored="true">
-    <path android:fillColor="@android:color/white" android:pathData="M36.02,118.09C29.57,123.57,28,132.47,32.52,137.96L90.31,208.13C94.83,213.61,103.73,213.61,110.18,208.13C116.63,202.65,118.2,193.74,113.69,188.26L75.57,142.03L210.12,142.03C217.88,142.03,225.26,135.76,226.63,128C228,120.24,222.83,113.97,215.07,113.97L80.56,113.97L134.89,67.74C141.34,62.26,142.91,53.35,138.4,47.87C133.88,42.39,124.98,42.39,118.53,47.87L35.98,118.04Z" />
+    <path android:fillColor="@android:color/white" android:pathData="M33.54,117.98C28,123.52,28,132.52,33.54,138.06L104.48,209C110.02,214.54,119.02,214.54,124.56,209C130.11,203.46,130.11,194.46,124.56,188.92L77.79,142.19L213.81,142.19C221.66,142.19,228,135.85,228,128C228,120.15,221.66,113.81,213.81,113.81L77.83,113.81L124.52,67.08C130.06,61.54,130.06,52.54,124.52,47C118.98,41.46,109.98,41.46,104.44,47L33.5,117.94Z" />
 </vector>

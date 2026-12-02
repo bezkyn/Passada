@@ -107,7 +107,7 @@
     <string name="cd_select_property">Select property</string>
     <string name="debug_row_counts">Row counts</string>
     <string name="unknown_error">Unknown error</string>
-    <string name="about_third_party">Barlow and Barlow Condensed fonts (SIL OFL 1.1) · Phosphor icons (MIT) · Icons adapted from Font Awesome Free by Fonticons, Inc. (CC BY 4.0), slanted and with speed streaks</string>
+    <string name="about_third_party">Barlow and Barlow Condensed fonts (SIL OFL 1.1) · Phosphor icons (MIT) · Icons adapted from Font Awesome Free by Fonticons, Inc. (CC BY 4.0), with speed streaks on the movement ones</string>
     <string name="about_original_code">Original source code</string>
     <string name="glass_theme">Glass</string>
 </resources>

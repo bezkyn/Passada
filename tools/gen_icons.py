@@ -1,10 +1,10 @@
 """Gera os ícones de interface do Stride no estilo das atividades (act_*):
-Font Awesome Free sólido (CC BY 4.0), inclinado 10° e, nos ícones de movimento,
+Font Awesome Free sólido (CC BY 4.0), reto e, nos ícones de movimento,
 com os dois rastros de velocidade. Uso: python3 gen.py <res_dir> [--preview out.html]"""
 import math, os, re, sys
 
 FA = os.environ.get("FA_SVGS", "fa6/svgs/solid")  # pasta svgs/solid do Font Awesome 6 (github.com/FortAwesome/Font-Awesome, ramo 6.x)
-SKEW = math.tan(math.radians(10))
+SKEW = 0.0  # ícones de interface ficam retos; só os act_* são inclinados 10°
 TRAIL1 = "M16.0,88.8H58.0A10.0,10.0,0,0,1,58.0,108.8H16.0A10.0,10.0,0,0,1,16.0,88.8Z"
 TRAIL2 = "M28.0,128.0H52.0A10.0,10.0,0,0,1,52.0,148.0H28.0A10.0,10.0,0,0,1,28.0,128.0Z"
 
@@ -40,7 +40,7 @@ MAP = {
     "ph_target_duo": ("bullseye", 0), "ph_crosshair": ("location-crosshairs", 0),
     "ic_gps_fixed": ("location-crosshairs", 0), "ic_gps_no_fix": ("satellite", 0),
     "ph_share": ("share-nodes", 0), "ic_share": ("share-nodes", 0), "ph_search": ("magnifying-glass", 0),
-    "ph_record_duo": ("circle-dot", 1), "ic_record_24dp": ("circle-dot", 1),
+    "ph_record_duo": ("circle-dot", 0), "ic_record_24dp": ("circle-dot", 0),
     "ph_play_fill": ("play", 0), "ic_resume": ("play", 0), "ph_pause_fill": ("pause", 0),
     "ph_pencil": ("pen", 0), "ic_edit": ("pen", 0), "ph_out": ("arrow-right-from-bracket", 0),
     "ph_mountains_fill": ("mountain", 0), "ph_mountains": ("mountain", 0),
@@ -174,7 +174,7 @@ def glyph(name, trails):
     svg = open(os.path.join(FA, name + ".svg")).read()
     d = " ".join(re.findall(r' d="([^"]+)"', svg))
     segs = parse(d)
-    skewed = transform(segs, lambda x, y: (x - SKEW * y, y))  # inclina para a direita (topo à frente)
+    skewed = transform(segs, lambda x, y: (x - SKEW * y, y))
     xs, ys = zip(*points(skewed))
     w, h = max(xs) - min(xs), max(ys) - min(ys)
     if trails:
@@ -205,7 +205,7 @@ def vector(res, drawable, fa, trails):
         body += f'    <path android:fillColor="{color}" android:fillAlpha="0.35" android:pathData="{TRAIL2}" />\n'
     body += f'    <path android:fillColor="{color}" android:pathData="{glyph(fa, trails)}" />\n'
     xml = f'''<?xml version="1.0" encoding="utf-8"?>
-<!-- Stride: ícone "{fa}" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10°{" e com rastros de velocidade" if trails else ""} -->
+<!-- Stride: ícone "{fa}" do Font Awesome Free (CC BY 4.0, https://fontawesome.com){", com rastros de velocidade" if trails else ""} -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256"{attrs}>
