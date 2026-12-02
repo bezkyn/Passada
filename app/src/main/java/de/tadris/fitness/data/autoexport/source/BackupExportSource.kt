@@ -46,8 +46,8 @@ class BackupExportSource(private val includeTimestamp: Boolean) : ExportSource {
 
     private val fileName: String
         get() = if (includeTimestamp) {
-            "fitotrack-backup" + System.currentTimeMillis() + ".ftb"
+            "stride-backup" + System.currentTimeMillis() + ".ftb"
         } else {
-            "fitotrack-backup.ftb"
+            "stride-backup.ftb"
         }
 }

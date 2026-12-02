@@ -18,7 +18,7 @@
   ~     along with this program.  If not, see <http://www.gnu.org/licenses/>.
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="workoutAvgFrequencyLong">Keskimääräinen frekvenssi</string>
-    <string name="app_name">Passada</string>
+    <string name="app_name">Stride</string>
     <string name="workoutRecordingTypeGps">GPS-treenit</string>
     <string name="workoutAvgFrequencyShort">Keskim. frekvenssi</string>
     <string name="exporting">Viedään</string>
@@ -379,7 +379,7 @@
         <item quantity="other"><xliff:g example="5" id="mins">%1$d</xliff:g> minuuttia</item>
     </plurals>
     <string name="importBackupMessage">Varmuuskopioi kaikki nykyiset tiedot, jos haluat säilyttää ne. Haluatko varmasti palauttaa aiemman varmuuskopion\?</string>
-    <string name="aboutUnlistedContributors">Kiitos kaikille listaamattomille ihmisille, jotka auttoivat kääntämään ja laajentamaan FitoTrackia!</string>
+    <string name="aboutUnlistedContributors">Kiitos kaikille listaamattomille ihmisille, jotka auttoivat kääntämään ja laajentamaan Strideia!</string>
     <string name="unitFootSingular">Jalka</string>
     <string name="unitFootPlural">Jalat</string>
     <string name="editDisplayedInformationHint">Jos treeni ei ole vielä alkanut, voit muokata näytettäviä arvoja napauttamalla jotain neljästä kentästä.</string>

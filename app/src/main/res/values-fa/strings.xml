@@ -273,8 +273,8 @@
     <string name="aboutReportBug">گزارش مشکل</string>
     <string name="aboutLinks">لینک ها</string>
     <string name="aboutAuthor">نویسنده</string>
-    <string name="recordingPermissionNotGrantedMessage">Passada برای ردیابی حرکت شما در طول تمرین به مجوز مکان نیاز دارد. Passada همچنین زمانی که برنامه در پس‌زمینه است یا صفحه نمایش خاموش است، داده‌های مکان را برای ضبط تمرینات شما جمع‌آوری می‌کند. داده‌های مکان همیشه بدون رضایت واضح شما برای اشتراک‌گذاری آن‌ها در تلفن شما باقی می‌ماند.</string>
-    <string name="recordingActivityPermissionMessage">Passada برای ردیابی فعالیت بدنی شما برای ضبط تمرینات خانگی به مجوز نیاز دارد.</string>
+    <string name="recordingPermissionNotGrantedMessage">Stride برای ردیابی حرکت شما در طول تمرین به مجوز مکان نیاز دارد. Stride همچنین زمانی که برنامه در پس‌زمینه است یا صفحه نمایش خاموش است، داده‌های مکان را برای ضبط تمرینات شما جمع‌آوری می‌کند. داده‌های مکان همیشه بدون رضایت واضح شما برای اشتراک‌گذاری آن‌ها در تلفن شما باقی می‌ماند.</string>
+    <string name="recordingActivityPermissionMessage">Stride برای ردیابی فعالیت بدنی شما برای ضبط تمرینات خانگی به مجوز نیاز دارد.</string>
     <string name="actionGrant">اجازه دادن</string>
     <string name="heartRateNotAvailable">میزان ضربان قلب در دسترس نیست.</string>
     <string name="resumeWorkout">ادامه تمرین</string>
@@ -313,7 +313,7 @@
     <string name="rainbow_warrior">جنگجوی رنگین کمان</string>
     <string name="bright_night">شب روشن</string>
     <string name="exportIntervalTitle">بازه زمانی پشتیبان‌گیری</string>
-    <string name="app_name">Passada</string>
+    <string name="app_name">Stride</string>
     <string name="stop">توقف</string>
     <string name="error">خطا</string>
     <string name="delete">حذف</string>
@@ -511,7 +511,7 @@
     <string name="replace">چایگزین</string>
     <string name="cannotFindWorkout">تمرین پیدا نشد</string>
     <string name="merge">ادغام</string>
-    <string name="aboutUnlistedContributors">با تشکر از همه مشارکت کنندگان فهرست نشده که به ترجمه و گسترش FitoTrack کمک کردند!</string>
+    <string name="aboutUnlistedContributors">با تشکر از همه مشارکت کنندگان فهرست نشده که به ترجمه و گسترش Stride کمک کردند!</string>
     <string name="aboutHelpTranslating">کمک به ترجمه</string>
     <string name="aboutContributors">مشارکت کنندگان</string>
     <string name="aboutSendFeedback">ارسال بازخورد به توسعه دهنده</string>

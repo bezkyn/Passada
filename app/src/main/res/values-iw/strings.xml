@@ -43,7 +43,7 @@
     <string name="aboutLinks">קישורים</string>
     <string name="aboutContributors">מתנדבים</string>
     <string name="aboutSourceCode">צפייה בקוד המקור</string>
-    <string name="aboutUnlistedContributors">תודה לכל המתנדבים שאינם רשומים שעזרו לתרגם ולהרחיב את FitoTrack!</string>
+    <string name="aboutUnlistedContributors">תודה לכל המתנדבים שאינם רשומים שעזרו לתרגם ולהרחיב את Stride!</string>
     <string name="aboutHelpTranslating">עזרה בתרגום</string>
     <string name="aboutPrivacyPolicy">מדיניות פרטיות</string>
     <string name="editDisplayedInformation">עריכת המידע שמוצג</string>
@@ -107,7 +107,7 @@
     <string name="error">שגיאה</string>
     <string name="delete">מחיקה</string>
     <string name="stop">עצירה</string>
-    <string name="app_name">Passada</string>
+    <string name="app_name">Stride</string>
     <string name="gpsLost">אות GPS אבד</string>
     <string name="errorWorkoutAddFuture">האימון לא יכול להיות בעתיד</string>
     <string name="importBackupMessage">כדאי לגבות עכשיו את הנתונים הנוכחיים אם ברצונך להשאירם. לשחזר מהגיבוי הקודם כעת\?</string>

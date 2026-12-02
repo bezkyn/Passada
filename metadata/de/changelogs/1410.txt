@@ -1,5 +1,5 @@
 Dieses Update enthält zahlreiche Fehlerbehebungen und kleinere Verbesserungen, darunter:
-- Es wurde versucht, einen Fehler zu beheben, durch den FitoTrack keine Daten aufzeichnete
+- Es wurde versucht, einen Fehler zu beheben, durch den Stride keine Daten aufzeichnete
 - Debug-Protokollierung
 - Das Zoomen der Karte über die Lautstärketasten ist nun optional
 - Korrektur des GPX-Formats

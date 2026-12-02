@@ -1,6 +1,6 @@
 <b>Cada passada conta.</b>
 
-Passada é um app de código aberto para gravar suas atividades físicas com GPS: caminhada, corrida, pedal, trilha e muitos outros esportes. Ele mostra distância, tempo, ritmo, velocidade, altitude e energia, com gráficos e estatísticas da sua evolução.
+Stride é um app de código aberto para gravar suas atividades físicas com GPS: caminhada, corrida, pedal, trilha e muitos outros esportes. Ele mostra distância, tempo, ritmo, velocidade, altitude e energia, com gráficos e estatísticas da sua evolução.
 
 <b>Seus dados são seus</b>
 • Sem conta, sem anúncios e sem rastreadores
@@ -16,4 +16,4 @@ Passada é um app de código aberto para gravar suas atividades físicas com GPS
 • Treinos manuais e importação de GPX
 • Temas escuro, claro e OLED
 
-O Passada é um fork do FitoTrack, de Jannis Scheibe e colaboradores, com nova identidade e nova interface. Licença GPL-3.0.
+O Stride é software livre (GPL-3.0), derivado do código aberto de Jannis Scheibe e colaboradores.

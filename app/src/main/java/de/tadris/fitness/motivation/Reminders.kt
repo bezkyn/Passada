@@ -43,9 +43,9 @@ import java.util.Calendar
 object Reminders {
 
     const val CHANNEL = "reminders"
-    const val ACTION_TRAIN = "app.passada.action.REMINDER_TRAIN"
-    const val ACTION_STREAK = "app.passada.action.REMINDER_STREAK"
-    const val ACTION_STEPS = "app.passada.action.REMINDER_STEPS"
+    const val ACTION_TRAIN = "app.stride.action.REMINDER_TRAIN"
+    const val ACTION_STREAK = "app.stride.action.REMINDER_STREAK"
+    const val ACTION_STEPS = "app.stride.action.REMINDER_STEPS"
 
     private const val STREAK_DAY = Calendar.SATURDAY
     private const val STREAK_MINUTES = 18 * 60
@@ -166,7 +166,7 @@ class ReminderReceiver : BroadcastReceiver() {
         val pending = goAsync()
         Thread {
             try {
-                if (action.startsWith("app.passada.action.REMINDER_")) runCatching { Reminders.handle(app, action) }
+                if (action.startsWith("app.stride.action.REMINDER_")) runCatching { Reminders.handle(app, action) }
                 Reminders.scheduleAll(app)
             } finally {
                 pending.finish()

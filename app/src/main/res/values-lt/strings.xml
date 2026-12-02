@@ -50,7 +50,7 @@
     <string name="error">Klaida</string>
     <string name="delete">Ištrinti</string>
     <string name="stop">Sustabdyti</string>
-    <string name="app_name">Passada</string>
+    <string name="app_name">Stride</string>
     <string name="workoutAvgFrequencyLong">Vidutinis dažnis</string>
     <string name="workoutAvgFrequencyShort">Vid. dažnis</string>
     <string name="workoutFrequency">Dažnis</string>
@@ -317,8 +317,8 @@
     <string name="recordingStateRunning">Veikia</string>
     <string name="recordingStateIdle">Laukia</string>
     <string name="actionGrant">Suteikti</string>
-    <string name="recordingActivityPermissionMessage">Passada reikia leidimo sekti jūsų fizinį aktyvumą, kad būtų galima įrašyti treniruotes patalpose.</string>
-    <string name="recordingPermissionNotGrantedMessage">Passada reikia vietos nustatymo leidimo, kad būtų galima sekti jūsų judėjimą treniruotės metu. Passada taip pat renka buvimo vietos duomenis, kai programėlė veikia fone arba kai ekranas išjungtas, kad būtų galima įrašyti treniruotes. Buvimo vietos duomenys visada lieka jūsų telefone be jūsų aiškaus sutikimo jais dalytis.</string>
+    <string name="recordingActivityPermissionMessage">Stride reikia leidimo sekti jūsų fizinį aktyvumą, kad būtų galima įrašyti treniruotes patalpose.</string>
+    <string name="recordingPermissionNotGrantedMessage">Stride reikia vietos nustatymo leidimo, kad būtų galima sekti jūsų judėjimą treniruotės metu. Stride taip pat renka buvimo vietos duomenis, kai programėlė veikia fone arba kai ekranas išjungtas, kad būtų galima įrašyti treniruotes. Buvimo vietos duomenys visada lieka jūsų telefone be jūsų aiškaus sutikimo jais dalytis.</string>
     <string name="recordingPermissionNotGrantedTitle">Leidimai nesuteikti</string>
     <string name="unitFootSingular">Pėda</string>
     <string name="unitFootPlural">Pėdos</string>
@@ -327,7 +327,7 @@
     <string name="editDisplayedInformation">Redaguoti rodomą informaciją</string>
     <string name="aboutPrivacyPolicy">Privatumo politika</string>
     <string name="aboutHelpTranslating">Padėkite versti</string>
-    <string name="aboutUnlistedContributors">Dėkojame visiems į sąrašą neįtrauktiems bendraautoriams, padėjusiems išversti ir išplėtoti FitoTrack!</string>
+    <string name="aboutUnlistedContributors">Dėkojame visiems į sąrašą neįtrauktiems bendraautoriams, padėjusiems išversti ir išplėtoti Stride!</string>
     <string name="aboutSourceCode">Peržiūrėti pirminį kodą</string>
     <string name="aboutSendFeedback">Siųsti atsiliepimą kūrėjui</string>
     <string name="aboutContributors">Bendraautoriai</string>

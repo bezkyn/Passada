@@ -183,7 +183,7 @@
     <string name="exporting">εξαγωγή</string>
     <string name="delete">διαγραφή</string>
     <string name="stop">τερματισμός</string>
-    <string name="app_name">Passada</string>
+    <string name="app_name">Stride</string>
     <string name="workoutNumber">Αριθμός προπονήσεων</string>
     <string name="workout_statistics">Στατιστικές Προπονήσεων</string>
     <string name="pref_energy_unit">Μονάδα ενέργειας</string>
@@ -317,14 +317,14 @@
     <string name="importMultipleMessageSelectFolder">Επιλέξτε ένα φάκελο που περιέχει όλα τα αρχεία GPX που θέλετε να εισάγετε.</string>
     <string name="importMultipleGpxFiles">Εισαγωγή πολλαπλών αρχείων GPX</string>
     <string name="speechConfigNoSpeech">Δεν υπάρχουν ανακοινώσεις</string>
-    <string name="recordingPermissionNotGrantedMessage">Το Passada χρειάζεται άδεια τοποθεσίας για να ιχνηλατήσει τις κινήσεις σας κατά τη διάρκεια της προπόνησης σας. Το Passada συλλέγει επίσης δεδομένα τοποθεσία όσο η εφαρμογή βρίσκεται στο παρασκήνιο ή η οθόνη είναι σβηστή για να καταγράψει τις προπονήσεις σας. Τα δεδομένα τοποθεσίας παραμένουν πάντα στη συσκευή σας χωρίς την ξεκάθαρη συναίνεση σας για διαμοιρασμό τους.</string>
+    <string name="recordingPermissionNotGrantedMessage">Το Stride χρειάζεται άδεια τοποθεσίας για να ιχνηλατήσει τις κινήσεις σας κατά τη διάρκεια της προπόνησης σας. Το Stride συλλέγει επίσης δεδομένα τοποθεσία όσο η εφαρμογή βρίσκεται στο παρασκήνιο ή η οθόνη είναι σβηστή για να καταγράψει τις προπονήσεις σας. Τα δεδομένα τοποθεσίας παραμένουν πάντα στη συσκευή σας χωρίς την ξεκάθαρη συναίνεση σας για διαμοιρασμό τους.</string>
     <string name="recordingPermissionNotGrantedTitle">Δεν έχουν δοθεί άδειες</string>
     <string name="noWorkoutStarted">Δεν έχει ξεκινήσει προπόνηση</string>
     <string name="editDisplayedInformationHint">Εφόσον δεν έχει ξεκινήσει η προπόνηση, μπορείτε να επεξεργαστείτε τις προβαλλόμενες τιμές πατώντας σε ένα από τα τέσσερα πεδία.</string>
     <string name="editDisplayedInformation">Επεξεργασία προβαλλόμενων πληροφοριών</string>
     <string name="aboutPrivacyPolicy">Πολιτική Απορρήτου</string>
     <string name="aboutHelpTranslating">Συμβάλετε στη μετάφραση</string>
-    <string name="aboutUnlistedContributors">Ευχαριστούμε όλους τους μη καταχωρημένους συνεργάτες που βοήθησαν στη μετάφραση και την επέκταση του FitoTrack!</string>
+    <string name="aboutUnlistedContributors">Ευχαριστούμε όλους τους μη καταχωρημένους συνεργάτες που βοήθησαν στη μετάφραση και την επέκταση του Stride!</string>
     <string name="aboutSourceCode">Προβολή πηγαίου κώδικα</string>
     <string name="aboutSendFeedback">Αποστολή σχολίων στο δημιουργό</string>
     <string name="aboutReportBug">Αναφορά σφάλματος</string>

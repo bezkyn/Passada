@@ -17,7 +17,7 @@
   ~     You should have received a copy of the GNU General Public License
   ~     along with this program.  If not, see <http://www.gnu.org/licenses/>.
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_name">Passada</string>
+    <string name="app_name">Stride</string>
     <string name="stop">Parar</string>
     <string name="delete">Deletar</string>
     <string name="exporting">Exportando</string>
@@ -306,7 +306,7 @@
     <string name="aboutContributors">Contribuidores</string>
     <string name="aboutSendFeedback">Enviar feedback para desenvolvedor</string>
     <string name="aboutSourceCode">Ver o código fonte</string>
-    <string name="aboutUnlistedContributors">Obrigado a todos os contribuidores não listados que ajudaram a traduzir e expandir o FitoTrack!</string>
+    <string name="aboutUnlistedContributors">Obrigado a todos os contribuidores não listados que ajudaram a traduzir e expandir o Stride!</string>
     <string name="aboutHelpTranslating">Ajuda para tradução</string>
     <string name="aboutPrivacyPolicy">Política de Privacidade</string>
     <string name="editDisplayedInformation">Editar informações exibidas</string>
@@ -337,8 +337,8 @@
     <string name="heartRateNotAvailable">Frequência cardíaca não está disponível no momento.</string>
     <string name="resumeWorkout">Continuar Exercício</string>
     <string name="autoPauseTitle">Pausa automática</string>
-    <string name="recordingPermissionNotGrantedMessage">Passada precisa da permissão de localização para rastrear seus movimentos durante seu exercício. Passada também coleta dados de localização enquanto o app estiver em segundo plano ou a tela estiver desligada para gravar os exercícios. Os dados de localização permanecerão sempre em seu telefone a não ser com o seu claro consentimento para compartilhá-los.</string>
-    <string name="recordingActivityPermissionMessage">Passada precisa de permissão para rastrear sua atividade física para gravar exercícios internos.</string>
+    <string name="recordingPermissionNotGrantedMessage">Stride precisa da permissão de localização para rastrear seus movimentos durante seu exercício. Stride também coleta dados de localização enquanto o app estiver em segundo plano ou a tela estiver desligada para gravar os exercícios. Os dados de localização permanecerão sempre em seu telefone a não ser com o seu claro consentimento para compartilhá-los.</string>
+    <string name="recordingActivityPermissionMessage">Stride precisa de permissão para rastrear sua atividade física para gravar exercícios internos.</string>
     <string name="actionGrant">Permitir</string>
     <string name="speechConfigNoSpeech">Sem Anúncios</string>
     <string name="recordingStateIdle">Inativo</string>
@@ -562,7 +562,7 @@
     <string name="recording_status_gps_searching">Procurando GPS…</string>
     <string name="ignore">Ignorar</string>
     <string name="localNetworkPermissionTitle">Acesso a rede local</string>
-    <string name="localNetworkPermissionMessage">Se a URL inserida aponta para um computador local na sua rede, Passada precisa da permissão do Android para acessá-lo. Se a URL estiver disponível públicamente na internet, você pode ignorar isso.</string>
+    <string name="localNetworkPermissionMessage">Se a URL inserida aponta para um computador local na sua rede, Stride precisa da permissão do Android para acessá-lo. Se a URL estiver disponível públicamente na internet, você pode ignorar isso.</string>
     <string name="localNetworkPermissionDeniedMessage">O acesso à rede local foi permanentemente negado. Para conceder, abra as configurações do app.</string>
     <string name="openSettings">Abrir configurações</string>
     <string name="recording_waiting_gps_start_anyway">Aguardando para fixar o GPS — começar mesmo assim?</string>

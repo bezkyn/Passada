@@ -102,7 +102,7 @@ class ShareWorkoutViewModel(
     /** Arquivo temporário para a câmera gravar a foto. */
     fun newCameraUri(context: Context): android.net.Uri {
         val ts = System.currentTimeMillis()
-        val file = DataManager.createSharableFile(context, "passada-foto_$ts.jpg")
+        val file = DataManager.createSharableFile(context, "stride-foto_$ts.jpg")
         return DataManager.provide(context, file).also { pendingCameraUri = it }
     }
 
@@ -241,9 +241,9 @@ class ShareWorkoutViewModel(
                     if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q) return@runCatching false
                     val ts = System.currentTimeMillis()
                     val values = android.content.ContentValues().apply {
-                        put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, "passada_$ts.png")
+                        put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, "stride_$ts.png")
                         put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/png")
-                        put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, android.os.Environment.DIRECTORY_PICTURES + "/Passada")
+                        put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, android.os.Environment.DIRECTORY_PICTURES + "/Stride")
                     }
                     val resolver = context.contentResolver
                     val uri = resolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return@runCatching false
@@ -261,7 +261,7 @@ class ShareWorkoutViewModel(
             try {
                 val uri = withContext(Dispatchers.IO) {
                     val ts = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis()).toString()
-                    val file = DataManager.createSharableFile(context, "passada-atividade_$ts.png")
+                    val file = DataManager.createSharableFile(context, "stride-atividade_$ts.png")
                     FileOutputStream(file).use {
                         bitmap.compress(
                             Bitmap.CompressFormat.PNG,

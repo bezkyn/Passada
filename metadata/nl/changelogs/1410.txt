@@ -1,5 +1,5 @@
 Deze update bevat veel bugfixes en kleine verbeteringen zoals
-- Probeer een bug te repareren waarbij FitoTrack niets zou opnemen
+- Probeer een bug te repareren waarbij Stride niets zou opnemen
 - Debug-logboekregistratie
 - Kaartzoomen via volumeknoppen is nu optioneel
 - Repareer GPX-formaat

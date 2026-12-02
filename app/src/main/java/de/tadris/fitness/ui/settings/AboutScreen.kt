@@ -174,7 +174,7 @@ fun AboutScreen(
             item { SettingsCategory(stringResource(R.string.about_based_on)) }
             item {
                 ClickableSettingsItem(
-                    title = "FitoTrack",
+                    title = stringResource(R.string.about_original_code),
                     supporting = stringResource(R.string.about_based_on_text),
                     icon = { Icon(painterResource(R.drawable.ic_code), contentDescription = null) },
                     onClick = { openUrl(context.getString(R.string.urlFitoTrack)) },

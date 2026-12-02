@@ -162,23 +162,14 @@ private fun DrawScope.velocidade() {
 }
 
 private fun DrawScope.tresPassadas() {
+    // o símbolo S gigante ao fundo, em aço, com os rastros em lima bem apagado
     drawRect(Brand.Ink)
-    val s = minOf(sx, sy) * 3.6f
-    val ox = size.width / 2 - 63 * s
-    val oy = size.height / 2 - 51 * s
-    fun bar(vararg pts: Float, color: Color, alpha: Float = 1f) {
-        val p = Path()
-        for (i in pts.indices step 2) {
-            val x = ox + pts[i] * s
-            val y = oy + pts[i + 1] * s
-            if (i == 0) p.moveTo(x, y) else p.lineTo(x, y)
-        }
-        p.close()
-        drawPath(p, color, alpha = alpha)
-    }
-    bar(24f, 82f, 40f, 82f, 49f, 50f, 33f, 50f, color = Steel)
-    bar(46f, 82f, 62f, 82f, 76f, 34f, 60f, 34f, color = Steel)
-    bar(68f, 82f, 84f, 82f, 102f, 20f, 86f, 20f, color = Brand.Lime, alpha = 0.18f)
+    val s = minOf(sx, sy) * 3.4f
+    val ox = size.width / 2 - 56 * s
+    val oy = size.height / 2 - 56 * s
+    drawPath(strideShape(STRIDE_S, s, ox, oy), Steel)
+    drawPath(strideShape(STRIDE_T1, s, ox, oy), Brand.Lime, alpha = 0.18f)
+    drawPath(strideShape(STRIDE_T2, s, ox, oy), Brand.Lime, alpha = 0.18f)
 }
 
 /** Fundo coral com o lema vazado em letras grandes e o filete lima. */

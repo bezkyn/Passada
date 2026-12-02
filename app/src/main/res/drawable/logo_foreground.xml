@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Passada: símbolo "três passadas" (a última, em lima, é o recorde). -->
+<!-- Stride: símbolo S inclinado a 16° com dois rastros de velocidade -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M29.82,73.22 L39.74,73.22 L45.32,53.38 L35.40,53.38 Z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M43.46,73.22 L53.38,73.22 L62.06,43.46 L52.14,43.46 Z" />
-    <path android:fillColor="#FFC6F432" android:pathData="M57.10,73.22 L67.02,73.22 L78.18,34.78 L68.26,34.78 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M47.90,32.92 L82.62,32.92 L79.78,42.84 L54.98,42.84 L53.20,49.04 L75.52,49.04 L68.05,75.08 L33.33,75.08 L36.18,65.16 L60.98,65.16 L62.75,58.96 L40.43,58.96 Z" />
+    <path android:fillColor="#FFC6F432" android:pathData="M26.45,51.52 L36.37,51.52 L35.30,55.24 L25.38,55.24 Z" />
+    <path android:fillColor="#FFC6F432" android:pathData="M26.79,58.96 L33.61,58.96 L32.55,62.68 L25.73,62.68 Z" />
 </vector>

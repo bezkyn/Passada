@@ -25,9 +25,9 @@
     <string name="settings_group_recording">Gravação</string>
     <string name="settings_group_data">Dados e app</string>
     <string name="about_tagline">Sem anúncios · sem conta</string>
-    <string name="about_maintainer_role">Mantenedor do Passada</string>
+    <string name="about_maintainer_role">Mantenedor do Stride</string>
     <string name="about_based_on">Baseado em</string>
-    <string name="about_based_on_text">App original de Jannis Scheibe e colaboradores. O Passada mantém a licença (GPL-3.0) e os créditos.</string>
+    <string name="about_based_on_text">Código original de Jannis Scheibe e colaboradores. O Stride mantém a licença (GPL-3.0) e os créditos.</string>
     <string name="this_week">Esta semana</string>
     <string name="see_history">Ver histórico</string>
     <string name="nav_history">Histórico</string>
@@ -58,7 +58,7 @@
     <string name="offline_maps">Mapas offline</string>
     <string name="group_appearance">Aparência</string>
     <string name="group_data">Dados</string>
-    <string name="about_passada">Sobre o Passada</string>
+    <string name="about_passada">Sobre o Stride</string>
     <string name="oled_short">OLED</string>
     <string name="appearance_units">Aparência e unidades</string>
     <string name="follow_system">Seguir o sistema</string>
@@ -69,7 +69,7 @@
     <string name="language_p">Idioma</string>
     <string name="language_current">Português</string>
     <string name="about_version_line">Versão %1$s · código aberto · sem anúncios</string>
-    <string name="about_credit">Baseado no FitoTrack, de Jannis Scheibe e colaboradores. Obrigado a todos que construíram a base.</string>
+    <string name="about_credit">Baseado no código aberto de Jannis Scheibe e colaboradores. Obrigado a todos que construíram a base.</string>
     <string name="advanced_options">Opções avançadas</string>
     <string name="lock_screen">Bloquear tela</string>
     <string name="finish">Finalizar</string>
@@ -93,7 +93,7 @@
     <string name="more_details">Mais detalhes</string>
     <string name="less_details">Menos detalhes</string>
     <string name="time_range">%1$s às %2$s</string>
-    <string name="map_theme_passada">Passada (neutro, segue o app)</string>
+    <string name="map_theme_passada">Stride (neutro, segue o app)</string>
     <string name="steps_today">Passos hoje</string>
     <string name="goal_reached">Meta batida</string>
     <string name="active_minutes_short">%1$d min ativos</string>
@@ -108,4 +108,5 @@
     <string name="debug_row_counts">Contagem de linhas</string>
     <string name="unknown_error">Erro desconhecido</string>
     <string name="about_third_party">Tipos de letra Barlow e Barlow Condensed (SIL OFL 1.1) · Ícones Phosphor (MIT) · Ícones de atividade adaptados do Font Awesome Free, da Fonticons, Inc. (CC BY 4.0), inclinados e com rastos de velocidade</string>
+    <string name="about_original_code">Código original</string>
 </resources>

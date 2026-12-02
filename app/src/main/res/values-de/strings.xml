@@ -19,7 +19,7 @@
   -->
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_name">Passada</string>
+    <string name="app_name">Stride</string>
     <string name="backup">Sichern</string>
     <string name="cancel">Abbrechen</string>
     <string name="chooseBackupFile">Sicherungsdatei auswählen</string>
@@ -282,7 +282,7 @@
     <string name="recordingStateRunning">Aktiv</string>
     <string name="recordingStateIdle">Untätig</string>
     <string name="speechConfigNoSpeech">Keine Ansage</string>
-    <string name="aboutUnlistedContributors">Vielen Dank an alle nicht aufgeführten Mitwirkenden, die beim Übersetzen und Erweitern von FitoTrack geholfen haben!</string>
+    <string name="aboutUnlistedContributors">Vielen Dank an alle nicht aufgeführten Mitwirkenden, die beim Übersetzen und Erweitern von Stride geholfen haben!</string>
     <string name="aboutHelpTranslating">Beim Übersetzen helfen</string>
     <string name="importMultipleGpxFiles">Mehrere GPX-Dateien importieren</string>
     <string name="importMultipleMessageSelectFolder">Bitte wähle einen Ordner, der die GPX-Dateien enthält, die du importieren möchtest.</string>
@@ -310,7 +310,7 @@
     <string name="bluetoothErrorHardwareExhausted">Die Bluetooth-Ressourcen sind erschöpft. Bitte warte 30 Sekunden und versuche es erneut.</string>
     <string name="bluetoothErrorUnsupported">Bluetooth wird auf diesem Gerät nicht unterstützt.</string>
     <string name="bluetoothErrorOther">Die Suche nach Bluetooth-Geräten ist fehlgeschlagen. Bitte schalte Bluetooth aus und wieder ein.</string>
-    <string name="bluetoothErrorNoPermission">Passada benötigt die Berechtigung, nach Bluetooth-Geräten in der Nähe zu suchen.</string>
+    <string name="bluetoothErrorNoPermission">Stride benötigt die Berechtigung, nach Bluetooth-Geräten in der Nähe zu suchen.</string>
     <string name="bluetoothErrorDisabled">Bluetooth ist ausgeschaltet. Bitte schalte es ein und versuche es erneut.</string>
     <string name="workoutAvgHeartRate">⌀-Herzfrequenz</string>
     <string name="workoutMaxHeartRate">Max. Herzfrequenz</string>
@@ -359,7 +359,7 @@
     <string name="importWorkoutMultipleQuestion">Möchtest du eine GPX-Datei importieren oder mehrere?</string>
     <string name="actionImport">Importieren</string>
     <string name="actionImportMultiple">Mehrere importieren</string>
-    <string name="recordingPermissionNotGrantedMessage">Passada benötigt die Standortberechtigung, um deine Bewegung während deines Workouts zu erfassen. Passada sammelt auch Standortdaten, während die App im Hintergrund läuft oder der Bildschirm ausgeschaltet ist, um deine Workouts aufzuzeichnen. Standortdaten bleiben immer auf dem Handy, solgang du nicht eindeutig zugestimmt hast, sie zu teilen.</string>
+    <string name="recordingPermissionNotGrantedMessage">Stride benötigt die Standortberechtigung, um deine Bewegung während deines Workouts zu erfassen. Stride sammelt auch Standortdaten, während die App im Hintergrund läuft oder der Bildschirm ausgeschaltet ist, um deine Workouts aufzuzeichnen. Standortdaten bleiben immer auf dem Handy, solgang du nicht eindeutig zugestimmt hast, sie zu teilen.</string>
     <string name="addWorkoutType">Workout-Typen hinzufügen</string>
     <string name="pref_map_directory">Lokales Kartenverzeichnis</string>
     <string name="pref_render_theme_style">Renderstil</string>
@@ -488,7 +488,7 @@
     <string name="workoutTypeTrampolineJumping">Trampolin-Springen</string>
     <string name="workoutTypePushUps">Liegestütze</string>
     <string name="pref_step_length">Schrittlänge</string>
-    <string name="recordingActivityPermissionMessage">Passada braucht die Berechtigung, physische Aktivitäten zu erfassen, um Indoor-Workouts aufzunehmen.</string>
+    <string name="recordingActivityPermissionMessage">Stride braucht die Berechtigung, physische Aktivitäten zu erfassen, um Indoor-Workouts aufzunehmen.</string>
     <string name="unitHeartBeatsPerMinute">bpm</string>
     <string name="preferenceFirstDayOfWeek">Anfang der Woche</string>
     <string name="fileNotFound">Datei nicht gefunden</string>
@@ -602,7 +602,7 @@
     <string name="recording_gps_searching">%d set · suchen</string>
     <string name="ignore">Ignorieren</string>
     <string name="localNetworkPermissionTitle">Lokaler Netzwerkzugriff</string>
-    <string name="localNetworkPermissionMessage">Wenn die eingegebene URL auf einen lokalen Computer in deinem Netwerk verweist, benötigt Passada von Android eine Zugriffsberechtigung. Wenn die URL öffentlich im Internet zugänglich ist, kannst du dies ignorieren.</string>
+    <string name="localNetworkPermissionMessage">Wenn die eingegebene URL auf einen lokalen Computer in deinem Netwerk verweist, benötigt Stride von Android eine Zugriffsberechtigung. Wenn die URL öffentlich im Internet zugänglich ist, kannst du dies ignorieren.</string>
     <string name="localNetworkPermissionDeniedMessage">Der lokale Netzwerkzugriff wurde dauerhaft abgelehnt. Öffne die App-Einstellungen, um ihn zu gewähren.</string>
     <string name="openSettings">Einstellungen öffnen</string>
     <string name="zoom_in">Hineinzoomen</string>
@@ -617,7 +617,7 @@
     <string name="stepTrackingChannelName">Schrittzählung</string>
     <string name="stepTrackingChannelDescription">Wird angezeigt, solange die Schrittzählung aktiv ist</string>
     <string name="stepTrackingNotificationTitle">Schrittzählung aktiv</string>
-    <string name="stepTrackingNotificationText">Passada zählt deine Schritte</string>
+    <string name="stepTrackingNotificationText">Stride zählt deine Schritte</string>
     <plurals name="stepTrackingNotificationSteps">
         <item quantity="one">%d Schritt heute</item>
         <item quantity="other">%d Schritte heute</item>
@@ -647,8 +647,8 @@
     <string name="stepActivityThresholdLow">Niedrig</string>
     <string name="stepActivityThresholdMedium">Mittel</string>
     <string name="stepActivityThresholdHigh">Hoch</string>
-    <string name="autoStartLocationPermissionExplanation">Passada benötigt die Standortberechtigung, um Workouts automatisch zu starten und aufzuzeichnen. Bitte erteile sie in den App-Einstellungen.</string>
-    <string name="autoStartBackgroundLocationPermissionExplanation">Passada benötigt die Standortberechtigung im Hintergrund („Immer zulassen“), um Workouts automatisch zu starten und aufzuzeichnen, während die App nicht geöffnet ist. Bitte aktiviere sie in den Standorteinstellungen.</string>
+    <string name="autoStartLocationPermissionExplanation">Stride benötigt die Standortberechtigung, um Workouts automatisch zu starten und aufzuzeichnen. Bitte erteile sie in den App-Einstellungen.</string>
+    <string name="autoStartBackgroundLocationPermissionExplanation">Stride benötigt die Standortberechtigung im Hintergrund („Immer zulassen“), um Workouts automatisch zu starten und aufzuzeichnen, während die App nicht geöffnet ist. Bitte aktiviere sie in den Standorteinstellungen.</string>
     <string name="stepGoalProgress">/ %d Schritte</string>
     <string name="dailyStepGoal">Tägliches Schrittziel</string>
     <string name="todaySteps">Heutige Schritte</string>
@@ -659,7 +659,7 @@
     <string name="weekNumberLabel">Woche %d</string>
     <string name="selectYear">Jahr auswählen</string>
     <string name="permissionRequiredTitle">Berechtigung erforderlich</string>
-    <string name="stepPermissionExplanation">Passada benötigt die Berechtigung zur Aktivitätserkennung, um deine Schritte zu zählen. Bitte erteile sie in den App-Einstellungen.</string>
+    <string name="stepPermissionExplanation">Stride benötigt die Berechtigung zur Aktivitätserkennung, um deine Schritte zu zählen. Bitte erteile sie in den App-Einstellungen.</string>
     <string name="stepTrackingPromptTitle">Schrittzählung</string>
     <string name="stepTrackingPromptMessage">Zähle deine täglichen Schritte automatisch im Hintergrund.</string>
     <string name="dismiss">Schließen</string>

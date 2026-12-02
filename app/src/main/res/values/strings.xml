@@ -17,7 +17,7 @@
   ~     You should have received a copy of the GNU General Public License
   ~     along with this program.  If not, see <http://www.gnu.org/licenses/>.
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_name">Passada</string>
+    <string name="app_name">Stride</string>
     <string name="stop">Stop</string>
     <string name="delete">Delete</string>
     <string name="exporting">Exporting</string>
@@ -177,7 +177,7 @@
     <string name="stepTrackingChannelName">Step Tracking</string>
     <string name="stepTrackingChannelDescription">Shown while step tracking is active</string>
     <string name="stepTrackingNotificationTitle">Step tracking active</string>
-    <string name="stepTrackingNotificationText">Passada is counting your steps</string>
+    <string name="stepTrackingNotificationText">Stride is counting your steps</string>
     <plurals name="stepTrackingNotificationSteps">
         <item quantity="one">%d step today</item>
         <item quantity="other">%d steps today</item>
@@ -208,8 +208,8 @@
     <string name="stepActivityThresholdLow">Low</string>
     <string name="stepActivityThresholdMedium">Medium</string>
     <string name="stepActivityThresholdHigh">High</string>
-    <string name="autoStartLocationPermissionExplanation">Passada needs location permission to automatically start and record workouts. Please grant it in the app settings.</string>
-    <string name="autoStartBackgroundLocationPermissionExplanation">Passada needs background location permission ("Allow all the time") to automatically start and record workouts while the app is not open. Please enable it in the location settings.</string>
+    <string name="autoStartLocationPermissionExplanation">Stride needs location permission to automatically start and record workouts. Please grant it in the app settings.</string>
+    <string name="autoStartBackgroundLocationPermissionExplanation">Stride needs background location permission ("Allow all the time") to automatically start and record workouts while the app is not open. Please enable it in the location settings.</string>
     <string name="stepTrackingPromptTitle">Step tracking</string>
     <string name="stepTrackingPromptMessage">Track your daily steps automatically in the background.</string>
     <string name="dismiss">Dismiss</string>
@@ -225,7 +225,7 @@
     <string name="weekNumberLabel">Week %d</string>
     <string name="selectYear">Select Year</string>
     <string name="permissionRequiredTitle">Permission required</string>
-    <string name="stepPermissionExplanation">Passada needs the activity recognition permission to count your steps. Please grant it in the app settings.</string>
+    <string name="stepPermissionExplanation">Stride needs the activity recognition permission to count your steps. Please grant it in the app settings.</string>
 
     <string name="cancel">Cancel</string>
     <string name="exportAsGpxFile">Export as GPX File</string>
@@ -373,7 +373,7 @@
     <string name="aboutContributors">Contributors</string>
     <string name="aboutSendFeedback">Send feedback to developer</string>
     <string name="aboutSourceCode">View source code</string>
-    <string name="aboutUnlistedContributors">Thanks to all the unlisted contributors that helped to translate and extend FitoTrack!</string>
+    <string name="aboutUnlistedContributors">Thanks to all the unlisted contributors that helped to translate and extend Stride!</string>
     <string name="aboutHelpTranslating">Help translating</string>
     <string name="aboutPrivacyPolicy">Privacy policy</string>
     <string name="editDisplayedInformation">Edit displayed information</string>
@@ -382,8 +382,8 @@
     <string name="unitFootPlural">Feet</string>
     <string name="unitFootSingular">Foot</string>
     <string name="recordingPermissionNotGrantedTitle">Permissions not granted</string>
-    <string name="recordingPermissionNotGrantedMessage">Passada needs location permission to track your movement during your workout. Passada also collects location data while the app is in the background or the screen is turned off to record your workouts. Location data always remains on your phone without your clear consent to share it.</string>
-    <string name="recordingActivityPermissionMessage">Passada needs the permission to track your physical activity to record indoor workouts.</string>
+    <string name="recordingPermissionNotGrantedMessage">Stride needs location permission to track your movement during your workout. Stride also collects location data while the app is in the background or the screen is turned off to record your workouts. Location data always remains on your phone without your clear consent to share it.</string>
+    <string name="recordingActivityPermissionMessage">Stride needs the permission to track your physical activity to record indoor workouts.</string>
     <string name="actionGrant">Grant</string>
     <string name="speechConfigNoSpeech">No Announcement</string>
     <string name="recordingStateIdle">Idle</string>
@@ -417,7 +417,7 @@
     <string name="bluetoothErrorHardwareExhausted">Bluetooth resources are exhausted. Please wait 30 seconds, and try again.</string>
     <string name="bluetoothErrorUnsupported">Bluetooth is unsupported on this device.</string>
     <string name="bluetoothErrorOther">Unable to scan for Bluetooth devices. Please try turning Bluetooth off and back on.</string>
-    <string name="bluetoothErrorNoPermission">Passada needs permission to scan for nearby Bluetooth devices.</string>
+    <string name="bluetoothErrorNoPermission">Stride needs permission to scan for nearby Bluetooth devices.</string>
     <string name="bluetoothErrorDisabled">Bluetooth is turned off. Please turn it on and try again.</string>
     <string name="connectHeartRateDevice">Connect heart rate device</string>
     <string name="showIntervals">Show intervals</string>
@@ -674,7 +674,7 @@
     <string name="recording_status_gps_searching">GPS searching…</string>
     <string name="ignore">Ignore</string>
     <string name="localNetworkPermissionTitle">Local network access</string>
-    <string name="localNetworkPermissionMessage">If the entered URL points to a local computer in your network, Passada needs permission from Android to access it. If the URL is publicly available on the internet, you can ignore this.</string>
+    <string name="localNetworkPermissionMessage">If the entered URL points to a local computer in your network, Stride needs permission from Android to access it. If the URL is publicly available on the internet, you can ignore this.</string>
     <string name="localNetworkPermissionDeniedMessage">Local network access was permanently denied. To grant it, open the app settings.</string>
     <string name="openSettings">Open settings</string>
     <string name="recording_waiting_gps_start_anyway">Waiting for GPS lock — start anyway?</string>

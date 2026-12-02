@@ -162,10 +162,10 @@ fun StickerContent(kind: StickerKind, data: StickerData, k: Float, modifier: Mod
             ) {
                 val context = LocalContext.current
                 val date = Instance.getInstance(context).userDateTimeUtils.format(Date(data.start), "d MMM yyyy").uppercase()
-                val pills = listOf("PASSADA · $date") + data.metrics.map { it.label.uppercase() + "  " + it.value.uppercase() }
+                val pills = listOf("STRIDE · $date") + data.metrics.map { it.label.uppercase() + "  " + it.value.uppercase() }
                 pills.chunked(2).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(u(6f)), modifier = Modifier.padding(vertical = u(3f))) {
-                        row.forEach { Pill(it, k, highlight = it.startsWith("PASSADA")) }
+                        row.forEach { Pill(it, k, highlight = it.startsWith("STRIDE")) }
                     }
                 }
             }
@@ -197,7 +197,7 @@ fun StickerContent(kind: StickerKind, data: StickerData, k: Float, modifier: Mod
                 ) {
                     Wordmark(k)
                     Spacer(Modifier.height(u(10f)))
-                    PassadaMarkCanvas(Modifier.size(u(44f)))
+                    StrideMarkCanvas(Modifier.size(u(44f)))
                     Spacer(Modifier.height(u(10f)))
                     Text(
                         utils.format(Date(data.start), "EEEE"), style = TextStyle(fontSize = t(18f), shadow = Soft),
@@ -274,35 +274,43 @@ private fun Pill(text: String, k: Float, highlight: Boolean) {
     )
 }
 
-/** "▰ PASSADA": símbolo e nome, em branco. */
+/** "S STRIDE": símbolo e nome, em branco. */
 @Composable
 private fun Wordmark(k: Float, modifier: Modifier = Modifier) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        PassadaMarkCanvas(Modifier.size((18 * k).dp))
+        StrideMarkCanvas(Modifier.size((18 * k).dp))
         Spacer(Modifier.width((6 * k).dp))
         Text(
-            "PASSADA",
+            "STRIDE",
             style = PassadaType.title2.copy(fontSize = (17 * k).sp, lineHeight = (18 * k).sp, shadow = Soft),
             color = Color.White,
         )
     }
 }
 
-/** Símbolo das três passadas (a última, em lima, é o recorde) num quadrado coral. */
+/** Pontos do símbolo Stride (S inclinado a 16° e dois rastros), num quadro de 112 × 112. */
+internal val STRIDE_S = floatArrayOf(47.93f, 28.12f, 93.85f, 28.12f, 90.09f, 41.24f, 57.29f, 41.24f, 54.94f, 49.44f, 84.46f, 49.44f, 74.58f, 83.88f, 28.66f, 83.88f, 32.43f, 70.76f, 65.23f, 70.76f, 67.58f, 62.56f, 38.06f, 62.56f)
+internal val STRIDE_T1 = floatArrayOf(19.56f, 52.72f, 32.68f, 52.72f, 31.27f, 57.64f, 18.15f, 57.64f)
+internal val STRIDE_T2 = floatArrayOf(20.02f, 62.56f, 29.04f, 62.56f, 27.63f, 67.48f, 18.61f, 67.48f)
+
+internal fun strideShape(pts: FloatArray, s: Float, ox: Float = 0f, oy: Float = 0f): Path = Path().apply {
+    for (i in pts.indices step 2) {
+        val x = ox + pts[i] * s
+        val y = oy + pts[i + 1] * s
+        if (i == 0) moveTo(x, y) else lineTo(x, y)
+    }
+    close()
+}
+
+/** Símbolo Stride num quadrado coral: S branco e rastros lima. */
 @Composable
-fun PassadaMarkCanvas(modifier: Modifier = Modifier) {
+fun StrideMarkCanvas(modifier: Modifier = Modifier) {
     Canvas(modifier) {
         val s = size.width / 112f
         drawRoundRect(Brand.Coral, size = Size(size.width, size.height), cornerRadius = androidx.compose.ui.geometry.CornerRadius(28 * s, 28 * s))
-        fun bar(c: Color, vararg p: Float) {
-            val path = Path()
-            for (i in p.indices step 2) if (i == 0) path.moveTo(p[i] * s, p[i + 1] * s) else path.lineTo(p[i] * s, p[i + 1] * s)
-            path.close()
-            drawPath(path, c)
-        }
-        bar(Color.White, 24f, 82f, 40f, 82f, 49f, 50f, 33f, 50f)
-        bar(Color.White, 46f, 82f, 62f, 82f, 76f, 34f, 60f, 34f)
-        bar(Brand.Lime, 68f, 82f, 84f, 82f, 102f, 20f, 86f, 20f)
+        drawPath(strideShape(STRIDE_S, s), Color.White)
+        drawPath(strideShape(STRIDE_T1, s), Brand.Lime)
+        drawPath(strideShape(STRIDE_T2, s), Brand.Lime)
     }
 }
 

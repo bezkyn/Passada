@@ -47,6 +47,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -111,7 +112,7 @@ fun PassadaBottomBar(
                     }
                 }
                 NavItem(R.drawable.ic_history, R.drawable.ph_history_fill, stringResource(R.string.nav_history), selected == PassadaTab.HISTORY) { onSelect(PassadaTab.HISTORY) }
-                NavItem(R.drawable.ic_person, R.drawable.ph_user_fill, stringResource(R.string.nav_profile), selected == PassadaTab.PROFILE) { onSelect(PassadaTab.PROFILE) }
+                ProfileNavItem(stringResource(R.string.nav_profile), selected == PassadaTab.PROFILE) { onSelect(PassadaTab.PROFILE) }
             }
         }
     }
@@ -126,6 +127,32 @@ private fun RowScope.NavItem(icon: Int, iconSelected: Int, label: String, select
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         Icon(painterResource(if (selected) iconSelected else icon), contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
+        Text(label, style = MaterialTheme.typography.labelSmall, color = color, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium, maxLines = 1)
+    }
+}
+
+/** Aba Perfil: mostra a foto de perfil, se houver; senão, o ícone de pessoa. */
+@Composable
+private fun RowScope.ProfileNavItem(label: String, selected: Boolean, onClick: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val version by de.tadris.fitness.ui.onboarding.ProfilePhoto.version.collectAsState()
+    val hasPhoto = androidx.compose.runtime.remember(version) { de.tadris.fitness.ui.onboarding.ProfilePhoto.exists(context) }
+    if (!hasPhoto) {
+        NavItem(R.drawable.ic_person, R.drawable.ph_user_fill, label, selected, onClick)
+        return
+    }
+    val color = if (selected) PassadaTheme.colors.coralText else PassadaTheme.colors.muted
+    Column(
+        modifier = Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable(role = Role.Tab, onClick = onClick).padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        Box(
+            Modifier.size(24.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                .border(if (selected) 2.dp else 0.dp, if (selected) PassadaTheme.colors.coral else Color.Transparent, androidx.compose.foundation.shape.CircleShape)
+        ) {
+            de.tadris.fitness.ui.onboarding.ProfileAvatar(24.dp, androidx.compose.foundation.shape.CircleShape)
+        }
         Text(label, style = MaterialTheme.typography.labelSmall, color = color, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium, maxLines = 1)
     }
 }
