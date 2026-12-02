@@ -22,6 +22,7 @@ package de.tadris.fitness.ui.navigation
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
@@ -151,6 +152,10 @@ sealed interface Route {
     @Serializable
     data object Onboarding : Route
 
+    /** Restaurar backup a partir da abertura: ao terminar, volta para a abertura. */
+    @Serializable
+    data object OnboardingRestore : Route
+
     @Serializable
     data object Achievements : Route
 
@@ -226,8 +231,11 @@ fun AppNavigation(
                 onAchievements = { navController.navigate(Route.Achievements) },
             )
         }
-        composable<Route.Onboarding> {
+        composable<Route.Onboarding> { entry ->
+            val restored by entry.savedStateHandle.getStateFlow("restored", false).collectAsState()
             de.tadris.fitness.ui.onboarding.OnboardingScreen(
+                restored = restored,
+                onRestoredHandled = { entry.savedStateHandle["restored"] = false },
                 onFinish = { record, typeId ->
                     navController.navigate(Route.Dashboard) { popUpTo(navController.graph.id) { inclusive = true } }
                     if (record) {
@@ -237,9 +245,15 @@ fun AppNavigation(
                         if (type != null) onRecordLast(type) else onRecord()
                     }
                 },
-                onRestoreBackup = {
-                    navController.navigate(Route.Dashboard) { popUpTo(navController.graph.id) { inclusive = true } }
-                    navController.navigate(Route.BackupSettings)
+                onRestoreBackup = { navController.navigate(Route.OnboardingRestore) },
+            )
+        }
+        composable<Route.OnboardingRestore> {
+            BackupSettingsScreen(
+                onBack = { navController.popBackStack() },
+                onRestored = {
+                    navController.previousBackStackEntry?.savedStateHandle?.set("restored", true)
+                    navController.popBackStack()
                 },
             )
         }

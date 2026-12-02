@@ -202,4 +202,5 @@
     <string name="onb_record_first">Record my first activity</string>
     <string name="onb_go_home">Go to Home</string>
     <string name="onb_redo">Profile and initial setup</string>
+    <string name="onb_restored">Backup restored. Check your details and continue.</string>
 </resources>

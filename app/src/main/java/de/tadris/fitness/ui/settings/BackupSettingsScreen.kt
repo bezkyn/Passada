@@ -75,6 +75,8 @@ import java.io.File
 fun BackupSettingsScreen(
     onBack: () -> Unit,
     onNavigateToConfigureExportTargets: (String) -> Unit = {},
+    /** Chamado depois de uma restauração bem-sucedida (usado pela abertura). */
+    onRestored: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val handler = remember { Handler(Looper.getMainLooper()) }
@@ -138,7 +140,10 @@ fun BackupSettingsScreen(
                         progressAction = action ?: ""
                     }
                 }.read()
-                handler.post { progressActive = false }
+                handler.post {
+                    progressActive = false
+                    onRestored?.invoke()
+                }
             } catch (e: Exception) {
                 e.printStackTrace()
                 handler.post {
