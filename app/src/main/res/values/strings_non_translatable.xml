@@ -67,6 +67,7 @@
         <item>@string/light_theme</item>
         <item>@string/dark_theme</item>
         <item>@string/oled_theme</item>
+        <item>@string/glass_theme</item>
     </string-array>
     <string-array name="pref_languages">
         <item>@string/system_default</item>

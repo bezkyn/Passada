@@ -109,4 +109,5 @@
     <string name="unknown_error">Erro desconhecido</string>
     <string name="about_third_party">Tipos de letra Barlow e Barlow Condensed (SIL OFL 1.1) · Ícones Phosphor (MIT) · Ícones de atividade adaptados do Font Awesome Free, da Fonticons, Inc. (CC BY 4.0), inclinados e com rastos de velocidade</string>
     <string name="about_original_code">Código original</string>
+    <string name="glass_theme">Vidro</string>
 </resources>

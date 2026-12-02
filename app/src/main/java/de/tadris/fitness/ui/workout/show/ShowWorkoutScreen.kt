@@ -322,7 +322,10 @@ private fun ShowWorkoutContent(
                 .fillMaxWidth()
                 .then(if (data.hasRouteData) Modifier.offset(y = (-26).dp) else Modifier)
                 .clip(androidx.compose.foundation.shape.RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                .background(pcD.bg)
+                .then(
+                    if (pcD.glass) Modifier.background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(pcD.solid, pcD.solid.copy(alpha = 0f)), endY = 520f))
+                    else Modifier.background(pcD.bg)
+                )
                 .padding(horizontal = 16.dp, vertical = 18.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {

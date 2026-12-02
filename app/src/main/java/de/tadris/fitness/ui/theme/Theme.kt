@@ -18,6 +18,8 @@
  */
 
 package de.tadris.fitness.ui.theme
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.layout.fillMaxSize
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -137,6 +139,30 @@ object ThemeSetting {
     const val DARK = "1"
     const val LIGHT = "2"
     const val OLED = "3"
+    const val GLASS = "4"
+}
+
+/** Fundo do tema Vidro: tinta com manchas de cor bem desfocadas (gradientes radiais). */
+@Composable
+fun GlassBackdrop(content: @Composable () -> Unit) {
+    androidx.compose.foundation.layout.Box(
+        androidx.compose.ui.Modifier
+            .fillMaxSize()
+            .drawBehind {
+                drawRect(Brand.Ink)
+                fun blob(c: Color, alpha: Float, cx: Float, cy: Float, r: Float) = drawCircle(
+                    androidx.compose.ui.graphics.Brush.radialGradient(
+                        listOf(c.copy(alpha = alpha), c.copy(alpha = alpha * 0.45f), Color.Transparent),
+                        center = androidx.compose.ui.geometry.Offset(cx, cy), radius = r,
+                    ),
+                    radius = r, center = androidx.compose.ui.geometry.Offset(cx, cy),
+                )
+                val w = size.width; val h = size.height; val m = minOf(w, h)
+                blob(Brand.Coral, 0.42f, w * 0.95f, h * 0.04f, m * 0.95f)
+                blob(Color(0xFF3D5AFE), 0.30f, w * 0.0f, h * 0.45f, m * 0.9f)
+                blob(Brand.Lime, 0.20f, w * 0.9f, h * 0.88f, m * 0.95f)
+            }
+    ) { content() }
 }
 
 @Composable
@@ -149,14 +175,15 @@ fun PassadaTheme(
   val useSystemColors = remember { prefs.useSystemColors }
   val systemDark = isSystemInDarkTheme()
   val oled = themeSetting == ThemeSetting.OLED
+  val glass = themeSetting == ThemeSetting.GLASS
   val darkTheme = when (themeSetting) {
-      ThemeSetting.DARK, ThemeSetting.OLED -> true
+      ThemeSetting.DARK, ThemeSetting.OLED, ThemeSetting.GLASS -> true
       ThemeSetting.LIGHT -> false
       else -> systemDark
   }
 
   val baseScheme = when {
-      useSystemColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+      !glass && useSystemColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
           if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
       }
       darkTheme -> darkScheme
@@ -171,10 +198,14 @@ fun PassadaTheme(
       surfaceContainer = PassadaOled.s1,
       surfaceContainerHigh = PassadaOled.s2,
       surfaceContainerHighest = PassadaOled.line,
+  ) else if (glass) baseScheme.copy(
+      background = Color.Transparent,
+      surface = Color.Transparent,
   ) else baseScheme
 
   val passadaColors = when {
       oled -> PassadaOled
+      glass -> PassadaGlass
       darkTheme -> PassadaDark
       else -> PassadaLight
   }
@@ -184,7 +215,7 @@ fun PassadaTheme(
         colorScheme = colorScheme,
         typography = AppTypography,
         shapes = PassadaShapes,
-        content = content
+        content = { if (glass) GlassBackdrop(content) else content() }
       )
   }
 }

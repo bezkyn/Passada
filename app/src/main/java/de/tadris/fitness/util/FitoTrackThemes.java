@@ -34,6 +34,7 @@ public class FitoTrackThemes {
     private static final int THEME_SETTING_LIGHT = 2;
     private static final int THEME_SETTING_DARK = 1;
     private static final int THEME_SETTING_OLED = 3;
+    private static final int THEME_SETTING_GLASS = 4;
 
     private final Context context;
 
@@ -53,7 +54,7 @@ public class FitoTrackThemes {
             int uiMode = UiModeManager.MODE_NIGHT_AUTO;
             if (themeSetting == THEME_SETTING_LIGHT) {
                 uiMode = UiModeManager.MODE_NIGHT_NO;
-            } else if (themeSetting == THEME_SETTING_DARK || themeSetting == THEME_SETTING_OLED) {
+            } else if (themeSetting == THEME_SETTING_DARK || themeSetting == THEME_SETTING_OLED || themeSetting == THEME_SETTING_GLASS) {
                 uiMode = UiModeManager.MODE_NIGHT_YES;
             }
             uiModeManager.setApplicationNightMode(uiMode);
@@ -61,7 +62,7 @@ public class FitoTrackThemes {
             int mode = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM;
             if (themeSetting == THEME_SETTING_LIGHT) {
                 mode = AppCompatDelegate.MODE_NIGHT_NO;
-            } else if (themeSetting == THEME_SETTING_DARK || themeSetting == THEME_SETTING_OLED) {
+            } else if (themeSetting == THEME_SETTING_DARK || themeSetting == THEME_SETTING_OLED || themeSetting == THEME_SETTING_GLASS) {
                 mode = AppCompatDelegate.MODE_NIGHT_YES;
             }
             AppCompatDelegate.setDefaultNightMode(mode);
@@ -69,7 +70,7 @@ public class FitoTrackThemes {
     }
 
     private int getThemeSetting() {
-        String setting = PreferenceManager.getDefaultSharedPreferences(context).getString("themeSetting", String.valueOf(THEME_SETTING_DARK));
+        String setting = PreferenceManager.getDefaultSharedPreferences(context).getString("themeSetting", String.valueOf(THEME_SETTING_GLASS));
         return Integer.parseInt(setting);
     }
 

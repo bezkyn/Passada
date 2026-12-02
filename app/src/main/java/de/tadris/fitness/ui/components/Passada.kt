@@ -98,8 +98,8 @@ fun PassadaCard(
     Surface(
         modifier = modifier.then(clickMod),
         shape = shape,
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        color = if (PassadaTheme.colors.glass) PassadaTheme.colors.s1 else MaterialTheme.colorScheme.surfaceContainer,
+        border = BorderStroke(1.dp, if (PassadaTheme.colors.glass) PassadaTheme.colors.line else MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(modifier = Modifier.padding(contentPadding), content = content)
     }

@@ -202,7 +202,7 @@ fun FilterChipP(text: String, selected: Boolean, onClick: () -> Unit) {
     Text(
         text = text,
         style = MaterialTheme.typography.labelLarge,
-        color = if (selected) pc.bg else pc.muted,
+        color = if (selected) pc.solid else pc.muted,
         modifier = Modifier
             .clip(RoundedCornerShape(999.dp))
             .background(if (selected) pc.ink else pc.s1)

@@ -59,6 +59,10 @@ data class PassadaColors(
     val altitude: Color,
     val map: Color = Color(0xFF151920),
     val road: Color = Color(0xFF232933),
+    /** Tema "Vidro": fundo com manchas de cor e superfícies translúcidas. */
+    val glass: Boolean = false,
+    /** Fundo sempre opaco, para painéis sobre o mapa e imagens exportadas. */
+    val solid: Color = bg,
 )
 
 val PassadaDark = PassadaColors(
@@ -82,7 +86,16 @@ val PassadaLight = PassadaColors(
     map = Color(0xFFE9ECEF), road = Color(0xFFFFFFFF),
 )
 
-val PassadaOled = PassadaDark.copy(bg = Color(0xFF000000), s1 = Color(0xFF111318), s2 = Color(0xFF1A1D23), line = Color(0xFF23272E))
+val PassadaOled = PassadaDark.copy(bg = Color(0xFF000000), solid = Color(0xFF000000), s1 = Color(0xFF111318), s2 = Color(0xFF1A1D23), line = Color(0xFF23272E))
+
+/** Vidro: paleta Pulso sobre manchas coral, azul e lima, com cartões translúcidos (estilo Finan+). */
+val PassadaGlass = PassadaDark.copy(
+    glass = true,
+    bg = Color.Transparent,
+    solid = Color(0xFF0E1116),
+    s1 = Color(0x17FFFFFF), s2 = Color(0x24FFFFFF), line = Color(0x26FFFFFF),
+    muted = Color(0xFFB4BBC6), faint = Color(0xFF808896),
+)
 
 // ---- Material 3: tema escuro (padrão) ----
 val primaryDark = Brand.Coral
