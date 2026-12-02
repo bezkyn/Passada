@@ -205,3 +205,9 @@ for the geoids.csv:
 
     Font Awesome Free by Fonticons, Inc. Icons licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
     Changes in Stride: the activity-type icons (res/drawable/act_*.xml) were slanted 10 degrees and given speed streaks.
+
+<https://tabler.io/icons>
+
+    Tabler Icons — MIT License, Copyright (c) 2020-2026 Paweł Kuna
+    Used for the activity icons of skateboarding, rowing (kayak) and inline skating (roller-skating).
+    Changes in Stride: slanted 10 degrees and given speed streaks.

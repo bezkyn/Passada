@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Passada: ícone "dumbbell" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° e com rastros de velocidade -->
+<!-- Stride: ícone desenho próprio (flexão) , inclinado 10° e com rastros de velocidade -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256"
     android:tint="#FFFFFF">
     <path android:fillColor="#FF000000" android:fillAlpha="0.55" android:pathData="M16.0,88.8H58.0A10.0,10.0,0,0,1,58.0,108.8H16.0A10.0,10.0,0,0,1,16.0,88.8Z" />
     <path android:fillColor="#FF000000" android:fillAlpha="0.35" android:pathData="M28.0,128.0H52.0A10.0,10.0,0,0,1,52.0,148.0H28.0A10.0,10.0,0,0,1,28.0,128.0Z" />
-    <path android:fillColor="#FF000000" android:pathData="M 89.5553669906,83.45 c 1.4456057309,-8.1984375 9.27001816352,-14.85 17.4684556635,-14.85 s 13.6771500674,6.6515625 12.2315443365,14.85 l -6.10972988155,34.65 l 79.2,0 l 6.10972988155,-34.65 c 1.4456057309,-8.1984375 9.27001816352,-14.85 17.4684556635,-14.85 s 13.6771500674,6.6515625 12.2315443365,14.85 l -0.872818554507,4.95 l 4.95,0 c 8.1984375,0 13.6771500674,6.6515625 12.2315443365,14.85 l -2.61845566352,14.85 c 5.4759375,0 9.11991841691,4.4240625 8.15436289099,9.9 s -6.16969960901,9.9 -11.645637109,9.9 l -2.61845566352,14.85 c -1.4456057309,8.1984375 -9.27001816352,14.85 -17.4684556635,14.85 l -4.95,0 l -0.872818554507,4.95 c -1.4456057309,8.1984375 -9.27001816352,14.85 -17.4684556635,14.85 s -13.6771500674,-6.6515625 -12.2315443365,-14.85 l 6.10972988155,-34.65 l -79.2,0 l -6.10972988155,34.65 c -1.4456057309,8.1984375 -9.27001816352,14.85 -17.4684556635,14.85 s -13.6771500674,-6.6515625 -12.2315443365,-14.85 l 0.872818554507,-4.95 l -4.95,0 c -8.1984375,0 -13.6771500674,-6.6515625 -12.2315443365,-14.85 l 2.61845566352,-14.85 c -5.4759375,0 -9.11991841691,-4.4240625 -8.15436289099,-9.9 s 6.16969960901,-9.9 11.645637109,-9.9 l 2.61845566352,-14.85 c 1.4456057309,-8.1984375 9.27001816352,-14.85 17.4684556635,-14.85 l 4.95,0 l 0.872818554507,-4.95 z" />
+    <path android:strokeColor="#FF000000" android:strokeWidth="22.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M209.49 89.75C207.74 99.69 214.38 107.75 224.32 107.75C234.26 107.75 243.74 99.69 245.49 89.75C247.25 79.81 240.61 71.75 230.67 71.75C220.73 71.75 211.25 79.81 209.49 89.75" />
+    <path android:strokeColor="#FF000000" android:strokeWidth="22.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M198.65 125.75 132.16 145.55 60.21 170.75" />
+    <path android:strokeColor="#FF000000" android:strokeWidth="22.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M198.65 125.75 188.33 184.25" />
+    <path android:strokeColor="#FF000000" android:strokeWidth="22.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M170.33 184.25H206.33" />
+    <path android:strokeColor="#FF000000" android:strokeWidth="22.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M60.21 170.75 53.33 184.25" />
 </vector>
