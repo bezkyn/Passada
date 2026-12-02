@@ -1,5 +1,5 @@
 Esta atualização corrige várias falhas e traz melhorias como:
-- Tenta corrigir uma falha que impedia o FitoTrack de monitorar
+- Tenta corrigir uma falha que impedia o Stride de monitorar
 - Registro de falhas
 - Zoom do mapa pelos botões de volume agora opcional
 - Corrige o formato GPX

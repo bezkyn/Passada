@@ -1,1 +1,1 @@
-First Passada release: new name, icon, colors, fonts and icons; new Home, recording and workout details.
+First Stride release: new name, icon, colors, fonts and icons; new Home, recording and workout details.

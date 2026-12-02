@@ -17,7 +17,7 @@
   ~     You should have received a copy of the GNU General Public License
   ~     along with this program.  If not, see <http://www.gnu.org/licenses/>.
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_name">Passada</string>
+    <string name="app_name">Stride</string>
     <string name="stop">Stop</string>
     <string name="delete">Verwijderen</string>
     <string name="exporting">Exporteren</string>
@@ -260,7 +260,7 @@
     <string name="recordingStateIdle">Niet actief</string>
     <string name="speechConfigNoSpeech">Geen aankondiging</string>
     <string name="aboutHelpTranslating">Helpen met vertalen</string>
-    <string name="aboutUnlistedContributors">Met dank aan alle niet genoemde bijdragers die hebben geholpen bij het vertalen en uitbreiden van FitoTrack!</string>
+    <string name="aboutUnlistedContributors">Met dank aan alle niet genoemde bijdragers die hebben geholpen bij het vertalen en uitbreiden van Stride!</string>
     <string name="importingFiles">Bestanden importeren</string>
     <string name="importMultipleMessageSelectFolder">Selecteer een map met alle GPX-bestanden die je wilt importeren.</string>
     <string name="importMultipleGpxFiles">Meerdere GPX-bestanden importeren</string>
@@ -353,7 +353,7 @@
     <string name="overwriteMapConfirmation">Wil je de bestaande kaart \\\"%s\\\" overschrijven\?</string>
     <string name="downloadMapsSpecifyDirectory">Geef eerst een map op voor lokale kaarten</string>
     <string name="downloadMapsTitle">Kaarten downloaden</string>
-    <string name="recordingPermissionNotGrantedMessage">Passada heeft locatietoestemming nodig om je bewegingen tijdens de training te volgen. Passada verzamelt ook locatiegegevens terwijl de app op de achtergrond is of het scherm is uitgeschakeld om je trainingen op te nemen. Zonder jouw duidelijke toestemming om deze te delen, blijven de locatiegegevens altijd op jouw telefoon staan.</string>
+    <string name="recordingPermissionNotGrantedMessage">Stride heeft locatietoestemming nodig om je bewegingen tijdens de training te volgen. Stride verzamelt ook locatiegegevens terwijl de app op de achtergrond is of het scherm is uitgeschakeld om je trainingen op te nemen. Zonder jouw duidelijke toestemming om deze te delen, blijven de locatiegegevens altijd op jouw telefoon staan.</string>
     <string name="workoutTypeAll">Alle</string>
     <string name="edit_interval">Interval bewerken</string>
     <string name="invalidNumberFormat">Ongeldig getalformaat.</string>
@@ -399,7 +399,7 @@
     <string name="preferenceCategoryRenderThemeCategories">Categorieën</string>
     <string name="pref_render_theme_style">Weergavestijl</string>
     <string name="pref_map_directory">Map voor lokale kaarten</string>
-    <string name="recordingActivityPermissionMessage">Passada heeft toestemming nodig om je fysieke activiteit bij te houden om indoortrainingen op te nemen.</string>
+    <string name="recordingActivityPermissionMessage">Stride heeft toestemming nodig om je fysieke activiteit bij te houden om indoortrainingen op te nemen.</string>
     <string name="pref_step_length">Stap-lengte</string>
     <plurals name="workoutPushUp">
         <item quantity="one">Opdrukking</item>

@@ -1,5 +1,5 @@
 Pembaruan ini mencakup banyak perbaikan bug dan peningkatan kecil seperti:
-- Mencoba memperbaiki bug ketika FitoTrack tidak merekam apa pun
+- Mencoba memperbaiki bug ketika Stride tidak merekam apa pun
 - Logging debug
 - Zoom peta lewat tombol volume kini opsional
 - Perbaiki format GPX

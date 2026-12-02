@@ -50,7 +50,7 @@
     <string name="editDisplayedInformation">Görüntülenen bilgileri düzenle</string>
     <string name="aboutPrivacyPolicy">Gizlilik Politikası</string>
     <string name="aboutHelpTranslating">Çeviriye yardım et</string>
-    <string name="aboutUnlistedContributors">FitoTrack\'in çevrilmesine ve genişletilmesine yardımcı olan listelenmemiş tüm katkıda bulunanlara teşekkürler!</string>
+    <string name="aboutUnlistedContributors">Stride\'in çevrilmesine ve genişletilmesine yardımcı olan listelenmemiş tüm katkıda bulunanlara teşekkürler!</string>
     <string name="aboutSourceCode">Kaynak kodlarını görüntüle</string>
     <string name="aboutSendFeedback">Geliştiriciye geri bildirim gönder</string>
     <string name="aboutContributors">Katkıda bulunanlar</string>
@@ -275,7 +275,7 @@
     <string name="errorGpxExportFailed">GPX dışa aktarma başarısız oldu.</string>
     <string name="error">Hata</string>
     <string name="delete">Sil</string>
-    <string name="app_name">Passada</string>
+    <string name="app_name">Stride</string>
     <string name="resumeWorkoutConfirmation">Bu egzersize devam edilsin mi? Egzersizin durdurulduğu zamandan bir duraklama eklenecektir.</string>
     <string name="prefShowOnLockScreenSummary">Aygıt kilitli olsa bile egzersiz bilgilerini göster.</string>
     <string name="prefShowOnLockScreenTitle">Kilit ekranında görünür</string>
@@ -313,7 +313,7 @@
     <string name="overwriteMapConfirmation">Mevcut \\\"%s\\\" harita dosyasının üzerine yazılsın mı\?</string>
     <string name="downloadMapsSpecifyDirectory">Lütfen önce çevrim dışı haritalar için bir dizin belirtin</string>
     <string name="downloadMapsTitle">Haritaları İndir</string>
-    <string name="recordingPermissionNotGrantedMessage">Passada, egzersiz sırasında hareketinizi takip etmek için konum iznine ihtiyaç duyar. Passada ayrıca uygulama arka plandayken veya egzersizlerinizi kaydetmek için ekran kapalıyken de konum verilerini toplar. Konum verileri, paylaşmak için açık rızanız olmadığı sürece her zaman telefonunuzda kalır.</string>
+    <string name="recordingPermissionNotGrantedMessage">Stride, egzersiz sırasında hareketinizi takip etmek için konum iznine ihtiyaç duyar. Stride ayrıca uygulama arka plandayken veya egzersizlerinizi kaydetmek için ekran kapalıyken de konum verilerini toplar. Konum verileri, paylaşmak için açık rızanız olmadığı sürece her zaman telefonunuzda kalır.</string>
     <string name="workoutTypeAll">Tümü</string>
     <string name="intervalAutoStartModeTraining">Otomatik Egzersiz Başlatma Modu</string>
     <string name="intervalAutoStartDelayTraining">Otomatik Egzersiz Başlatma Gecikmesi</string>
@@ -390,7 +390,7 @@
     <string name="preferenceCategoryRenderThemeCategories">Kategoriler</string>
     <string name="pref_render_theme_style">Oluşturma Tarzı</string>
     <string name="pref_map_directory">Çevrim Dışı Harita Dizini</string>
-    <string name="recordingActivityPermissionMessage">Passada, iç mekan egzersizlerini kaydetmek üzere fiziksel etkinliğinizi izlemek için izne ihtiyaç duymaktadır.</string>
+    <string name="recordingActivityPermissionMessage">Stride, iç mekan egzersizlerini kaydetmek üzere fiziksel etkinliğinizi izlemek için izne ihtiyaç duymaktadır.</string>
     <string name="pref_step_length">Adım Uzunluğu</string>
     <plurals name="workoutPushUp">
         <item quantity="one">Şınav</item>

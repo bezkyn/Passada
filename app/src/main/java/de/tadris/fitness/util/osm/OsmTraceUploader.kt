@@ -50,7 +50,7 @@ class OsmTraceUploader(
             cutSamples(mutableSamples, last = true)
         }
 
-        val osm = OsmConnection("https://api.openstreetmap.org/api/0.6/", "Passada", oauthToken)
+        val osm = OsmConnection("https://api.openstreetmap.org/api/0.6/", "Stride", oauthToken)
 
         val trackpoints = mutableSamples.mapIndexed { index, sample ->
             GpsTrackpoint(
@@ -66,7 +66,7 @@ class OsmTraceUploader(
             workout.dateString,
             visibility,
             description,
-            Collections.singletonList("Passada"),
+            Collections.singletonList("Stride"),
             trackpoints,
         )
     }

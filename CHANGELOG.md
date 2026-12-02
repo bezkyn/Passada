@@ -1,1 +1,1 @@
-*please see [Releases](https://codeberg.org/jannis/FitoTrack/releases).*
+*Veja as [Releases](https://github.com/bezkyn/Passada/releases).*

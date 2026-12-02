@@ -1,5 +1,5 @@
 Ez a frissítés számos hibajavítást és kisebb továbbfejlesztéseket tartalmaz:
-- Kísérlet egy hiba javítására, amikor a FitoTrack nem rögzít semmit sem
+- Kísérlet egy hiba javítására, amikor a Stride nem rögzít semmit sem
 - Hibakeresési naplózás
 - A hangerőgombokon keresztüli térképnagyítás mostantól választható
 - GPX-formátum javítása

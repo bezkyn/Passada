@@ -17,7 +17,7 @@
   ~     You should have received a copy of the GNU General Public License
   ~     along with this program.  If not, see <http://www.gnu.org/licenses/>.
   --><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_name">Passada</string>
+    <string name="app_name">Stride</string>
     <string name="stop">Stad</string>
     <string name="exporting">Á easpórtáil</string>
     <string name="error">Earráid</string>
@@ -75,8 +75,8 @@
     <string name="exportDataSummary">Cruthaigh cúltaca de na cleachtaí go léir</string>
     <string name="unlockPhoneStopWorkout">Díghlasáil do ghuthán chun stop a chur leis an taifeadadh</string>
     <string name="workoutStatsHelpText">Taispeánann an scáileán seo staitisticí stairiúla aclaíochta. Chun é a úsáid, roghnaigh cineál aclaíochta agus socraigh an fhaisnéis is mian leat a fháil amach faoin tréimhse ama.\n\nM.sh. Má roghnaíonn tú \"Seachtain\" mar an tréimhse ama, cuirfear na haclaíochtaí go léir do gach seachtain le chéile i bpointe sonraí amháin ag ríomh meán nó suim gach seachtaine.</string>
-    <string name="recordingActivityPermissionMessage">Passada riachtanais an cead a rianú do ghníomhaíocht fhisiciúil a thaifeadadh workouts faoi dhíon.</string>
-    <string name="recordingPermissionNotGrantedMessage">Passada riachtanais suíomh cead a rianú do ghluaiseacht le linn do workout. Bailíonn Passada sonraí suímh freisin agus an aip sa chúlra nó múchtar an scáileán chun do chuid oibre a thaifeadadh. Tá sonraí suímh i gcónaí ar do ghuthán gan do thoiliú soiléir chun é a roinnt.</string>
+    <string name="recordingActivityPermissionMessage">Stride riachtanais an cead a rianú do ghníomhaíocht fhisiciúil a thaifeadadh workouts faoi dhíon.</string>
+    <string name="recordingPermissionNotGrantedMessage">Stride riachtanais suíomh cead a rianú do ghluaiseacht le linn do workout. Bailíonn Stride sonraí suímh freisin agus an aip sa chúlra nó múchtar an scáileán chun do chuid oibre a thaifeadadh. Tá sonraí suímh i gcónaí ar do ghuthán gan do thoiliú soiléir chun é a roinnt.</string>
     <string name="recordingStatePaused">Moillithe</string>
     <string name="importingFiles">Comhaid á n-iompórtáil</string>
     <string name="workoutRecordingTypeGps">Cleachtaí GPS</string>
@@ -580,7 +580,7 @@
     <string name="zoom_out">Zúmáil amach</string>
     <string name="ignore">Déan neamhaird de</string>
     <string name="localNetworkPermissionTitle">Rochtain líonra áitiúil</string>
-    <string name="localNetworkPermissionMessage">Má dhíríonn an URL a iontráladh chuig ríomhaire áitiúil i do líonra, teastaíonn cead ó Android ó Passada chun rochtain a fháil air. Más rud é go bhfuil an URL ar fáil go poiblí ar an idirlíon, is féidir leat neamhaird a dhéanamh air seo.</string>
+    <string name="localNetworkPermissionMessage">Má dhíríonn an URL a iontráladh chuig ríomhaire áitiúil i do líonra, teastaíonn cead ó Android ó Stride chun rochtain a fháil air. Más rud é go bhfuil an URL ar fáil go poiblí ar an idirlíon, is féidir leat neamhaird a dhéanamh air seo.</string>
     <string name="localNetworkPermissionDeniedMessage">Diúltaíodh rochtain ar an líonra áitiúil go buan. Chun é a dheonú, oscail socruithe an aip.</string>
     <string name="openSettings">Oscail socruithe</string>
     <string name="pref_use_system_colors">Dathanna dinimiciúla (Material You)</string>

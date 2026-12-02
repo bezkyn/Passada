@@ -19,7 +19,7 @@
 
 <resources>
     <string name="delete">Обриши</string>
-    <string name="app_name">Passada</string>
+    <string name="app_name">Stride</string>
     <string name="stop">Прекини</string>
     <string name="error">Грешка</string>
     <string name="errorGpxExportFailed">Извоз ГПХ није успео.</string>

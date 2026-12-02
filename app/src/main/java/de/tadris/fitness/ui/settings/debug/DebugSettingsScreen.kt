@@ -93,7 +93,7 @@ fun DebugSettingsScreen(
     fun copyAndShareLogs() {
         Thread {
             val destination = File(
-                DataManager.getSharedDirectory(context) + "/fitotrack-logs-${System.currentTimeMillis()}.txt"
+                DataManager.getSharedDirectory(context) + "/stride-logs-${System.currentTimeMillis()}.txt"
             )
             FileUtils.copyFile(instance.logger.file, destination)
             handler.post {

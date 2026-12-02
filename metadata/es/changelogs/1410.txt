@@ -1,5 +1,5 @@
 Esta actualización incluye un montón de correcciones de errores y mejoras menores como:
-- Tratar de arreglar un error por el que FitoTrack no registraba nada
+- Tratar de arreglar un error por el que Stride no registraba nada
 - Registro de depuración
 - El zoom del mapa a través de los botones de volumen es ahora opcional
 - Corregir el formato GPX

@@ -25,9 +25,9 @@
     <string name="settings_group_recording">Recording</string>
     <string name="settings_group_data">Data and app</string>
     <string name="about_tagline">No ads · no account</string>
-    <string name="about_maintainer_role">Maintainer of Passada</string>
+    <string name="about_maintainer_role">Maintainer of Stride</string>
     <string name="about_based_on">Based on</string>
-    <string name="about_based_on_text">Original app by Jannis Scheibe and contributors. Passada keeps its license (GPL-3.0) and credits.</string>
+    <string name="about_based_on_text">Original code by Jannis Scheibe and contributors. Stride keeps its license (GPL-3.0) and credits.</string>
     <string name="this_week">This week</string>
     <string name="see_history">See history</string>
     <string name="nav_history">History</string>
@@ -58,7 +58,7 @@
     <string name="offline_maps">Offline maps</string>
     <string name="group_appearance">Appearance</string>
     <string name="group_data">Data</string>
-    <string name="about_passada">About Passada</string>
+    <string name="about_passada">About Stride</string>
     <string name="oled_short">OLED</string>
     <string name="appearance_units">Appearance and units</string>
     <string name="follow_system">Follow system</string>
@@ -69,7 +69,7 @@
     <string name="language_p">Language</string>
     <string name="language_current">English</string>
     <string name="about_version_line">Version %1$s · open source · no ads</string>
-    <string name="about_credit">Based on FitoTrack, by Jannis Scheibe and contributors. Thanks to everyone who built the foundation.</string>
+    <string name="about_credit">Based on the open source code by Jannis Scheibe and contributors. Thanks to everyone who built the foundation.</string>
     <string name="advanced_options">Advanced options</string>
     <string name="lock_screen">Lock screen</string>
     <string name="finish">Finish</string>
@@ -93,7 +93,7 @@
     <string name="more_details">More details</string>
     <string name="less_details">Less details</string>
     <string name="time_range">%1$s to %2$s</string>
-    <string name="map_theme_passada">Passada (neutral, follows app)</string>
+    <string name="map_theme_passada">Stride (neutral, follows app)</string>
     <string name="steps_today">Steps today</string>
     <string name="goal_reached">Goal reached</string>
     <string name="active_minutes_short">%1$d active min</string>
@@ -108,4 +108,5 @@
     <string name="debug_row_counts">Row counts</string>
     <string name="unknown_error">Unknown error</string>
     <string name="about_third_party">Barlow and Barlow Condensed fonts (SIL OFL 1.1) · Phosphor icons (MIT) · Activity icons adapted from Font Awesome Free by Fonticons, Inc. (CC BY 4.0), slanted and with speed streaks</string>
+    <string name="about_original_code">Original source code</string>
 </resources>

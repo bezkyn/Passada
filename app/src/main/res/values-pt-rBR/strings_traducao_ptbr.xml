@@ -18,7 +18,7 @@
     <string name="stepTrackingChannelName">Contador de passos</string>
     <string name="stepTrackingChannelDescription">Aparece enquanto o contador de passos está ativo</string>
     <string name="stepTrackingNotificationTitle">Contador de passos ativo</string>
-    <string name="stepTrackingNotificationText">O Passada está contando seus passos</string>
+    <string name="stepTrackingNotificationText">O Stride está contando seus passos</string>
     <plurals name="stepTrackingNotificationSteps">
         <item quantity="one">%d passo hoje</item>
         <item quantity="many">%d passos hoje</item>
@@ -50,8 +50,8 @@
     <string name="stepActivityThresholdLow">Baixo</string>
     <string name="stepActivityThresholdMedium">Médio</string>
     <string name="stepActivityThresholdHigh">Alto</string>
-    <string name="autoStartLocationPermissionExplanation">O Passada precisa da permissão de localização para iniciar e gravar atividades automaticamente. Conceda a permissão nas configurações do app.</string>
-    <string name="autoStartBackgroundLocationPermissionExplanation">O Passada precisa da localização em segundo plano (\"Permitir o tempo todo\") para iniciar e gravar atividades automaticamente com o app fechado. Ative nas configurações de localização.</string>
+    <string name="autoStartLocationPermissionExplanation">O Stride precisa da permissão de localização para iniciar e gravar atividades automaticamente. Conceda a permissão nas configurações do app.</string>
+    <string name="autoStartBackgroundLocationPermissionExplanation">O Stride precisa da localização em segundo plano (\"Permitir o tempo todo\") para iniciar e gravar atividades automaticamente com o app fechado. Ative nas configurações de localização.</string>
     <string name="stepTrackingPromptTitle">Contador de passos</string>
     <string name="stepTrackingPromptMessage">Conte seus passos do dia automaticamente, em segundo plano.</string>
     <string name="dismiss">Dispensar</string>
@@ -67,7 +67,7 @@
     <string name="weekNumberLabel">Semana %d</string>
     <string name="selectYear">Escolher o ano</string>
     <string name="permissionRequiredTitle">Permissão necessária</string>
-    <string name="stepPermissionExplanation">O Passada precisa da permissão de reconhecimento de atividade para contar seus passos. Conceda a permissão nas configurações do app.</string>
+    <string name="stepPermissionExplanation">O Stride precisa da permissão de reconhecimento de atividade para contar seus passos. Conceda a permissão nas configurações do app.</string>
     <string name="mapTheme">Tema do mapa</string>
     <string name="currentPace">Ritmo atual</string>
     <string name="preferencesProfileTitle">Perfil</string>
@@ -88,7 +88,7 @@
     <string name="bluetoothErrorHardwareExhausted">Os recursos do Bluetooth se esgotaram. Aguarde 30 segundos e tente de novo.</string>
     <string name="bluetoothErrorUnsupported">Este aparelho não tem suporte a Bluetooth.</string>
     <string name="bluetoothErrorOther">Não foi possível procurar dispositivos Bluetooth. Tente desligar e ligar o Bluetooth de novo.</string>
-    <string name="bluetoothErrorNoPermission">O Passada precisa de permissão para procurar dispositivos Bluetooth por perto.</string>
+    <string name="bluetoothErrorNoPermission">O Stride precisa de permissão para procurar dispositivos Bluetooth por perto.</string>
     <string name="bluetoothErrorDisabled">O Bluetooth está desligado. Ligue-o e tente de novo.</string>
     <string name="workoutCapabilityTitle">Registro</string>
     <string name="workoutCapabilityTimeOnly">Só o tempo</string>

@@ -1,6 +1,6 @@
 <b>Every stride counts.</b>
 
-Passada is an open-source app to record your workouts with GPS: walking, running, cycling, hiking and many other sports. It shows distance, time, pace, speed, elevation and energy, with charts and statistics of your progress.
+Stride is an open-source app to record your workouts with GPS: walking, running, cycling, hiking and many other sports. It shows distance, time, pace, speed, elevation and energy, with charts and statistics of your progress.
 
 <b>Your data is yours</b>
 • No account, no ads and no trackers
@@ -16,4 +16,4 @@ Passada is an open-source app to record your workouts with GPS: walking, running
 • Manual workouts and GPX import
 • Dark, light and OLED themes
 
-Passada is a fork of FitoTrack by Jannis Scheibe and contributors, with a new brand and interface. Licensed under GPL-3.0.
+Stride is free software (GPL-3.0), derived from open source code by Jannis Scheibe and contributors.

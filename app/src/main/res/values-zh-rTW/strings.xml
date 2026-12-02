@@ -36,7 +36,7 @@
     <string name="workoutTypeEditId">ID</string>
     <string name="hintManageWorkoutTypes">按一下「加號」圖示，以便新增專門設計的健身項目類型。</string>
     <string name="resumeWorkoutConfirmation">您確定想繼續這個健身項目？健身項目完結後會加上一段暫停的時間。</string>
-    <string name="recordingPermissionNotGrantedMessage">為了追蹤您進行健身項目時的行動，Passada 需要收到位置許可。Passada 亦會於 App 在背景運行時，或螢幕關閉後收集位置資料，以便記錄您的健身項目。除非您明確同意分享位置資料，否則這些資料只會儲存於您的電話。</string>
+    <string name="recordingPermissionNotGrantedMessage">為了追蹤您進行健身項目時的行動，Stride 需要收到位置許可。Stride 亦會於 App 在背景運行時，或螢幕關閉後收集位置資料，以便記錄您的健身項目。除非您明確同意分享位置資料，否則這些資料只會儲存於您的電話。</string>
     <string name="editDisplayedInformationHint">只要您還未開始使用健身項目，您仍然可以按一下四個領域之一，以便編輯在螢幕上顯示的數值。</string>
     <string name="prefShowOnLockScreenTitle">可在鎖定螢幕上看到</string>
     <string name="inclination">傾斜度</string>
@@ -104,7 +104,7 @@
     <string name="setPreferencesMessage">您可以於設定裡設定首選的單位制度以及您的體重。</string>
     <string name="converting">轉換中</string>
     <string name="initialising">啟動中</string>
-    <string name="aboutUnlistedContributors">感謝所有幫助我們翻譯和擴展 FitoTrack 的未列出貢獻者！</string>
+    <string name="aboutUnlistedContributors">感謝所有幫助我們翻譯和擴展 Stride 的未列出貢獻者！</string>
     <string name="recordingStateRunning">進行中</string>
     <string name="importWorkoutMultipleQuestion">請問您想匯入一份 GPX 文件，還是多份 GPX 文件？</string>
     <string name="connectHeartRateDevice">連接心率裝置</string>
@@ -289,7 +289,7 @@
     <string name="timeMinutePlural">分鐘</string>
     <string name="timeMinuteSingular">分鐘</string>
     <string name="loadingFile">載入文件中</string>
-    <string name="app_name">Passada</string>
+    <string name="app_name">Stride</string>
     <string name="workoutTime">時間</string>
     <string name="and">和</string>
     <string name="finished">完成</string>
