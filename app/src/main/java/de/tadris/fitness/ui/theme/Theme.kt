@@ -18,6 +18,9 @@
  */
 
 package de.tadris.fitness.ui.theme
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.layout.fillMaxSize
 import android.os.Build
@@ -223,3 +226,33 @@ fun PassadaTheme(
 /** Nome antigo, mantido para não mexer em todas as telas de uma vez. */
 @Composable
 fun FitoTrackTheme(content: @Composable () -> Unit) = PassadaTheme(content)
+
+/**
+ * No tema Vidro as barras são translúcidas: a lista some suavemente ao passar por baixo delas,
+ * em vez de aparecer misturada com o título ou com a barra inferior.
+ */
+@Composable
+fun androidx.compose.ui.Modifier.glassScrollEdges(padding: androidx.compose.foundation.layout.PaddingValues): androidx.compose.ui.Modifier {
+    if (!PassadaTheme.colors.glass) return this
+    val fade = with(androidx.compose.ui.platform.LocalDensity.current) { 22.dp.toPx() }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val top = with(density) { padding.calculateTopPadding().toPx() }
+    val bottom = with(density) { padding.calculateBottomPadding().toPx() }
+    return this
+        .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+        .drawWithContent {
+            drawContent()
+            val h = size.height
+            if (h <= 0f) return@drawWithContent
+            fun f(y: Float) = (y / h).coerceIn(0f, 1f)
+            drawRect(
+                brush = androidx.compose.ui.graphics.Brush.verticalGradient(
+                    f(top - 2f) to Color.Transparent,
+                    f(top + fade) to Color.Black,
+                    f(h - bottom - fade) to Color.Black,
+                    f(h - bottom + 2f) to Color.Transparent,
+                ),
+                blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
+            )
+        }
+}

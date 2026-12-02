@@ -18,6 +18,7 @@
  */
 package de.tadris.fitness.ui.dashboard
 
+import de.tadris.fitness.ui.theme.glassScrollEdges
 import de.tadris.fitness.ui.theme.PhIcons
 
 import android.content.Context
@@ -229,6 +230,7 @@ fun DashboardScreen(
         },
     ) { innerPadding ->
         LazyColumn(
+            modifier = Modifier.glassScrollEdges(innerPadding),
             contentPadding = PaddingValues(
                 top = innerPadding.calculateTopPadding() + 6.dp,
                 bottom = innerPadding.calculateBottomPadding() + 16.dp,
