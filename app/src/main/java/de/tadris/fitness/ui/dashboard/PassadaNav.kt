@@ -88,18 +88,15 @@ fun PassadaBottomBar(
     onNewActivity: () -> Unit,
 ) {
     val glass = PassadaTheme.colors.glass
-    // Vidro: barra flutuante em pílula translúcida; demais temas: barra cheia
-    val outer = if (glass) Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 14.dp).padding(bottom = 10.dp) else Modifier
+    // Barra cheia e reta em todos os temas; no Vidro mantém o fundo translúcido
     Surface(
-        modifier = outer,
         color = if (glass) Color(0xB31A1F29) else PassadaTheme.colors.s1,
-        shape = if (glass) androidx.compose.foundation.shape.RoundedCornerShape(34.dp) else androidx.compose.ui.graphics.RectangleShape,
-        border = if (glass) androidx.compose.foundation.BorderStroke(1.dp, PassadaTheme.colors.line) else null,
+        shape = androidx.compose.ui.graphics.RectangleShape,
     ) {
         Column {
-            if (!glass) HorizontalDivider(color = PassadaTheme.colors.line)
+            HorizontalDivider(color = PassadaTheme.colors.line)
             Row(
-                modifier = Modifier.fillMaxWidth().then(if (glass) Modifier else Modifier.navigationBarsPadding()).height(if (glass) 68.dp else 76.dp).padding(horizontal = 6.dp).padding(bottom = if (glass) 0.dp else 4.dp),
+                modifier = Modifier.fillMaxWidth().navigationBarsPadding().height(76.dp).padding(horizontal = 6.dp).padding(bottom = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 NavItem(R.drawable.ic_home, R.drawable.ph_house_fill, stringResource(R.string.nav_home), selected == PassadaTab.HOME) { onSelect(PassadaTab.HOME) }
