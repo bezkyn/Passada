@@ -49,6 +49,8 @@
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- atualização pelo GitHub (só usada nos APKs do GitHub; ver AppUpdater) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <!-- Health Connect: só escrita (atividades, distância, calorias e passos) -->
     <uses-permission android:name="android.permission.health.WRITE_EXERCISE" />
@@ -202,6 +204,9 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_stride_info" />
         </receiver>
+        <receiver
+            android:name=".update.UpdateInstallReceiver"
+            android:exported="false" />
         <receiver
             android:name=".motivation.ReminderReceiver"
             android:exported="false">

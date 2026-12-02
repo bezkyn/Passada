@@ -319,6 +319,7 @@ fun PassadaAboutScreen(onBack: () -> Unit, onAdvanced: () -> Unit) {
                 Text(stringResource(R.string.app_name).uppercase(), style = PassadaType.title1.copy(fontSize = PassadaType.title1.fontSize * 1.15f), color = pc.ink)
                 Text(stringResource(R.string.about_version_line, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodySmall, color = pc.muted)
             }
+            UpdateCard()
             PassadaCard(Modifier.fillMaxWidth(), contentPadding = 0.dp) {
                 SettingsRowP(R.drawable.ph_code, pc.muted, stringResource(R.string.aboutSourceCode), external = true) { open(context.getString(R.string.urlRepository)) }
                 SettingsRowP(R.drawable.ph_shield, pc.muted, stringResource(R.string.aboutPrivacyPolicy), external = true) { open(context.getString(R.string.urlPrivacy)) }

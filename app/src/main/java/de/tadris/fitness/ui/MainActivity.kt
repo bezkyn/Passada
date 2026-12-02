@@ -62,6 +62,7 @@ class MainActivity : AppCompatActivity() {
         const val ROUTE_SETTINGS = "settings"
         const val ROUTE_RECORDING_SETTINGS = "recording_settings"
         const val ROUTE_MANAGE_INTERVAL_SETS = "manage_interval_sets"
+        const val ROUTE_ABOUT = "about"
     }
 
     private val initializer: AppInitializer by viewModels()
@@ -75,6 +76,7 @@ class MainActivity : AppCompatActivity() {
 
         splashScreen.setKeepOnScreenCondition { initializer.state.value is InitState.Loading }
         initializer.start()
+        de.tadris.fitness.update.AppUpdater.schedule(this)
 
         val isNewLaunch = savedInstanceState == null
 
@@ -130,6 +132,7 @@ class MainActivity : AppCompatActivity() {
 
                 when (intent.getStringExtra(EXTRA_ROUTE)) {
                     ROUTE_SETTINGS -> navController.navigate(Route.Settings)
+                    ROUTE_ABOUT -> navController.navigate(Route.About)
                     ROUTE_RECORDING_SETTINGS -> {
                         navController.navigate(Route.Settings)
                         navController.navigate(Route.RecordingSettings)

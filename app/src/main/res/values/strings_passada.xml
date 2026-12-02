@@ -110,4 +110,20 @@
     <string name="about_third_party">Barlow and Barlow Condensed fonts (SIL OFL 1.1) · Phosphor icons (MIT) · Icons adapted from Font Awesome Free by Fonticons, Inc. (CC BY 4.0), with speed streaks on the movement ones</string>
     <string name="about_original_code">Original source code</string>
     <string name="glass_theme">Glass</string>
+    <string name="update_channel">App updates</string>
+    <string name="update_section">Updates</string>
+    <string name="update_auto">Update automatically</string>
+    <string name="update_auto_hint">Checks GitHub twice a day. On Wi-Fi it downloads and installs; on mobile data it only notifies.</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_latest">You have the latest version</string>
+    <string name="update_available_title">Stride %1$s available</string>
+    <string name="update_available_metered">Connect to Wi-Fi to download, or tap to update now</string>
+    <string name="update_install">Download and install %1$s</string>
+    <string name="update_downloading">Downloading… %1$d%%</string>
+    <string name="update_needs_permission">Allow Stride to install updates</string>
+    <string name="update_failed">Could not update. Try again from About.</string>
+    <string name="update_ready_title">Update ready</string>
+    <string name="update_ready_text">Tap to install the new version of Stride</string>
+    <string name="update_error">Could not check right now</string>
 </resources>
