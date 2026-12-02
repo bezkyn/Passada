@@ -390,6 +390,9 @@ private fun ShowWorkoutContent(
             }
 
             de.tadris.fitness.ui.motivation.WorkoutHighlights(workout.id)
+            de.tadris.fitness.ui.gear.WorkoutShoeRow(workout)
+            de.tadris.fitness.ui.routes.FavoriteRouteRow(workout, data.hasRouteData)
+            if (data.hasHRData) HeartRateZonesCard(data.heartRateSamples)
             if (data.hasRouteData) {
                 AltitudeCard(data.samples, distanceUnitUtils, calculatedValues.minElevationMSL, calculatedValues.maxElevationMSL, calculatedValues.ascent, calculatedValues.descent, workout.activeDuration)
                 SpeedHistogramCard(data.samples, distanceUnitUtils, calculatedValues.topSpeed)

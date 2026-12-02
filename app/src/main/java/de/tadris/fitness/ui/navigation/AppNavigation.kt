@@ -22,6 +22,7 @@ package de.tadris.fitness.ui.navigation
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
@@ -151,8 +152,24 @@ sealed interface Route {
     @Serializable
     data object Onboarding : Route
 
+    /** Restaurar backup a partir da abertura: ao terminar, volta para a abertura. */
+    @Serializable
+    data object OnboardingRestore : Route
+
     @Serializable
     data object Achievements : Route
+
+    @Serializable
+    data object Shoes : Route
+
+    @Serializable
+    data object Guided : Route
+
+    @Serializable
+    data object FavoriteRoutes : Route
+
+    @Serializable
+    data object HealthConnect : Route
 
     @Serializable
     data object YearReview : Route
@@ -224,10 +241,14 @@ fun AppNavigation(
                 onHistory = { openTab(de.tadris.fitness.ui.dashboard.PassadaTab.HISTORY) },
                 onReminders = { navController.navigate(Route.Reminders) },
                 onAchievements = { navController.navigate(Route.Achievements) },
+                onShoes = { navController.navigate(Route.Shoes) },
             )
         }
-        composable<Route.Onboarding> {
+        composable<Route.Onboarding> { entry ->
+            val restored by entry.savedStateHandle.getStateFlow("restored", false).collectAsState()
             de.tadris.fitness.ui.onboarding.OnboardingScreen(
+                restored = restored,
+                onRestoredHandled = { entry.savedStateHandle["restored"] = false },
                 onFinish = { record, typeId ->
                     navController.navigate(Route.Dashboard) { popUpTo(navController.graph.id) { inclusive = true } }
                     if (record) {
@@ -237,11 +258,35 @@ fun AppNavigation(
                         if (type != null) onRecordLast(type) else onRecord()
                     }
                 },
-                onRestoreBackup = {
-                    navController.navigate(Route.Dashboard) { popUpTo(navController.graph.id) { inclusive = true } }
-                    navController.navigate(Route.BackupSettings)
+                onRestoreBackup = { navController.navigate(Route.OnboardingRestore) },
+            )
+        }
+        composable<Route.OnboardingRestore> {
+            BackupSettingsScreen(
+                onBack = { navController.popBackStack() },
+                onRestored = {
+                    navController.previousBackStackEntry?.savedStateHandle?.set("restored", true)
+                    navController.popBackStack()
                 },
             )
+        }
+        composable<Route.Guided> {
+            de.tadris.fitness.ui.guided.GuidedWorkoutsScreen(
+                onBack = { navController.popBackStack() },
+                onManage = { navController.navigate(Route.ManageIntervalSets) },
+            )
+        }
+        composable<Route.FavoriteRoutes> {
+            de.tadris.fitness.ui.routes.FavoriteRoutesScreen(
+                onBack = { navController.popBackStack() },
+                onOpenWorkout = { id -> navController.navigate(Route.ShowWorkout(id)) },
+            )
+        }
+        composable<Route.HealthConnect> {
+            de.tadris.fitness.ui.health.HealthConnectScreen(onBack = { navController.popBackStack() })
+        }
+        composable<Route.Shoes> {
+            de.tadris.fitness.ui.gear.ShoesScreen(onBack = { navController.popBackStack() })
         }
         composable<Route.Achievements> {
             de.tadris.fitness.ui.motivation.AchievementsScreen(
@@ -336,6 +381,10 @@ fun AppNavigation(
                 onYearReview = { navController.navigate(Route.YearReview) },
                 onReminders = { navController.navigate(Route.Reminders) },
                 onSetup = { navController.navigate(Route.Onboarding) },
+                onShoes = { navController.navigate(Route.Shoes) },
+                onGuided = { navController.navigate(Route.Guided) },
+                onRoutes = { navController.navigate(Route.FavoriteRoutes) },
+                onHealth = { navController.navigate(Route.HealthConnect) },
             )
         }
         composable<Route.ProfileSettings> {

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stride: faixa diagonal coral e filete lima no canto do widget -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp" android:height="160dp"
+    android:viewportWidth="80" android:viewportHeight="160">
+    <path android:fillColor="#FFFF4B3E" android:pathData="M46,0 L80,0 L80,160 L0,160 Z" />
+    <path android:fillColor="#FFC6F432" android:pathData="M30,0 L38,0 L-8,160 L-16,160 Z" />
+</vector>

@@ -231,12 +231,19 @@ fun GpsRecordingScreen(
         onAutoStartWaitForGps = { vm.beginAutoStart(AutoStartMode.WAIT_FOR_GPS) },
         onAutoStartOnMove = { vm.beginAutoStart(AutoStartMode.ON_MOVE) },
         mainContent = {
+            val guideContext = androidx.compose.ui.platform.LocalContext.current
+            val guideRoute by androidx.compose.runtime.produceState(emptyList<org.mapsforge.core.model.LatLong>()) {
+                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    de.tadris.fitness.routes.FavoriteRoutes.followingPoints(guideContext)
+                }
+            }
             RecordingMapView(
                 routePositions = routePositions,
                 currentPosition = currentPosition,
                 primaryColor = primaryColor,
                 controller = mapController,
                 modifier = Modifier.fillMaxSize(),
+                guideRoute = guideRoute,
             )
 
             // Map cover

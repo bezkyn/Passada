@@ -134,6 +134,8 @@ fun maxHeartRate(age: Int): Int = (208 - 0.7 * age).toInt()
 fun OnboardingScreen(
     onFinish: (recordNow: Boolean, mainTypeId: String) -> Unit,
     onRestoreBackup: () -> Unit,
+    restored: Boolean = false,
+    onRestoredHandled: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val prefs = remember { Instance.getInstance(context).userPreferences }
@@ -184,9 +186,21 @@ fun OnboardingScreen(
 
     BackHandler(enabled = step > 0) { step-- }
 
+    // Voltou de uma restauração de backup: recarrega o que veio do backup e segue para "Sobre você".
+    androidx.compose.runtime.LaunchedEffect(restored) {
+        if (restored) {
+            name = prefs.profileName
+            weight = prefs.userWeight.toString()
+            if (prefs.heightCm > 0) height = prefs.heightCm.toString()
+            android.widget.Toast.makeText(context, R.string.onb_restored, android.widget.Toast.LENGTH_LONG).show()
+            step = 1
+            onRestoredHandled()
+        }
+    }
+
     Box(Modifier.fillMaxSize().background(pc.bg)) {
         when (step) {
-            0 -> Welcome(onStart = { step = 1 }, onRestore = { prefs.onboardingDone = true; prefs.firstStart = false; onRestoreBackup() })
+            0 -> Welcome(onStart = { step = 1 }, onRestore = onRestoreBackup)
             1 -> StepFrame(1, stringResource(R.string.onb_about_title), stringResource(R.string.onb_about_text), onBack = { step = 0 }, onSkip = { step = 2 }, onNext = { saveAbout(); step = 2 }) {
                 PhotoPicker()
                 InputField(stringResource(R.string.onb_name), name, KeyboardType.Text, hint = stringResource(R.string.onb_name_hint)) { name = it.take(30) }

@@ -19,6 +19,20 @@
 
 package de.tadris.fitness.ui.settings
 
+import androidx.compose.ui.draw.clip
+
+import androidx.compose.foundation.layout.size
+
+import androidx.compose.foundation.layout.heightIn
+
+import androidx.compose.foundation.layout.Box
+
+import androidx.compose.foundation.layout.Arrangement
+
+import androidx.compose.foundation.border
+
+import androidx.compose.foundation.background
+
 import kotlin.math.exp
 import kotlin.math.ln
 import androidx.compose.foundation.clickable
@@ -58,6 +72,42 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import de.tadris.fitness.R
 
+/** Linha de ajuste no estilo Stride: cartão escuro com borda fina, cantos de 14 dp. */
+@Composable
+private fun SettingsRowShell(
+    enabled: Boolean,
+    onClick: () -> Unit,
+    role: Role = Role.Button,
+    content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit,
+) {
+    val pc = de.tadris.fitness.ui.theme.PassadaTheme.colors
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 3.dp)
+            .clip(shape)
+            .background(pc.s1)
+            .border(1.dp, pc.line, shape)
+            .clickable(enabled = enabled, role = role, onClick = onClick)
+            .alpha(if (enabled) 1f else 0.38f)
+            .heightIn(min = 58.dp)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        content = content,
+    )
+}
+
+@Composable
+private fun SettingsTexts(title: String, supporting: String?, modifier: Modifier) {
+    val pc = de.tadris.fitness.ui.theme.PassadaTheme.colors
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(title, style = MaterialTheme.typography.bodyLarge, color = pc.ink)
+        if (!supporting.isNullOrEmpty()) Text(supporting, style = MaterialTheme.typography.bodySmall, color = pc.muted)
+    }
+}
+
 @Composable
 fun ClickableSettingsItem(
     title: String,
@@ -66,14 +116,22 @@ fun ClickableSettingsItem(
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
-    ListItem(
-        headlineContent = { Text(title) },
-        supportingContent = supporting?.let { { Text(it) } },
-        leadingContent = icon,
-        modifier = Modifier
-            .clickable(enabled = enabled, onClick = onClick)
-            .alpha(if (enabled) 1f else 0.38f),
-    )
+    val pc = de.tadris.fitness.ui.theme.PassadaTheme.colors
+    SettingsRowShell(enabled, onClick) {
+        if (icon != null) {
+            Box(
+                Modifier.size(34.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp)).background(pc.coral.copy(alpha = 0.14f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides pc.coralText) { icon() }
+            }
+        }
+        SettingsTexts(title, supporting, Modifier.weight(1f))
+        androidx.compose.material3.Icon(
+            androidx.compose.ui.res.painterResource(R.drawable.ph_caret_right), null,
+            tint = pc.faint, modifier = Modifier.size(16.dp),
+        )
+    }
 }
 
 @Composable
@@ -84,16 +142,10 @@ fun SwitchSettingsItem(
     enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit,
 ) {
-    ListItem(
-        headlineContent = { Text(title) },
-        supportingContent = supporting?.let { { Text(it) } },
-        trailingContent = {
-            Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
-        },
-        modifier = Modifier
-            .clickable(enabled = enabled) { onCheckedChange(!checked) }
-            .alpha(if (enabled) 1f else 0.38f),
-    )
+    SettingsRowShell(enabled, { onCheckedChange(!checked) }, Role.Switch) {
+        SettingsTexts(title, supporting, Modifier.weight(1f))
+        de.tadris.fitness.ui.passada.PassadaSwitch(checked) { if (enabled) onCheckedChange(it) }
+    }
 }
 
 @Composable

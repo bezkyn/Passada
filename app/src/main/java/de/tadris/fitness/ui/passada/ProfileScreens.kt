@@ -136,6 +136,10 @@ fun PassadaProfileScreen(
     onYearReview: () -> Unit = {},
     onReminders: () -> Unit = {},
     onSetup: () -> Unit = {},
+    onShoes: () -> Unit = {},
+    onGuided: () -> Unit = {},
+    onRoutes: () -> Unit = {},
+    onHealth: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val pc = PassadaTheme.colors
@@ -169,6 +173,8 @@ fun PassadaProfileScreen(
                 SettingsRowP(R.drawable.ph_trophy_duo, pc.energy, stringResource(R.string.achievements), onClick = onAchievements)
                 SettingsRowP(R.drawable.ph_medal_duo, pc.coralText, stringResource(R.string.year_review), onClick = onYearReview)
                 SettingsRowP(R.drawable.ph_bell_ringing_duo, pc.time, stringResource(R.string.reminders), onClick = onReminders)
+                SettingsRowP(R.drawable.ph_timer, pc.energy, stringResource(R.string.guided_title), onClick = onGuided)
+                SettingsRowP(R.drawable.ph_path, pc.limeText, stringResource(R.string.routes_title), onClick = onRoutes)
                 SettingsRowP(R.drawable.ph_user_bold, pc.coralText, stringResource(R.string.onb_redo), last = true, onClick = onSetup)
             }
             SettingsGroupP(stringResource(R.string.group_recording_map)) {
@@ -188,7 +194,9 @@ fun PassadaProfileScreen(
                 }
             }
             SettingsGroupP(stringResource(R.string.group_data)) {
-                SettingsRowP(R.drawable.ph_sneaker_duo, pc.limeText, stringResource(R.string.customWorkoutTypesTitle), onClick = onWorkoutTypes)
+                SettingsRowP(R.drawable.ph_sneaker_duo, pc.limeText, stringResource(R.string.shoes), onClick = onShoes)
+                SettingsRowP(R.drawable.ph_run_duo, pc.coralText, stringResource(R.string.customWorkoutTypesTitle), onClick = onWorkoutTypes)
+                SettingsRowP(R.drawable.ph_heartbeat, pc.coralText, stringResource(R.string.hc_title), onClick = onHealth)
                 SettingsRowP(R.drawable.ph_database_duo, pc.time, stringResource(R.string.preferencesBackupTitle), onClick = onBackup)
                 SettingsRowP(R.drawable.ph_info_duo, pc.muted, stringResource(R.string.about_passada), "v${BuildConfig.VERSION_NAME}", last = true, onClick = onAbout)
             }
