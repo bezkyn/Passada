@@ -192,8 +192,8 @@
     <string name="onb_allow">Allow</string>
     <string name="onb_allowed">Allowed</string>
     <string name="onb_ready">All set</string>
-    <string name="onb_lets_go">Let's go!</string>
-    <string name="onb_lets_go_name">Let's go, %1$s!</string>
+    <string name="onb_lets_go">Let\'s go!</string>
+    <string name="onb_lets_go_name">Let\'s go, %1$s!</string>
     <string name="onb_summary_type">%1$s as your main activity</string>
     <string name="onb_summary_goal">%1$d km per week</string>
     <string name="onb_summary_reminder">training reminder on</string>
