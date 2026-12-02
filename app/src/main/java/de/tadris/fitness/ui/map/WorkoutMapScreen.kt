@@ -165,7 +165,7 @@ private fun WorkoutMapContent(
             TopAppBar(
                 title = {},
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
+                    containerColor = de.tadris.fitness.ui.theme.PassadaTheme.colors.solid.copy(alpha = 0.85f),
                 ),
                 navigationIcon = {
                     IconButton(onClick = onBack) {

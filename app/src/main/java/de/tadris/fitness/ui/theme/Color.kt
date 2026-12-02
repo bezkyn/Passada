@@ -63,6 +63,8 @@ data class PassadaColors(
     val glass: Boolean = false,
     /** Fundo sempre opaco, para painéis sobre o mapa e imagens exportadas. */
     val solid: Color = bg,
+    /** Superfície opaca para folhas, diálogos e botões sobre o mapa (nunca translúcida). */
+    val sheet: Color = s1,
 )
 
 val PassadaDark = PassadaColors(
@@ -86,7 +88,7 @@ val PassadaLight = PassadaColors(
     map = Color(0xFFE9ECEF), road = Color(0xFFFFFFFF),
 )
 
-val PassadaOled = PassadaDark.copy(bg = Color(0xFF000000), solid = Color(0xFF000000), s1 = Color(0xFF111318), s2 = Color(0xFF1A1D23), line = Color(0xFF23272E))
+val PassadaOled = PassadaDark.copy(bg = Color(0xFF000000), solid = Color(0xFF000000), sheet = Color(0xFF111318), s1 = Color(0xFF111318), s2 = Color(0xFF1A1D23), line = Color(0xFF23272E))
 
 /** Vidro: paleta Pulso sobre manchas coral, azul e lima, com cartões translúcidos (estilo Finan+). */
 val PassadaGlass = PassadaDark.copy(

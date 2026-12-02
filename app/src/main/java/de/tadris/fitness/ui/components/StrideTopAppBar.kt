@@ -44,7 +44,7 @@ import de.tadris.fitness.ui.theme.PassadaType
 /**
  * Barra de topo no estilo Stride com a mesma assinatura do TopAppBar do Material 3, para as
  * telas antigas trocarem só o import. Segue as cores do tema ativo (vidro, escuro, claro, OLED).
- * `colors` e `scrollBehavior` são aceitos e ignorados.
+ * Com `colors` (barra sobre mapa ou conteúdo) o fundo fica escuro e semiopaco; `scrollBehavior` é ignorado.
  */
 private val NoNavigation: @Composable () -> Unit = {}
 
@@ -54,7 +54,7 @@ fun StrideTopAppBar(
     modifier: Modifier = Modifier,
     navigationIcon: @Composable () -> Unit = NoNavigation,
     actions: @Composable RowScope.() -> Unit = {},
-    @Suppress("UNUSED_PARAMETER") colors: Any? = null,
+    colors: Any? = null,
     @Suppress("UNUSED_PARAMETER") scrollBehavior: Any? = null,
 ) {
     val pc = PassadaTheme.colors
@@ -62,7 +62,7 @@ fun StrideTopAppBar(
         Row(
             modifier = modifier
                 .fillMaxWidth()
-                .background(pc.bg)
+                .background(if (colors != null) pc.solid.copy(alpha = 0.85f) else pc.bg)
                 .statusBarsPadding()
                 .padding(start = 14.dp, end = 12.dp, top = 12.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,

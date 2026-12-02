@@ -120,7 +120,7 @@ fun StatusPill(
 
     Surface(
         shape = RoundedCornerShape(50),
-        color = de.tadris.fitness.ui.theme.PassadaTheme.colors.s1,
+        color = de.tadris.fitness.ui.theme.PassadaTheme.colors.sheet,
         border = androidx.compose.foundation.BorderStroke(1.dp, de.tadris.fitness.ui.theme.PassadaTheme.colors.line),
         modifier = modifier,
     ) {
@@ -173,6 +173,7 @@ fun GpsInfoPill(
 
     Surface(
         shape = RoundedCornerShape(50),
+        color = de.tadris.fitness.ui.theme.PassadaTheme.colors.sheet,
         shadowElevation = 4.dp,
         modifier = modifier,
     ) {
@@ -242,7 +243,7 @@ private fun MapPillButton(
 ) {
     Surface(
         shape = RoundedCornerShape(12.dp),
-        color = de.tadris.fitness.ui.theme.PassadaTheme.colors.s1,
+        color = de.tadris.fitness.ui.theme.PassadaTheme.colors.sheet,
         border = androidx.compose.foundation.BorderStroke(1.dp, de.tadris.fitness.ui.theme.PassadaTheme.colors.line),
         modifier = modifier.size(44.dp),
     ) {
