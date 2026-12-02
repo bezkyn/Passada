@@ -42,6 +42,9 @@ import kotlinx.coroutines.withContext
 import java.io.FileOutputStream
 import java.util.concurrent.TimeUnit
 
+/** Fundo da imagem compartilhada: mapa, foto (com só o desenho do percurso) ou fundo liso. */
+enum class ShareBackground { MAP, PHOTO, PLAIN }
+
 data class ShareMetricSlot(val label: String, val value: String)
 
 data class ShareWorkoutFormState(
@@ -65,6 +68,62 @@ class ShareWorkoutViewModel(
 
     private val _uiState = MutableStateFlow<ShareWorkoutUiState>(ShareWorkoutUiState.Loading)
     val uiState: StateFlow<ShareWorkoutUiState> = _uiState
+
+    private val _background = MutableStateFlow(ShareBackground.MAP)
+    val background: StateFlow<ShareBackground> = _background
+
+    private val _photo = MutableStateFlow<Bitmap?>(null)
+    val photo: StateFlow<Bitmap?> = _photo
+
+    private var pendingCameraUri: android.net.Uri? = null
+
+    fun setBackground(bg: ShareBackground) {
+        _background.value = if (bg == ShareBackground.PHOTO && _photo.value == null) _background.value else bg
+    }
+
+    /** Arquivo temporário para a câmera gravar a foto. */
+    fun newCameraUri(context: Context): android.net.Uri {
+        val ts = System.currentTimeMillis()
+        val file = DataManager.createSharableFile(context, "passada-foto_$ts.jpg")
+        return DataManager.provide(context, file).also { pendingCameraUri = it }
+    }
+
+    fun onCameraResult(context: Context, success: Boolean) {
+        val uri = pendingCameraUri
+        pendingCameraUri = null
+        if (success && uri != null) loadPhoto(context, uri)
+    }
+
+    /** Lê a foto escolhida (galeria ou câmera), já virada do jeito certo e reduzida. */
+    fun loadPhoto(context: Context, uri: android.net.Uri) {
+        viewModelScope.launch {
+            val bmp = withContext(Dispatchers.IO) { runCatching { decode(context, uri) }.getOrNull() }
+            if (bmp != null) {
+                _photo.value = bmp
+                _background.value = ShareBackground.PHOTO
+            }
+        }
+    }
+
+    private fun decode(context: Context, uri: android.net.Uri): Bitmap? {
+        val maxSide = 2048
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+            val source = android.graphics.ImageDecoder.createSource(context.contentResolver, uri)
+            return android.graphics.ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+                val w = info.size.width
+                val h = info.size.height
+                val f = maxOf(w, h).toFloat() / maxSide
+                if (f > 1f) decoder.setTargetSize((w / f).toInt(), (h / f).toInt())
+                decoder.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
+            }
+        }
+        val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        context.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, bounds) }
+        var sample = 1
+        while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maxSide) sample *= 2
+        val opts = android.graphics.BitmapFactory.Options().apply { inSampleSize = sample }
+        return context.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, opts) }
+    }
 
     private val informationManager by lazy {
         WorkoutInformationManager(getApplication()).also { it.addInformation(Hidden(getApplication())) }
@@ -131,7 +190,7 @@ class ShareWorkoutViewModel(
             try {
                 val uri = withContext(Dispatchers.IO) {
                     val ts = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis()).toString()
-                    val file = DataManager.createSharableFile(context, "fitotrack-workout_$ts.png")
+                    val file = DataManager.createSharableFile(context, "passada-atividade_$ts.png")
                     FileOutputStream(file).use {
                         bitmap.compress(
                             Bitmap.CompressFormat.PNG,

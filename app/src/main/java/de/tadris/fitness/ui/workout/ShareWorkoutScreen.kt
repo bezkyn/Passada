@@ -26,7 +26,23 @@ import android.app.Application
 import android.os.Handler
 import android.os.Looper
 import android.view.PixelCopy
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
+import de.tadris.fitness.ui.components.diagonalAccent
+import de.tadris.fitness.ui.theme.Brand
+import de.tadris.fitness.ui.theme.PassadaTheme
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -128,6 +144,14 @@ private fun ShareWorkoutContent(
 
     var cardBoundsInWindow by remember { mutableStateOf<android.graphics.Rect?>(null) }
     var editingSlot by remember { mutableStateOf<Int?>(null) }
+    val background by vm.background.collectAsState()
+    val photo by vm.photo.collectAsState()
+    val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) vm.loadPhoto(context, uri)
+    }
+    val takePhoto = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+        vm.onCameraResult(context, ok)
+    }
 
     fun captureAndShare() {
         val rect = cardBoundsInWindow ?: return
@@ -160,6 +184,23 @@ private fun ShareWorkoutContent(
                 },
             )
         },
+        bottomBar = {
+            ShareBackgroundBar(
+                selected = background,
+                hasPhoto = photo != null,
+                hasRoute = form.data.hasRouteData,
+                onMap = { vm.setBackground(ShareBackground.MAP) },
+                onGallery = {
+                    pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                },
+                onCamera = {
+                    runCatching { vm.newCameraUri(context) }.getOrNull()?.let { uri ->
+                        runCatching { takePhoto.launch(uri) }
+                    }
+                },
+                onPlain = { vm.setBackground(ShareBackground.PLAIN) },
+            )
+        },
     ) { innerPadding ->
         Box(
             modifier = Modifier
@@ -172,12 +213,28 @@ private fun ShareWorkoutContent(
                     )
                 },
         ) {
-            WorkoutMap(
-                data = form.data,
-                modifier = Modifier.fillMaxSize(),
-                coloring = WorkoutMapColoring.FollowPreference,
-                clickable = true,
-            )
+            val currentPhoto = photo
+            when {
+                background == ShareBackground.PHOTO && currentPhoto != null -> {
+                    Image(
+                        bitmap = currentPhoto.asImageBitmap(),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                    if (form.data.hasRouteData) RouteDrawing(form.data.samples, Modifier.fillMaxSize())
+                }
+                background == ShareBackground.PLAIN || !form.data.hasRouteData && background == ShareBackground.MAP -> {
+                    Box(Modifier.fillMaxSize().background(Brand.Ink).diagonalAccent(stripeWidth = 70.dp, limeWidth = 10.dp, gap = 14.dp))
+                    if (form.data.hasRouteData) RouteDrawing(form.data.samples, Modifier.fillMaxSize())
+                }
+                else -> WorkoutMap(
+                    data = form.data,
+                    modifier = Modifier.fillMaxSize(),
+                    coloring = WorkoutMapColoring.FollowPreference,
+                    clickable = true,
+                )
+            }
 
             // Top overlay: activity icon + FitoTrack branding
             Row(
@@ -233,7 +290,7 @@ private fun ShareWorkoutContent(
                         )
                     }
                 }
-                Text(
+                if (background == ShareBackground.MAP && form.data.hasRouteData) Text(
                     text = stringResource(R.string.OpenStreetMapAttribution),
                     color = Color(0xFFDCDCDC),
                     fontSize = 12.sp,
@@ -255,6 +312,48 @@ private fun ShareWorkoutContent(
                 editingSlot = null
             },
         )
+    }
+}
+
+/** Escolha do fundo: mapa, foto da galeria, foto na hora ou só o percurso em fundo liso. */
+@Composable
+private fun ShareBackgroundBar(
+    selected: ShareBackground,
+    hasPhoto: Boolean,
+    hasRoute: Boolean,
+    onMap: () -> Unit,
+    onGallery: () -> Unit,
+    onCamera: () -> Unit,
+    onPlain: () -> Unit,
+) {
+    val pc = PassadaTheme.colors
+    Row(
+        Modifier.fillMaxWidth().background(pc.bg).navigationBarsPadding().padding(horizontal = 12.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (hasRoute) BackgroundOption(R.drawable.ph_map_trifold, stringResource(R.string.share_bg_map), selected == ShareBackground.MAP, Modifier.weight(1f), onMap)
+        BackgroundOption(R.drawable.ph_image, stringResource(R.string.share_bg_gallery), selected == ShareBackground.PHOTO && hasPhoto, Modifier.weight(1f), onGallery)
+        BackgroundOption(R.drawable.ph_camera, stringResource(R.string.share_bg_camera), false, Modifier.weight(1f), onCamera)
+        BackgroundOption(R.drawable.ph_path, stringResource(if (hasRoute) R.string.share_bg_route else R.string.share_bg_plain), selected == ShareBackground.PLAIN, Modifier.weight(1f), onPlain)
+    }
+}
+
+@Composable
+private fun BackgroundOption(icon: Int, label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val pc = PassadaTheme.colors
+    val shape = RoundedCornerShape(14.dp)
+    Column(
+        modifier
+            .clip(shape)
+            .background(if (selected) pc.coral else pc.s1)
+            .border(1.dp, if (selected) pc.coral else pc.line, shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(vertical = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = if (selected) Color.White else pc.ink, modifier = Modifier.size(22.dp))
+        Text(label, style = MaterialTheme.typography.labelMedium, color = if (selected) Color.White else pc.ink, maxLines = 1)
     }
 }
 

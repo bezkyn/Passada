@@ -111,4 +111,10 @@
         <item quantity="one">Complete %d activity.</item>
         <item quantity="other">Complete %d activities.</item>
     </plurals>
+    <!-- Compartilhar: fundo da imagem -->
+    <string name="share_bg_map">Map</string>
+    <string name="share_bg_gallery">Photo</string>
+    <string name="share_bg_camera">Camera</string>
+    <string name="share_bg_route">Route only</string>
+    <string name="share_bg_plain">Plain</string>
 </resources>
