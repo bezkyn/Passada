@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "mountains" (duotone), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "mountain" do Font Awesome Free (CC BY 4.0, https://fontawesome.com) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:fillAlpha="0.2" android:pathData="M144,52a20,20,0,1,1,20,20A20,20,0,0,1,144,52Zm49.44,55.92a8,8,0,0,0-13.77,0l-33,55.75-21-35.67H50.35L8,200H248Z" />
-    <path android:fillColor="#FF000000" android:pathData="M164,80a28,28,0,1,0-28-28A28,28,0,0,0,164,80Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,164,40Zm90.88,155.92-54.56-92.08A15.87,15.87,0,0,0,186.55,96h0a15.85,15.85,0,0,0-13.76,7.84L146.63,148l-44.84-76.1a16,16,0,0,0-27.58,0L1.11,195.94A8,8,0,0,0,8,208H248a8,8,0,0,0,6.88-12.08ZM88,80l23.57,40H64.43ZM22,192l33-56h66l33,56Zm150.57,0-16.66-28.28L186.55,112,234,192Z" />
+    <path android:fillColor="#FF000000" android:pathData="M128,40.5C132.88,40.5,137.41,43,140.03,47.14L224.64,182.06C226.83,185.54,228,189.56,228,193.66C228,205.73,218.23,215.5,206.16,215.5L49.84,215.5C37.77,215.5,28,205.73,28,193.66C28,189.56,29.17,185.54,31.36,182.06L115.97,47.14C118.55,43,123.12,40.5,128,40.5ZM153.39,115.5L128,75.03L97.1,124.29L104.25,133.82C106.75,137.14,111.75,137.14,114.25,133.82L124.25,120.5C126.59,117.34,130.3,115.5,134.25,115.5L153.39,115.5Z" />
 </vector>

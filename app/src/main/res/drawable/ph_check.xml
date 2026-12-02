@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "check" (regular), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "check" do Font Awesome Free (CC BY 4.0, https://fontawesome.com) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:pathData="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z" />
+    <path android:fillColor="#FF000000" android:pathData="M222.5,61.68C228,67.18,228,76.12,222.5,81.62L109.8,194.32C104.29,199.82,95.36,199.82,89.85,194.32L33.5,137.97C28,132.47,28,123.53,33.5,118.03C39.01,112.53,47.94,112.53,53.45,118.03L99.85,164.39L202.6,61.68C208.1,56.18,217.04,56.18,222.54,61.68Z" />
 </vector>

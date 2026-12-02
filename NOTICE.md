@@ -204,7 +204,7 @@ for the geoids.csv:
 <https://fontawesome.com>
 
     Font Awesome Free by Fonticons, Inc. Icons licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-    Changes in Stride: the activity-type icons (res/drawable/act_*.xml) were slanted 10 degrees and given speed streaks.
+    Changes in Stride: the activity-type icons (res/drawable/act_*.xml) were slanted 10 degrees and given speed streaks; the interface icons are upright, and the movement ones were given speed streaks.
 
 <https://tabler.io/icons>
 

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "floppy-disk" (regular), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "floppy-disk" do Font Awesome Free (CC BY 4.0, https://fontawesome.com) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256"
     android:tint="#FFFFFF">
-    <path android:fillColor="@android:color/white" android:pathData="M219.31,72,184,36.69A15.86,15.86,0,0,0,172.69,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V83.31A15.86,15.86,0,0,0,219.31,72ZM168,208H88V152h80Zm40,0H184V152a16,16,0,0,0-16-16H88a16,16,0,0,0-16,16v56H48V48H172.69L208,83.31ZM160,72a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h56A8,8,0,0,1,160,72Z" />
+    <path android:fillColor="@android:color/white" android:pathData="M56.57,28C40.81,28,28,40.81,28,56.57L28,199.43C28,215.19,40.81,228,56.57,228L199.43,228C215.19,228,228,215.19,228,199.43L228,91.08C228,83.49,225.01,76.21,219.65,70.86L185.14,36.35C179.79,30.99,172.51,28,164.92,28L56.57,28ZM56.57,70.86C56.57,62.96,62.96,56.57,70.86,56.57L156.57,56.57C164.47,56.57,170.86,62.96,170.86,70.86L170.86,99.43C170.86,107.33,164.47,113.71,156.57,113.71L70.86,113.71C62.96,113.71,56.57,107.33,56.57,99.43L56.57,70.86ZM128,142.29C143.78,142.29,156.57,155.08,156.57,170.86C156.57,186.64,143.78,199.43,128,199.43C112.22,199.43,99.43,186.64,99.43,170.86C99.43,155.08,112.22,142.29,128,142.29Z" />
 </vector>

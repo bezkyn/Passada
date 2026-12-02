@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "arrow-left" (regular), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "arrow-left" do Font Awesome Free (CC BY 4.0, https://fontawesome.com) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256"
     android:tint="#FFFFFF"
     android:autoMirrored="true">
-    <path android:fillColor="@android:color/white" android:pathData="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z" />
+    <path android:fillColor="@android:color/white" android:pathData="M33.54,117.98C28,123.52,28,132.52,33.54,138.06L104.48,209C110.02,214.54,119.02,214.54,124.56,209C130.11,203.46,130.11,194.46,124.56,188.92L77.79,142.19L213.81,142.19C221.66,142.19,228,135.85,228,128C228,120.15,221.66,113.81,213.81,113.81L77.83,113.81L124.52,67.08C130.06,61.54,130.06,52.54,124.52,47C118.98,41.46,109.98,41.46,104.44,47L33.5,117.94Z" />
 </vector>

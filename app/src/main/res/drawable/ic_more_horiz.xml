@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "dots-three" (bold), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "ellipsis" do Font Awesome Free (CC BY 4.0, https://fontawesome.com) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256"
     android:tint="#000000">
-    <path android:fillColor="@android:color/white" android:pathData="M144,128a16,16,0,1,1-16-16A16,16,0,0,1,144,128ZM60,112a16,16,0,1,0,16,16A16,16,0,0,0,60,112Zm136,0a16,16,0,1,0,16,16A16,16,0,0,0,196,112Z" />
+    <path android:fillColor="@android:color/white" android:pathData="M28,128C28,113.68,39.61,102.07,53.93,102.07C68.24,102.07,79.85,113.68,79.85,128C79.85,142.32,68.24,153.93,53.93,153.93C39.61,153.93,28,142.32,28,128ZM102.07,128C102.07,113.68,113.68,102.07,128,102.07C142.32,102.07,153.93,113.68,153.93,128C153.93,142.32,142.32,153.93,128,153.93C113.68,153.93,102.07,142.32,102.07,128ZM202.07,102.07C216.39,102.07,228,113.68,228,128C228,142.32,216.39,153.93,202.07,153.93C187.76,153.93,176.15,142.32,176.15,128C176.15,113.68,187.76,102.07,202.07,102.07Z" />
 </vector>

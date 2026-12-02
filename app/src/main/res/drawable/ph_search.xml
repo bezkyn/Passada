@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "magnifying-glass" (regular), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "magnifying-glass" do Font Awesome Free (CC BY 4.0, https://fontawesome.com) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:pathData="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z" />
+    <path android:fillColor="#FF000000" android:pathData="M189.51,108.75C189.51,126.56,183.73,143.02,173.98,156.38L223.13,205.56C227.98,210.41,227.98,218.3,223.13,223.15C218.28,228,210.4,228,205.54,223.15L156.4,173.96C143.04,183.75,126.58,189.49,108.76,189.49C64.16,189.49,28.02,153.35,28.02,108.75C28.02,64.14,64.16,28,108.76,28C153.37,28,189.51,64.14,189.51,108.75ZM108.76,164.65C139.64,164.65,164.67,139.62,164.67,108.75C164.67,77.87,139.64,52.84,108.76,52.84C77.89,52.84,52.86,77.87,52.86,108.75C52.86,139.62,77.89,164.65,108.76,164.65Z" />
 </vector>

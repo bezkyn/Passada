@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "circle-half" (duotone), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "circle-half-stroke" do Font Awesome Free (CC BY 4.0, https://fontawesome.com) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:fillAlpha="0.2" android:pathData="M224,128a96,96,0,0,1-96,96V32A96,96,0,0,1,224,128Z" />
-    <path android:fillColor="#FF000000" android:pathData="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm96,87.63V40.37a88,88,0,0,1,0,175.26Z" />
+    <path android:fillColor="#FF000000" android:pathData="M203,128C203,86.59,169.41,53,128,53L128,203C169.41,203,203,169.41,203,128ZM28,128C28,72.77,72.77,28,128,28C183.23,28,228,72.77,228,128C228,183.23,183.23,228,128,228C72.77,228,28,183.23,28,128Z" />
 </vector>

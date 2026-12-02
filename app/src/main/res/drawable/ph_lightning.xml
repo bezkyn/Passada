@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "lightning" (duotone), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "bolt" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), com rastros de velocidade -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:fillAlpha="0.2" android:pathData="M96,240l16-80L48,136,160,16,144,96l64,24Z" />
-    <path android:fillColor="#FF000000" android:pathData="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z" />
+    <path android:fillColor="#FF000000" android:fillAlpha="0.55" android:pathData="M16.0,88.8H58.0A10.0,10.0,0,0,1,58.0,108.8H16.0A10.0,10.0,0,0,1,16.0,88.8Z" />
+    <path android:fillColor="#FF000000" android:fillAlpha="0.35" android:pathData="M28.0,128.0H52.0A10.0,10.0,0,0,1,52.0,148.0H28.0A10.0,10.0,0,0,1,28.0,128.0Z" />
+    <path android:fillColor="#FF000000" android:pathData="M202.5,47.92C204.74,42.73,203.07,36.67,198.49,33.33C193.9,30,187.65,30.3,183.37,34.02L86.4,118.87C82.61,122.2,81.24,127.55,83.02,132.24C84.81,136.94,89.35,140.12,94.39,140.12L136.63,140.12L107.5,208.08C105.26,213.27,106.93,219.33,111.51,222.67C116.1,226,122.35,225.7,126.63,221.98L223.6,137.13C227.39,133.8,228.76,128.45,226.98,123.76C225.19,119.06,220.69,115.92,215.61,115.92L173.37,115.92L202.5,47.92Z" />
 </vector>

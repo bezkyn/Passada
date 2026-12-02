@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "info" (regular), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "circle-info" do Font Awesome Free (CC BY 4.0, https://fontawesome.com) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256"
     android:tint="?attr/colorControlNormal">
-    <path android:fillColor="@android:color/white" android:pathData="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z" />
+    <path android:fillColor="@android:color/white" android:pathData="M128,228C183.23,228,228,183.23,228,128C228,72.77,183.23,28,128,28C72.77,28,28,72.77,28,128C28,183.23,72.77,228,128,228ZM112.38,159.25L121.75,159.25L121.75,134.25L112.38,134.25C107.18,134.25,103,130.07,103,124.88C103,119.68,107.18,115.5,112.38,115.5L131.12,115.5C136.32,115.5,140.5,119.68,140.5,124.88L140.5,159.25L143.62,159.25C148.82,159.25,153,163.43,153,168.62C153,173.82,148.82,178,143.62,178L112.38,178C107.18,178,103,173.82,103,168.62C103,163.43,107.18,159.25,112.38,159.25ZM128,78C134.9,78,140.5,83.6,140.5,90.5C140.5,97.4,134.9,103,128,103C121.1,103,115.5,97.4,115.5,90.5C115.5,83.6,121.1,78,128,78Z" />
 </vector>
