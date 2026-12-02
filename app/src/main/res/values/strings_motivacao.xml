@@ -111,4 +111,38 @@
         <item quantity="one">Complete %d activity.</item>
         <item quantity="other">Complete %d activities.</item>
     </plurals>
+    <!-- Compartilhar: fundo da imagem -->
+    <string name="share_bg_map">Map</string>
+    <string name="share_bg_gallery">Photo</string>
+    <string name="share_bg_camera">Camera</string>
+    <string name="share_bg_route">Route only</string>
+    <string name="share_bg_plain">Plain</string>
+    <string name="share_design_pulso">Pulse</string>
+    <string name="share_design_pista">Track</string>
+    <string name="share_design_topografia">Contours</string>
+    <string name="share_design_velocidade">Speed</string>
+    <string name="share_design_tres">Strides</string>
+    <string name="share_design_coral">Coral</string>
+    <string name="share_tag_pulso">Every stride counts</string>
+    <string name="share_tag_pista">One more in the bag</string>
+    <string name="share_tag_topografia">Every climb was worth it</string>
+    <string name="share_tag_velocidade">Right on pace</string>
+    <string name="share_tag_tres">The last one is the record</string>
+    <string name="share_tag_coral">Done for today</string>
+    <string name="share_layout_bottom">Stats at the bottom</string>
+    <string name="share_layout_center">Stats in the center</string>
+    <string name="share_m_distance">Distance</string>
+    <string name="share_m_duration">Duration</string>
+    <string name="share_m_pace">Pace</string>
+    <string name="share_m_kcal">Calories</string>
+    <string name="share_m_steps">Steps</string>
+    <string name="share_m_steps_estimated">Steps (est.)</string>
+    <string name="share_m_ascent">Climb</string>
+    <string name="share_mode_image">Image</string>
+    <string name="share_mode_stickers">Stickers</string>
+    <string name="sticker_all">All stickers</string>
+    <string name="sticker_save">Save</string>
+    <string name="sticker_saved">Saved to Pictures/Passada</string>
+    <string name="sticker_splits">Splits per km</string>
+    <string name="sticker_start_time">Start time</string>
 </resources>

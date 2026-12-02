@@ -111,4 +111,38 @@
         <item quantity="one">Complete %d atividade.</item>
         <item quantity="other">Complete %d atividades.</item>
     </plurals>
+    <!-- Compartilhar: fundo da imagem -->
+    <string name="share_bg_map">Mapa</string>
+    <string name="share_bg_gallery">Foto</string>
+    <string name="share_bg_camera">Câmera</string>
+    <string name="share_bg_route">Só percurso</string>
+    <string name="share_bg_plain">Liso</string>
+    <string name="share_design_pulso">Pulso</string>
+    <string name="share_design_pista">Pista</string>
+    <string name="share_design_topografia">Topografia</string>
+    <string name="share_design_velocidade">Velocidade</string>
+    <string name="share_design_tres">Passadas</string>
+    <string name="share_design_coral">Coral</string>
+    <string name="share_tag_pulso">Cada passada conta</string>
+    <string name="share_tag_pista">Mais uma no bolso</string>
+    <string name="share_tag_topografia">Subiu, valeu</string>
+    <string name="share_tag_velocidade">No ritmo certo</string>
+    <string name="share_tag_tres">A última é o recorde</string>
+    <string name="share_tag_coral">Hoje eu fui</string>
+    <string name="share_layout_bottom">Dados embaixo</string>
+    <string name="share_layout_center">Dados no centro</string>
+    <string name="share_m_distance">Distância</string>
+    <string name="share_m_duration">Duração</string>
+    <string name="share_m_pace">Ritmo</string>
+    <string name="share_m_kcal">Calorias</string>
+    <string name="share_m_steps">Passos</string>
+    <string name="share_m_steps_estimated">Passos (est.)</string>
+    <string name="share_m_ascent">Subida</string>
+    <string name="share_mode_image">Imagem</string>
+    <string name="share_mode_stickers">Figurinhas</string>
+    <string name="sticker_all">Todas</string>
+    <string name="sticker_save">Salvar</string>
+    <string name="sticker_saved">Salva em Imagens/Passada</string>
+    <string name="sticker_splits">Parciais por km</string>
+    <string name="sticker_start_time">Hora de início</string>
 </resources>

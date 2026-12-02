@@ -26,7 +26,39 @@ import android.app.Application
 import android.os.Handler
 import android.os.Looper
 import android.view.PixelCopy
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import de.tadris.fitness.ui.theme.PassadaType
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
+import de.tadris.fitness.ui.theme.Brand
+import de.tadris.fitness.ui.theme.PassadaTheme
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -127,9 +159,45 @@ private fun ShareWorkoutContent(
     val form = state.form
 
     var cardBoundsInWindow by remember { mutableStateOf<android.graphics.Rect?>(null) }
-    var editingSlot by remember { mutableStateOf<Int?>(null) }
+    val background by vm.background.collectAsState()
+    val design by vm.design.collectAsState()
+    val layout by vm.layout.collectAsState()
+    val photo by vm.photo.collectAsState()
+    val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) vm.loadPhoto(context, uri)
+    }
+    val takePhoto = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+        vm.onCameraResult(context, ok)
+    }
+
+    // ---- Figurinhas (fundo transparente) ----
+    var stickerMode by rememberSaveable { mutableStateOf(false) }
+    var sticker by rememberSaveable { mutableStateOf<StickerKind?>(null) }
+    val stickerData = remember(form) {
+        StickerData(
+            metrics = form.slots,
+            samples = form.data.samples,
+            splits = de.tadris.fitness.ui.workout.show.computeSplits(form.data.samples),
+            start = form.workout.start,
+            typeTitle = form.workoutType.title,
+        )
+    }
+    val stickerLayer = rememberGraphicsLayer()
+    val scope = rememberCoroutineScope()
+    fun exportSticker(save: Boolean) {
+        scope.launch {
+            val bmp = runCatching {
+                stickerLayer.toImageBitmap().asAndroidBitmap().copy(android.graphics.Bitmap.Config.ARGB_8888, false)
+            }.getOrNull() ?: return@launch
+            if (save) vm.saveBitmap(bmp, context) else vm.shareBitmap(bmp, context)
+        }
+    }
 
     fun captureAndShare() {
+        if (stickerMode) {
+            if (sticker != null) exportSticker(false)
+            return
+        }
         val rect = cardBoundsInWindow ?: return
         val bitmap = createBitmap(rect.width(), rect.height())
         PixelCopy.request(
@@ -140,6 +208,17 @@ private fun ShareWorkoutContent(
             Handler(Looper.getMainLooper()),
         )
     }
+
+    val hasRoute = form.data.hasRouteData
+    val currentPhoto = photo
+    // sem rota não há mapa: cai no fundo desenhado
+    val effective = when {
+        background == ShareBackground.PHOTO && currentPhoto != null -> ShareBackground.PHOTO
+        background == ShareBackground.MAP && hasRoute -> ShareBackground.MAP
+        else -> ShareBackground.DESIGN
+    }
+    val coral = effective == ShareBackground.DESIGN && design.isLight
+    val centered = layout == ShareLayout.CENTER
 
     Scaffold(
         topBar = {
@@ -160,7 +239,47 @@ private fun ShareWorkoutContent(
                 },
             )
         },
+        bottomBar = {
+          Column(Modifier.fillMaxWidth().background(PassadaTheme.colors.bg).navigationBarsPadding()) {
+            Row(
+                Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                LayoutOption(stringResource(R.string.share_mode_image), !stickerMode, Modifier.weight(1f)) { stickerMode = false }
+                LayoutOption(stringResource(R.string.share_mode_stickers), stickerMode, Modifier.weight(1f)) { stickerMode = true }
+            }
+            if (!stickerMode) ShareOptionsBar(
+                effective = effective,
+                design = design,
+                layout = layout,
+                hasRoute = hasRoute,
+                onMap = { vm.setBackground(ShareBackground.MAP) },
+                onGallery = {
+                    pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                },
+                onCamera = {
+                    runCatching { vm.newCameraUri(context) }.getOrNull()?.let { uri ->
+                        runCatching { takePhoto.launch(uri) }
+                    }
+                },
+                onDesign = { vm.selectDesign(it) },
+                onLayout = { vm.setLayout(it) },
+            )
+          }
+        },
     ) { innerPadding ->
+        if (stickerMode) {
+            StickerPane(
+                data = stickerData,
+                selected = sticker,
+                layer = stickerLayer,
+                onSelect = { sticker = it },
+                onSave = { exportSticker(true) },
+                onShare = { exportSticker(false) },
+                modifier = Modifier.fillMaxSize().padding(innerPadding),
+            )
+            return@Scaffold
+        }
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -172,120 +291,366 @@ private fun ShareWorkoutContent(
                     )
                 },
         ) {
-            WorkoutMap(
-                data = form.data,
-                modifier = Modifier.fillMaxSize(),
-                coloring = WorkoutMapColoring.FollowPreference,
-                clickable = true,
-            )
-
-            // Top overlay: activity icon + FitoTrack branding
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(Brush.verticalGradient(listOf(gradientDark, Color.Transparent)))
-                    .padding(horizontal = 8.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                val icon = form.workoutType.icon
-                if (icon != null && WorkoutIcon.getIcon(icon) != WorkoutIcon.OTHER.iconRes) {
-                    Icon(
-                        painter = painterResource(WorkoutIcon.getIcon(icon)),
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(45.dp),
-                    )
-                }
-                Spacer(Modifier.weight(1f))
-                Icon(
-                    painter = painterResource(R.drawable.logo_small),
+            // ---- Fundo ----
+            when (effective) {
+                ShareBackground.PHOTO -> if (currentPhoto != null) Image(
+                    bitmap = currentPhoto.asImageBitmap(),
                     contentDescription = null,
-                    tint = Color.Unspecified,
-                    modifier = Modifier.size(40.dp),
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
                 )
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = TextStyle(
-                        color = Color.White,
-                        fontSize = 35.sp,
-                        fontWeight = FontWeight.Bold,
-                        fontStyle = FontStyle.Italic,
-                        shadow = Shadow(blurRadius = 10f),
-                    ),
-                    modifier = Modifier.padding(start = 8.dp, end = 12.dp),
+                ShareBackground.DESIGN -> ShareDesignBackground(design, Modifier.fillMaxSize())
+                ShareBackground.MAP -> WorkoutMap(
+                    data = form.data,
+                    modifier = Modifier.fillMaxSize(),
+                    coloring = WorkoutMapColoring.FollowPreference,
+                    clickable = true,
+                )
+            }
+            // escurece foto e mapa quando os números ficam no meio, para dar leitura
+            if (centered && effective != ShareBackground.DESIGN) {
+                Box(Modifier.fillMaxSize().background(Brand.Ink.copy(alpha = 0.38f)))
+            }
+
+            // ---- Percurso (só o traço, fora do mapa) ----
+            if (hasRoute && effective != ShareBackground.MAP && !centered) {
+                RouteDrawing(
+                    form.data.samples, Modifier.fillMaxSize(),
+                    lineColor = if (coral) Color.White else Brand.Coral,
+                    outlineColor = if (coral) Brand.Ink else Color.White,
                 )
             }
 
-            // Bottom overlay: 3 metric slots + attribution
+            // ---- Topo: ícone, marca e frase ----
             Column(
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .background(Brush.verticalGradient(listOf(Color.Transparent, gradientDark)))
-                    .padding(horizontal = 5.dp, vertical = 8.dp),
+                    .background(Brush.verticalGradient(listOf(if (coral) Color.Transparent else gradientDark, Color.Transparent)))
+                    .padding(horizontal = 8.dp, vertical = 12.dp),
             ) {
-                Row(modifier = Modifier.fillMaxWidth()) {
-                    form.slots.forEachIndexed { index, slot ->
-                        MetricSlotItem(
-                            slot = slot,
-                            onClick = { editingSlot = index },
-                            modifier = Modifier.weight(1f),
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    val icon = form.workoutType.icon
+                    if (icon != null && WorkoutIcon.getIcon(icon) != WorkoutIcon.OTHER.iconRes) {
+                        Icon(
+                            painter = painterResource(WorkoutIcon.getIcon(icon)),
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(45.dp),
+                        )
+                    }
+                    Spacer(Modifier.weight(1f))
+                    Icon(
+                        painter = painterResource(R.drawable.logo_small),
+                        contentDescription = null,
+                        tint = Color.Unspecified,
+                        modifier = Modifier.size(40.dp),
+                    )
+                    Text(
+                        text = stringResource(R.string.app_name),
+                        style = TextStyle(
+                            color = Color.White,
+                            fontSize = 35.sp,
+                            fontWeight = FontWeight.Bold,
+                            fontStyle = FontStyle.Italic,
+                            shadow = Shadow(blurRadius = 10f),
+                        ),
+                        modifier = Modifier.padding(start = 8.dp, end = 12.dp),
+                    )
+                }
+                if (effective == ShareBackground.DESIGN) {
+                    Text(
+                        text = stringResource(designTagline(design)).uppercase(),
+                        style = PassadaType.title2,
+                        color = if (coral) Brand.Ink else Brand.Lime,
+                        modifier = Modifier.padding(start = 6.dp, top = 6.dp),
+                    )
+                }
+            }
+
+            // ---- Números ----
+            if (centered) {
+                Column(
+                    modifier = Modifier.align(Alignment.Center).fillMaxWidth().padding(horizontal = 24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    // as 3 principais grandes; as outras numa linha menor embaixo
+                    form.slots.take(3).forEach { slot -> CenteredMetric(slot, dark = coral) }
+                    val rest = form.slots.drop(3)
+                    if (rest.isNotEmpty()) {
+                        Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                            rest.forEach { slot ->
+                                MetricSlotItem(slot, dark = coral, centered = true, modifier = Modifier.weight(1f))
+                            }
+                        }
+                    }
+                    if (hasRoute && effective != ShareBackground.MAP) {
+                        RouteDrawing(
+                            form.data.samples, Modifier.size(150.dp),
+                            lineColor = if (coral) Color.White else Brand.Coral,
+                            outlineColor = if (coral) Brand.Ink else Color.White,
+                            marginFraction = 0.08f,
                         )
                     }
                 }
+            } else {
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .background(Brush.verticalGradient(listOf(Color.Transparent, if (coral) Color.Transparent else gradientDark)))
+                        .padding(horizontal = 5.dp, vertical = 8.dp),
+                ) {
+                    // grade de 3 colunas: distância, duração, ritmo / calorias, passos, subida
+                    form.slots.chunked(3).forEach { row ->
+                        Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+                            row.forEach { slot ->
+                                MetricSlotItem(slot = slot, dark = coral, modifier = Modifier.weight(1f))
+                            }
+                            repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                        }
+                    }
+                }
+            }
+            if (effective == ShareBackground.MAP) {
                 Text(
                     text = stringResource(R.string.OpenStreetMapAttribution),
                     color = Color(0xFFDCDCDC),
                     fontSize = 12.sp,
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .padding(top = 4.dp),
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp),
                 )
             }
         }
     }
 
-    val slot = editingSlot
-    if (slot != null) {
-        MetricPickerDialog(
-            availableInfo = form.availableInfo,
-            onDismiss = { editingSlot = null },
-            onSelect = { info ->
-                vm.selectMetric(slot, info.id)
-                editingSlot = null
-            },
+}
+
+/** Frase de incentivo de cada fundo desenhado. */
+private fun designTagline(d: ShareDesign): Int = when (d) {
+    ShareDesign.PULSO -> R.string.share_tag_pulso
+    ShareDesign.PISTA -> R.string.share_tag_pista
+    ShareDesign.TOPOGRAFIA -> R.string.share_tag_topografia
+    ShareDesign.VELOCIDADE -> R.string.share_tag_velocidade
+    ShareDesign.TRES_PASSADAS -> R.string.share_tag_tres
+    ShareDesign.CORAL -> R.string.share_tag_coral
+}
+
+private fun designName(d: ShareDesign): Int = when (d) {
+    ShareDesign.PULSO -> R.string.share_design_pulso
+    ShareDesign.PISTA -> R.string.share_design_pista
+    ShareDesign.TOPOGRAFIA -> R.string.share_design_topografia
+    ShareDesign.VELOCIDADE -> R.string.share_design_velocidade
+    ShareDesign.TRES_PASSADAS -> R.string.share_design_tres
+    ShareDesign.CORAL -> R.string.share_design_coral
+}
+
+/** Número grande no meio da imagem: rótulo pequeno em cima, valor em Barlow Condensed. */
+@Composable
+private fun CenteredMetric(slot: ShareMetricSlot, dark: Boolean) {
+    if (slot.label.isEmpty()) return
+    val color = if (dark) Brand.Ink else Color.White
+    val shadow = if (dark) null else Shadow(color = Color.Black.copy(alpha = 0.45f), blurRadius = 12f)
+    Column(
+        modifier = Modifier.padding(2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            slot.label.uppercase(),
+            style = PassadaType.label.copy(fontSize = 13.sp, shadow = shadow),
+            color = color.copy(alpha = 0.85f),
+        )
+        de.tadris.fitness.ui.components.MetricNumber(
+            value = slot.value,
+            style = PassadaType.numberXL.copy(fontSize = 52.sp, lineHeight = 54.sp, shadow = shadow),
+            color = color,
+            unitColor = color.copy(alpha = 0.8f),
+        )
+    }
+}
+
+/** Barra de baixo: fundo (mapa, foto, câmera e os desenhados, com prévia) e posição dos números. */
+@Composable
+private fun ShareOptionsBar(
+    effective: ShareBackground,
+    design: ShareDesign,
+    layout: ShareLayout,
+    hasRoute: Boolean,
+    onMap: () -> Unit,
+    onGallery: () -> Unit,
+    onCamera: () -> Unit,
+    onDesign: (ShareDesign) -> Unit,
+    onLayout: (ShareLayout) -> Unit,
+) {
+    val pc = PassadaTheme.colors
+    Column(
+        Modifier.fillMaxWidth().background(pc.bg).padding(vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            if (hasRoute) IconOption(R.drawable.ph_map_trifold, stringResource(R.string.share_bg_map), effective == ShareBackground.MAP, onMap)
+            IconOption(R.drawable.ph_image, stringResource(R.string.share_bg_gallery), effective == ShareBackground.PHOTO, onGallery)
+            IconOption(R.drawable.ph_camera, stringResource(R.string.share_bg_camera), false, onCamera)
+            ShareDesign.entries.forEach { d ->
+                DesignOption(d, stringResource(designName(d)), effective == ShareBackground.DESIGN && design == d) { onDesign(d) }
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            LayoutOption(stringResource(R.string.share_layout_bottom), layout == ShareLayout.BOTTOM, Modifier.weight(1f)) { onLayout(ShareLayout.BOTTOM) }
+            LayoutOption(stringResource(R.string.share_layout_center), layout == ShareLayout.CENTER, Modifier.weight(1f)) { onLayout(ShareLayout.CENTER) }
+        }
+    }
+}
+
+private val OptionWidth = 64.dp
+private val OptionHeight = 84.dp
+
+@Composable
+private fun IconOption(icon: Int, label: String, selected: Boolean, onClick: () -> Unit) {
+    val pc = PassadaTheme.colors
+    val shape = RoundedCornerShape(12.dp)
+    Column(
+        Modifier.size(OptionWidth, OptionHeight)
+            .clip(shape)
+            .background(if (selected) pc.coral else pc.s1)
+            .border(2.dp, if (selected) pc.coral else pc.line, shape)
+            .clickable(role = Role.Button, onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = if (selected) Color.White else pc.ink, modifier = Modifier.size(24.dp))
+        Spacer(Modifier.size(6.dp))
+        Text(label, style = MaterialTheme.typography.labelSmall, color = if (selected) Color.White else pc.ink, maxLines = 1)
+    }
+}
+
+@Composable
+private fun DesignOption(design: ShareDesign, label: String, selected: Boolean, onClick: () -> Unit) {
+    val pc = PassadaTheme.colors
+    val shape = RoundedCornerShape(12.dp)
+    Box(
+        Modifier.size(OptionWidth, OptionHeight)
+            .clip(shape)
+            .border(2.dp, if (selected) pc.coral else pc.line, shape)
+            .clickable(role = Role.Button, onClick = onClick),
+    ) {
+        ShareDesignThumb(design, Modifier.fillMaxSize())
+        Text(
+            label,
+            style = MaterialTheme.typography.labelSmall,
+            color = if (design.isLight) Brand.Ink else Color.White,
+            maxLines = 1,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 5.dp),
         )
     }
 }
 
 @Composable
-private fun MetricSlotItem(
-    slot: ShareMetricSlot,
-    onClick: () -> Unit,
+private fun LayoutOption(label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val pc = PassadaTheme.colors
+    val shape = RoundedCornerShape(12.dp)
+    Text(
+        label,
+        style = MaterialTheme.typography.labelLarge,
+        color = if (selected) Color.White else pc.ink,
+        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        modifier = modifier
+            .clip(shape)
+            .background(if (selected) pc.coral else pc.s1)
+            .border(1.dp, if (selected) pc.coral else pc.line, shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(vertical = 10.dp),
+    )
+}
+
+/** Grade de figurinhas; ao tocar numa, mostra grande com Salvar e Compartilhar. */
+@Composable
+private fun StickerPane(
+    data: StickerData,
+    selected: StickerKind?,
+    layer: androidx.compose.ui.graphics.layer.GraphicsLayer,
+    onSelect: (StickerKind?) -> Unit,
+    onSave: () -> Unit,
+    onShare: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val pc = PassadaTheme.colors
+    if (selected == null) {
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            modifier = modifier.background(pc.bg),
+            contentPadding = PaddingValues(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            items(StickerKind.entries) { kind ->
+                BoxWithConstraints(
+                    Modifier.fillMaxWidth().aspectRatio(270f / 480f).clip(RoundedCornerShape(14.dp))
+                        .checkerboard().border(1.dp, pc.line, RoundedCornerShape(14.dp))
+                        .clickable(role = Role.Button) { onSelect(kind) },
+                ) {
+                    StickerContent(kind, data, k = maxWidth.value / 270f)
+                }
+            }
+        }
+        return
+    }
+    BackHandler { onSelect(null) }
+    Column(modifier.background(pc.bg)) {
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(12.dp), contentAlignment = Alignment.Center) {
+            val k = minOf(maxWidth.value / 270f, maxHeight.value / 480f)
+            Box(Modifier.clip(RoundedCornerShape(14.dp)).checkerboard()) {
+                Box(
+                    Modifier.drawWithContent {
+                        layer.record { this@drawWithContent.drawContent() }
+                        drawLayer(layer)
+                    }
+                ) {
+                    StickerContent(selected, data, k)
+                }
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            LayoutOption(stringResource(R.string.sticker_all), false, Modifier.weight(1f)) { onSelect(null) }
+            LayoutOption(stringResource(R.string.sticker_save), false, Modifier.weight(1f), onSave)
+            LayoutOption(stringResource(R.string.share), true, Modifier.weight(1f), onShare)
+        }
+    }
+}
+
+/** Métrica compacta: rótulo pequeno e valor em Barlow Condensed (unidade menor). */
+@Composable
+private fun MetricSlotItem(
+    slot: ShareMetricSlot,
+    dark: Boolean,
+    modifier: Modifier = Modifier,
+    centered: Boolean = false,
+) {
+    val color = if (dark) Brand.Ink else Color.White
+    val shadow = if (dark) null else Shadow(color = Color.Black.copy(alpha = 0.5f), blurRadius = 8f)
     Column(
-        modifier = modifier
-            .clickable(onClick = onClick)
-            .padding(2.dp),
+        modifier = modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+        horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
     ) {
         Text(
-            text = slot.label,
-            style = TextStyle(
-                color = Color.White,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                shadow = Shadow(blurRadius = 7f),
-            ),
+            text = slot.label.uppercase(),
+            style = PassadaType.label.copy(shadow = shadow),
+            color = color.copy(alpha = 0.85f),
+            maxLines = 1,
         )
-        Text(
-            text = slot.value,
-            style = TextStyle(
-                color = Color.White,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                shadow = Shadow(blurRadius = 8f),
-            ),
+        de.tadris.fitness.ui.components.MetricNumber(
+            value = slot.value,
+            style = PassadaType.numberL.copy(shadow = shadow),
+            color = color,
+            unitColor = color.copy(alpha = 0.8f),
         )
     }
 }
