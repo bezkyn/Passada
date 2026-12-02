@@ -162,14 +162,14 @@ private fun DrawScope.velocidade() {
 }
 
 private fun DrawScope.tresPassadas() {
-    // o símbolo S gigante ao fundo, em aço, com os rastros em lima bem apagado
+    // a Rota S gigante ao fundo: curva em aço, pontos e rastros em coral e lima bem apagados
     drawRect(Brand.Ink)
-    val s = minOf(sx, sy) * 3.4f
-    val ox = size.width / 2 - 56 * s
-    val oy = size.height / 2 - 56 * s
-    drawPath(strideShape(STRIDE_S, s, ox, oy), Steel)
-    drawPath(strideShape(STRIDE_T1, s, ox, oy), Brand.Lime, alpha = 0.18f)
-    drawPath(strideShape(STRIDE_T2, s, ox, oy), Brand.Lime, alpha = 0.18f)
+    val side = minOf(sx, sy) * 3.4f * 112f
+    drawRotaS(
+        side,
+        Offset(size.width / 2 - side / 2, size.height / 2 - side / 2),
+        curve = Steel, coral = Brand.Coral.copy(alpha = 0.22f), lime = Brand.Lime.copy(alpha = 0.18f),
+    )
 }
 
 /** Fundo coral com o lema vazado em letras grandes e o filete lima. */
