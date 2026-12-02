@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 /** Recordes, metas, sequência e conquistas, recalculados sempre que o histórico muda. */
 class MotivationViewModel(app: Application) : AndroidViewModel(app) {
@@ -40,7 +41,10 @@ class MotivationViewModel(app: Application) : AndroidViewModel(app) {
 
     val snapshot: StateFlow<MotivationSnapshot?> = combine(dao.getWorkoutsFlow(), prefsVersion) { workouts, _ ->
         val efforts = EffortStore.ensure(app, dao, workouts)
-        Motivation.compute(workouts, efforts, prefs.weeklyGoalMeters, prefs.monthlyChallengeMeters)
+        Motivation.compute(workouts, efforts, prefs.weeklyGoalMeters, prefs.monthlyChallengeMeters).also {
+            runCatching { de.tadris.fitness.widget.StrideWidget.updateAll(app) }
+            viewModelScope.launch(Dispatchers.IO) { runCatching { de.tadris.fitness.health.HealthSync.syncIfEnabled(app) } }
+        }
     }
         .flowOn(Dispatchers.IO)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)

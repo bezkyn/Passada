@@ -74,6 +74,8 @@ fun RecordingMapView(
     primaryColor: Int,
     controller: RecordingMapController = remember { RecordingMapController() },
     modifier: Modifier = Modifier,
+    /** Rota favorita seguida: desenhada em lima, por baixo do percurso atual. */
+    guideRoute: List<LatLong> = emptyList(),
 ) {
     val activity = LocalActivity.current ?: return
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -85,6 +87,8 @@ fun RecordingMapView(
     val layerHolder = remember { object {
         var polyline: Polyline? = null
         var locationCircle: FixedPixelCircle? = null
+        var guide: Polyline? = null
+        var guidePoints: List<LatLong>? = null
     }}
 
     DisposableEffect(lifecycleOwner) {
@@ -126,6 +130,23 @@ fun RecordingMapView(
         },
         update = { mapView ->
             val layers = mapView.layerManager.layers
+
+            // Rota favorita (só muda quando a lista muda)
+            if (layerHolder.guidePoints !== guideRoute) {
+                layerHolder.guide?.let { layers.remove(it) }
+                layerHolder.guide = null
+                layerHolder.guidePoints = guideRoute
+                if (guideRoute.size > 1) {
+                    val gp = AndroidGraphicFactory.INSTANCE.createPaint()
+                    gp.color = 0xB3C6F432.toInt()
+                    gp.strokeWidth = 26f
+                    gp.setStyle(Style.STROKE)
+                    val guide = Polyline(gp, AndroidGraphicFactory.INSTANCE)
+                    guide.setPoints(guideRoute)
+                    mapView.addLayer(guide)
+                    layerHolder.guide = guide
+                }
+            }
 
             // Remove old route polyline
             layerHolder.polyline?.let { layers.remove(it) }

@@ -90,6 +90,7 @@ fun DashboardScreen(
     onHistory: () -> Unit = {},
     onReminders: () -> Unit = {},
     onAchievements: () -> Unit = {},
+    onShoes: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val stepSensorSupported = remember(context) {
@@ -114,6 +115,8 @@ fun DashboardScreen(
     val stepTrackingPromptDismissed by vm.stepTrackingPromptDismissed.collectAsStateWithLifecycle()
     val motivationVm: de.tadris.fitness.motivation.MotivationViewModel = viewModel()
     val motivation by motivationVm.snapshot.collectAsStateWithLifecycle()
+    val shoesVm: de.tadris.fitness.gear.ShoesViewModel = viewModel()
+    val shoeStats by shoesVm.stats.collectAsStateWithLifecycle()
     var editGoal by rememberSaveable { mutableStateOf(false) }
     var editChallenge by rememberSaveable { mutableStateOf(false) }
 
@@ -264,6 +267,9 @@ fun DashboardScreen(
                         weeklyGoal = motivation?.weeklyGoal ?: userPreferences.weeklyGoalMeters,
                         onClick = { editGoal = true },
                     )
+                }
+                shoeStats.filter { it.nearLimit }.forEach { s ->
+                    item(key = "shoe-${s.shoe.id}") { de.tadris.fitness.ui.gear.ShoeCard(s, onClick = onShoes) }
                 }
                 motivation?.let { m ->
                     item { de.tadris.fitness.ui.motivation.StreakCard(m.streak) }

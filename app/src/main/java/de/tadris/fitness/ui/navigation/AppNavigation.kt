@@ -160,6 +160,18 @@ sealed interface Route {
     data object Achievements : Route
 
     @Serializable
+    data object Shoes : Route
+
+    @Serializable
+    data object Guided : Route
+
+    @Serializable
+    data object FavoriteRoutes : Route
+
+    @Serializable
+    data object HealthConnect : Route
+
+    @Serializable
     data object YearReview : Route
 
     @Serializable
@@ -229,6 +241,7 @@ fun AppNavigation(
                 onHistory = { openTab(de.tadris.fitness.ui.dashboard.PassadaTab.HISTORY) },
                 onReminders = { navController.navigate(Route.Reminders) },
                 onAchievements = { navController.navigate(Route.Achievements) },
+                onShoes = { navController.navigate(Route.Shoes) },
             )
         }
         composable<Route.Onboarding> { entry ->
@@ -256,6 +269,24 @@ fun AppNavigation(
                     navController.popBackStack()
                 },
             )
+        }
+        composable<Route.Guided> {
+            de.tadris.fitness.ui.guided.GuidedWorkoutsScreen(
+                onBack = { navController.popBackStack() },
+                onManage = { navController.navigate(Route.ManageIntervalSets) },
+            )
+        }
+        composable<Route.FavoriteRoutes> {
+            de.tadris.fitness.ui.routes.FavoriteRoutesScreen(
+                onBack = { navController.popBackStack() },
+                onOpenWorkout = { id -> navController.navigate(Route.ShowWorkout(id)) },
+            )
+        }
+        composable<Route.HealthConnect> {
+            de.tadris.fitness.ui.health.HealthConnectScreen(onBack = { navController.popBackStack() })
+        }
+        composable<Route.Shoes> {
+            de.tadris.fitness.ui.gear.ShoesScreen(onBack = { navController.popBackStack() })
         }
         composable<Route.Achievements> {
             de.tadris.fitness.ui.motivation.AchievementsScreen(
@@ -350,6 +381,10 @@ fun AppNavigation(
                 onYearReview = { navController.navigate(Route.YearReview) },
                 onReminders = { navController.navigate(Route.Reminders) },
                 onSetup = { navController.navigate(Route.Onboarding) },
+                onShoes = { navController.navigate(Route.Shoes) },
+                onGuided = { navController.navigate(Route.Guided) },
+                onRoutes = { navController.navigate(Route.FavoriteRoutes) },
+                onHealth = { navController.navigate(Route.HealthConnect) },
             )
         }
         composable<Route.ProfileSettings> {
