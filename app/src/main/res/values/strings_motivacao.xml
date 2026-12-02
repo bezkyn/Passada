@@ -135,4 +135,11 @@
     <string name="share_tag_amanhecer">New day, new pace</string>
     <string name="share_layout_bottom">Stats at the bottom</string>
     <string name="share_layout_center">Stats in the center</string>
+    <string name="share_m_distance">Distance</string>
+    <string name="share_m_duration">Duration</string>
+    <string name="share_m_pace">Pace</string>
+    <string name="share_m_kcal">Calories</string>
+    <string name="share_m_steps">Steps</string>
+    <string name="share_m_steps_estimated">Steps (est.)</string>
+    <string name="share_m_ascent">Climb</string>
 </resources>

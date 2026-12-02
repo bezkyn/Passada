@@ -166,7 +166,7 @@ class ShareWorkoutViewModel(
                             workout = workout,
                             data = data,
                             workoutType = workoutType,
-                            slots = buildSlots(workout),
+                            slots = buildShareMetrics(workout, data),
                             availableInfo = informationManager.getAvailableInformationFor(workout),
                         )
                     )
@@ -177,6 +177,36 @@ class ShareWorkoutViewModel(
         }
     }
 
+    /**
+     * As 6 métricas da imagem, as mesmas do detalhe: distância, duração, ritmo, calorias,
+     * passos (contados pelo pedômetro ou estimados) e subida. As que não se aplicam ficam de fora.
+     */
+    private fun buildShareMetrics(workout: Workout, data: WorkoutData): List<ShareMetricSlot> {
+        val app = getApplication<Application>()
+        val instance = Instance.getInstance(app)
+        val units = instance.distanceUnitUtils
+        val out = mutableListOf<ShareMetricSlot>()
+        val hasDistance = workout.distance > 0
+        if (hasDistance) out += ShareMetricSlot(app.getString(de.tadris.fitness.R.string.share_m_distance), units.getDistance(workout.distance.toInt()))
+        else if (workout.repetitions > 0) out += ShareMetricSlot(app.getString(de.tadris.fitness.R.string.workoutRepetitions), workout.repetitions.toString())
+        out += ShareMetricSlot(app.getString(de.tadris.fitness.R.string.share_m_duration), units.getHourMinuteSecondTime(workout.activeDuration))
+        if (hasDistance) out += ShareMetricSlot(app.getString(de.tadris.fitness.R.string.share_m_pace), units.getPace(workout.averagePaceActive))
+        out += ShareMetricSlot(app.getString(de.tadris.fitness.R.string.share_m_kcal), instance.energyUnitUtils.getEnergy(workout.energy))
+        val counted = runCatching { instance.db.stepDao().getStepsBetween(workout.start, workout.end) }.getOrDefault(0)
+        val stepLen = instance.userPreferences.measurements.stepLength.toDouble()
+        val steps = if (counted > 0) counted else if (hasDistance && stepLen > 0.2) (workout.distance / stepLen).toInt() else 0
+        if (steps > 0) {
+            val label = app.getString(if (counted > 0) de.tadris.fitness.R.string.share_m_steps else de.tadris.fitness.R.string.share_m_steps_estimated)
+            out += ShareMetricSlot(label, java.text.NumberFormat.getIntegerInstance().format(steps))
+        }
+        if (data.samples.size >= 2) {
+            val ascent = runCatching { de.tadris.fitness.data.CalculatedValues(data).ascent }.getOrDefault(0.0)
+            if (!ascent.isNaN() && ascent >= 1) out += ShareMetricSlot(app.getString(de.tadris.fitness.R.string.share_m_ascent), units.getElevation(Math.round(ascent).toInt()))
+        }
+        return out
+    }
+
+    @Suppress("unused")
     private fun buildSlots(workout: Workout): List<ShareMetricSlot> {
         val prefs = Instance.getInstance(getApplication())
             .userPreferences.sharingScreenInformationPreferences
@@ -199,7 +229,7 @@ class ShareWorkoutViewModel(
         Instance.getInstance(getApplication()).userPreferences.sharingScreenInformationPreferences
             .setIdOfDisplayedInformation(WorkoutCapability.GPS.id, slot, informationTypeId)
         _uiState.value = current.copy(
-            form = current.form.copy(slots = buildSlots(current.form.workout))
+            form = current.form.copy(slots = buildShareMetrics(current.form.workout, current.form.data))
         )
     }
 

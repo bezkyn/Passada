@@ -135,4 +135,11 @@
     <string name="share_tag_amanhecer">Novo dia, novo ritmo</string>
     <string name="share_layout_bottom">Dados embaixo</string>
     <string name="share_layout_center">Dados no centro</string>
+    <string name="share_m_distance">Distância</string>
+    <string name="share_m_duration">Duração</string>
+    <string name="share_m_pace">Ritmo</string>
+    <string name="share_m_kcal">Calorias</string>
+    <string name="share_m_steps">Passos</string>
+    <string name="share_m_steps_estimated">Passos (est.)</string>
+    <string name="share_m_ascent">Subida</string>
 </resources>

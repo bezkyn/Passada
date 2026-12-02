@@ -145,7 +145,6 @@ private fun ShareWorkoutContent(
     val form = state.form
 
     var cardBoundsInWindow by remember { mutableStateOf<android.graphics.Rect?>(null) }
-    var editingSlot by remember { mutableStateOf<Int?>(null) }
     val background by vm.background.collectAsState()
     val design by vm.design.collectAsState()
     val layout by vm.layout.collectAsState()
@@ -311,10 +310,17 @@ private fun ShareWorkoutContent(
                 Column(
                     modifier = Modifier.align(Alignment.Center).fillMaxWidth().padding(horizontal = 24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    form.slots.forEachIndexed { index, slot ->
-                        CenteredMetric(slot, dark = coral, onClick = { editingSlot = index })
+                    // as 3 principais grandes; as outras numa linha menor embaixo
+                    form.slots.take(3).forEach { slot -> CenteredMetric(slot, dark = coral) }
+                    val rest = form.slots.drop(3)
+                    if (rest.isNotEmpty()) {
+                        Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                            rest.forEach { slot ->
+                                MetricSlotItem(slot, dark = coral, centered = true, modifier = Modifier.weight(1f))
+                            }
+                        }
                     }
                     if (hasRoute && effective != ShareBackground.MAP) {
                         RouteDrawing(
@@ -333,13 +339,13 @@ private fun ShareWorkoutContent(
                         .background(Brush.verticalGradient(listOf(Color.Transparent, if (coral) Color.Transparent else gradientDark)))
                         .padding(horizontal = 5.dp, vertical = 8.dp),
                 ) {
-                    Row(modifier = Modifier.fillMaxWidth()) {
-                        form.slots.forEachIndexed { index, slot ->
-                            MetricSlotItem(
-                                slot = slot,
-                                onClick = { editingSlot = index },
-                                modifier = Modifier.weight(1f),
-                            )
+                    // grade de 3 colunas: distância, duração, ritmo / calorias, passos, subida
+                    form.slots.chunked(3).forEach { row ->
+                        Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+                            row.forEach { slot ->
+                                MetricSlotItem(slot = slot, dark = coral, modifier = Modifier.weight(1f))
+                            }
+                            repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
                         }
                     }
                 }
@@ -355,17 +361,6 @@ private fun ShareWorkoutContent(
         }
     }
 
-    val slot = editingSlot
-    if (slot != null) {
-        MetricPickerDialog(
-            availableInfo = form.availableInfo,
-            onDismiss = { editingSlot = null },
-            onSelect = { info ->
-                vm.selectMetric(slot, info.id)
-                editingSlot = null
-            },
-        )
-    }
 }
 
 /** Frase de incentivo de cada fundo desenhado. */
@@ -393,12 +388,12 @@ private fun designName(d: ShareDesign): Int = when (d) {
 
 /** Número grande no meio da imagem: rótulo pequeno em cima, valor em Barlow Condensed. */
 @Composable
-private fun CenteredMetric(slot: ShareMetricSlot, dark: Boolean, onClick: () -> Unit) {
+private fun CenteredMetric(slot: ShareMetricSlot, dark: Boolean) {
     if (slot.label.isEmpty()) return
     val color = if (dark) Brand.Ink else Color.White
     val shadow = if (dark) null else Shadow(color = Color.Black.copy(alpha = 0.45f), blurRadius = 12f)
     Column(
-        modifier = Modifier.clickable(onClick = onClick).padding(4.dp),
+        modifier = Modifier.padding(2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -406,11 +401,11 @@ private fun CenteredMetric(slot: ShareMetricSlot, dark: Boolean, onClick: () -> 
             style = PassadaType.label.copy(fontSize = 13.sp, shadow = shadow),
             color = color.copy(alpha = 0.85f),
         )
-        Text(
-            slot.value,
-            style = PassadaType.numberXL.copy(fontSize = 56.sp, lineHeight = 58.sp, shadow = shadow),
+        de.tadris.fitness.ui.components.MetricNumber(
+            value = slot.value,
+            style = PassadaType.numberXL.copy(fontSize = 52.sp, lineHeight = 54.sp, shadow = shadow),
             color = color,
-            maxLines = 1,
+            unitColor = color.copy(alpha = 0.8f),
         )
     }
 }
@@ -515,34 +510,31 @@ private fun LayoutOption(label: String, selected: Boolean, modifier: Modifier, o
     )
 }
 
+/** Métrica compacta: rótulo pequeno e valor em Barlow Condensed (unidade menor). */
 @Composable
 private fun MetricSlotItem(
     slot: ShareMetricSlot,
-    onClick: () -> Unit,
+    dark: Boolean,
     modifier: Modifier = Modifier,
+    centered: Boolean = false,
 ) {
+    val color = if (dark) Brand.Ink else Color.White
+    val shadow = if (dark) null else Shadow(color = Color.Black.copy(alpha = 0.5f), blurRadius = 8f)
     Column(
-        modifier = modifier
-            .clickable(onClick = onClick)
-            .padding(2.dp),
+        modifier = modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+        horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
     ) {
         Text(
-            text = slot.label,
-            style = TextStyle(
-                color = Color.White,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                shadow = Shadow(blurRadius = 7f),
-            ),
+            text = slot.label.uppercase(),
+            style = PassadaType.label.copy(shadow = shadow),
+            color = color.copy(alpha = 0.85f),
+            maxLines = 1,
         )
-        Text(
-            text = slot.value,
-            style = TextStyle(
-                color = Color.White,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                shadow = Shadow(blurRadius = 8f),
-            ),
+        de.tadris.fitness.ui.components.MetricNumber(
+            value = slot.value,
+            style = PassadaType.numberL.copy(shadow = shadow),
+            color = color,
+            unitColor = color.copy(alpha = 0.8f),
         )
     }
 }
