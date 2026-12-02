@@ -249,7 +249,7 @@ class UserPreferences(private val context: Context) : PreferenceProvider {
     }
 
     val measurements: UserMeasurements
-        get() = UserMeasurements(userWeight, stepLength)
+        get() = UserMeasurements(userWeight, stepLength, age, heightCm.takeIf { it > 0 }, biologicalSex)
 
     companion object {
         private const val FIRST_DAY_OF_WEEK_VARIABLE = "firstDayOfWeek"

@@ -62,7 +62,9 @@ class CalorieCalculator(val provider: List<METProvider>) {
     ): Double {
         val weight = measurements.weight.toDouble()
         val mins = (duration / 1000).toDouble() / 60
-        return (mins * (getMET(measurements, workoutTypeId, speed) * 3.5 * weight) / 200) + ascent
+        // MET corrigido pelo metabolismo de repouso (idade, sexo e altura), quando informados
+        val met = getMET(measurements, workoutTypeId, speed) * measurements.metCorrection
+        return (mins * (met * 3.5 * weight) / 200) + ascent
     }
 
     private fun getMET(

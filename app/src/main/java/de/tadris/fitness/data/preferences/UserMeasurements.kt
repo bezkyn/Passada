@@ -29,7 +29,31 @@ import de.tadris.fitness.Instance
 data class UserMeasurements(
     val weight: Int,
     val stepLength: Float,
+    /** Idade em anos (null = não informada). */
+    val age: Int? = null,
+    /** Altura em cm (null = não informada). */
+    val heightCm: Int? = null,
+    /** "f", "m" ou "" (não informado). */
+    val sex: String = "",
 ) {
+
+    /**
+     * Fator que corrige o MET padrão (3,5 ml/kg/min de repouso) pelo metabolismo de repouso
+     * desta pessoa (Mifflin-St Jeor), quando idade e altura são conhecidas. Sem esses dados, 1.
+     */
+    val metCorrection: Double
+        get() {
+            val a = age ?: return 1.0
+            val h = heightCm ?: return 1.0
+            if (weight <= 0 || a !in 10..100 || h !in 100..250) return 1.0
+            val sexTerm = when (sex) { "m" -> 5.0; "f" -> -161.0; else -> -78.0 }
+            val rmrKcalPerDay = 10.0 * weight + 6.25 * h - 5.0 * a + sexTerm
+            // kcal/dia -> ml de O2 por kg por minuto (1 L de O2 ≈ 5 kcal)
+            val rmrMlKgMin = rmrKcalPerDay / 1440.0 / 5.0 * 1000.0 / weight
+            if (rmrMlKgMin <= 0) return 1.0
+            return (3.5 / rmrMlKgMin).coerceIn(0.7, 1.3)
+        }
+
 
     companion object {
 
