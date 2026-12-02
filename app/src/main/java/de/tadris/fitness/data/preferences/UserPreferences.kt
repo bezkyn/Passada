@@ -162,6 +162,37 @@ class UserPreferences(private val context: Context) : PreferenceProvider {
 
     var dailyStepGoal by IntSharedPreference("dailyStepGoal", 10_000)
 
+    // Stride: primeiro acesso e perfil
+    var onboardingDone by BooleanSharedPreference("strideOnboardingDone", false)
+
+    var profileName by StringSharedPreference("strideProfileName", "")
+
+    /** Data de nascimento em "yyyy-MM-dd" (vazio = não informada). */
+    var birthDate by StringSharedPreference("strideBirthDate", "")
+
+    /** Altura em centímetros (0 = não informada). */
+    var heightCm by IntSharedPreference("strideHeightCm", 0)
+
+    /** "f", "m" ou "" (prefiro não dizer). */
+    var biologicalSex by StringSharedPreference("strideBiologicalSex", "")
+
+    /** Tipo de atividade principal (id do WorkoutType), vazio = não escolhido. */
+    var mainActivityTypeId by StringSharedPreference("strideMainActivity", "")
+
+    /** Treinos por semana hoje: 0 começando, 1 = 1–2, 2 = 3–4, 3 = 5+ (-1 = não informado). */
+    var weeklyFrequency by IntSharedPreference("strideWeeklyFrequency", -1)
+
+    fun setWeight(kilograms: Int) {
+        preferences.edit().putInt("weight", kilograms).apply()
+    }
+
+    /** Idade em anos pela data de nascimento, ou null. */
+    val age: Int?
+        get() = runCatching {
+            val birth = java.time.LocalDate.parse(birthDate)
+            java.time.Period.between(birth, java.time.LocalDate.now()).years
+        }.getOrNull()
+
     // Passada: incentivos (tudo calculado no aparelho)
     /** Meta de distância da semana, em metros (0 = sem meta). */
     var weeklyGoalMeters by IntSharedPreference("passadaWeeklyGoalMeters", 20_000)

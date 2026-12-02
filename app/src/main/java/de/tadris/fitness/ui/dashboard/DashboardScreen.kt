@@ -98,7 +98,12 @@ fun DashboardScreen(
     }
     val vm: DashboardViewModel = viewModel()
     val workouts by vm.workouts.collectAsStateWithLifecycle()
-    val lastWorkoutType = remember(workouts) { workouts.firstOrNull()?.getWorkoutType(context) }
+    val lastWorkoutType = remember(workouts) {
+        workouts.firstOrNull()?.getWorkoutType(context)
+            ?: Instance.getInstance(context).userPreferences.mainActivityTypeId.takeIf { it.isNotEmpty() }?.let {
+                runCatching { de.tadris.fitness.data.WorkoutTypeManager.getInstance().getWorkoutTypeById(context, it) }.getOrNull()
+            }
+    }
 
     val todaySteps by vm.todaySteps.collectAsStateWithLifecycle()
     val stepGoal by vm.stepGoal.collectAsStateWithLifecycle()

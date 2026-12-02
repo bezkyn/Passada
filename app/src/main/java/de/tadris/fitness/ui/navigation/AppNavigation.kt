@@ -149,6 +149,9 @@ sealed interface Route {
     data object Appearance : Route
 
     @Serializable
+    data object Onboarding : Route
+
+    @Serializable
     data object Achievements : Route
 
     @Serializable
@@ -194,7 +197,7 @@ fun AppNavigation(
 
     NavHost(
         navController = navController,
-        startDestination = Route.Dashboard,
+        startDestination = if (Instance.getInstance(context).userPreferences.onboardingDone) Route.Dashboard else Route.Onboarding,
         enterTransition = { slideInHorizontally { it } },
         exitTransition = { slideOutHorizontally { -it } },
         popEnterTransition = { slideInHorizontally { -it } },
@@ -221,6 +224,23 @@ fun AppNavigation(
                 onHistory = { openTab(de.tadris.fitness.ui.dashboard.PassadaTab.HISTORY) },
                 onReminders = { navController.navigate(Route.Reminders) },
                 onAchievements = { navController.navigate(Route.Achievements) },
+            )
+        }
+        composable<Route.Onboarding> {
+            de.tadris.fitness.ui.onboarding.OnboardingScreen(
+                onFinish = { record, typeId ->
+                    navController.navigate(Route.Dashboard) { popUpTo(navController.graph.id) { inclusive = true } }
+                    if (record) {
+                        val type = typeId.takeIf { it.isNotEmpty() }?.let {
+                            runCatching { de.tadris.fitness.data.WorkoutTypeManager.getInstance().getWorkoutTypeById(context, it) }.getOrNull()
+                        }
+                        if (type != null) onRecordLast(type) else onRecord()
+                    }
+                },
+                onRestoreBackup = {
+                    navController.navigate(Route.Dashboard) { popUpTo(navController.graph.id) { inclusive = true } }
+                    navController.navigate(Route.BackupSettings)
+                },
             )
         }
         composable<Route.Achievements> {
@@ -315,6 +335,7 @@ fun AppNavigation(
                 onAchievements = { navController.navigate(Route.Achievements) },
                 onYearReview = { navController.navigate(Route.YearReview) },
                 onReminders = { navController.navigate(Route.Reminders) },
+                onSetup = { navController.navigate(Route.Onboarding) },
             )
         }
         composable<Route.ProfileSettings> {
@@ -434,4 +455,6 @@ fun AppNavigation(
 /** Último tipo de atividade gravado (para pré-selecionar na folha Nova atividade). */
 private fun mutableLastType(context: android.content.Context): WorkoutType? = runCatching {
     Instance.getInstance(context).db.workoutDao().getLastWorkout()?.getWorkoutType(context)
+        ?: Instance.getInstance(context).userPreferences.mainActivityTypeId.takeIf { it.isNotEmpty() }
+            ?.let { de.tadris.fitness.data.WorkoutTypeManager.getInstance().getWorkoutTypeById(context, it) }
 }.getOrNull()

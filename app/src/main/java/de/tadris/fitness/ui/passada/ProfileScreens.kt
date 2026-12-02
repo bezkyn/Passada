@@ -135,6 +135,7 @@ fun PassadaProfileScreen(
     onAchievements: () -> Unit = {},
     onYearReview: () -> Unit = {},
     onReminders: () -> Unit = {},
+    onSetup: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val pc = PassadaTheme.colors
@@ -156,11 +157,9 @@ fun PassadaProfileScreen(
         ) {
             PassadaCard(Modifier.fillMaxWidth(), onClick = onProfile, contentPadding = 14.dp) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Box(Modifier.size(48.dp).clip(SkewShape(8f, 14.dp)).background(Brand.Coral), contentAlignment = Alignment.Center) {
-                        Icon(painterResource(R.drawable.ph_user_bold), null, tint = Color.White, modifier = Modifier.size(24.dp))
-                    }
+                    de.tadris.fitness.ui.onboarding.ProfileAvatar(48.dp, RoundedCornerShape(14.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.your_profile), style = MaterialTheme.typography.titleMedium, color = pc.ink)
+                        Text(prefs.profileName.ifBlank { stringResource(R.string.your_profile) }, style = MaterialTheme.typography.titleMedium, color = pc.ink)
                         Text(stringResource(R.string.profile_summary, m.weight, (m.stepLength * 100).toInt(), unitName.lowercase()), style = MaterialTheme.typography.bodySmall, color = pc.muted, maxLines = 1)
                     }
                     Icon(painterResource(R.drawable.ph_caret_right), null, tint = pc.faint, modifier = Modifier.size(16.dp))
@@ -169,7 +168,8 @@ fun PassadaProfileScreen(
             SettingsGroupP(stringResource(R.string.group_motivation)) {
                 SettingsRowP(R.drawable.ph_trophy_duo, pc.energy, stringResource(R.string.achievements), onClick = onAchievements)
                 SettingsRowP(R.drawable.ph_medal_duo, pc.coralText, stringResource(R.string.year_review), onClick = onYearReview)
-                SettingsRowP(R.drawable.ph_bell_ringing_duo, pc.time, stringResource(R.string.reminders), last = true, onClick = onReminders)
+                SettingsRowP(R.drawable.ph_bell_ringing_duo, pc.time, stringResource(R.string.reminders), onClick = onReminders)
+                SettingsRowP(R.drawable.ph_user_bold, pc.coralText, stringResource(R.string.onb_redo), last = true, onClick = onSetup)
             }
             SettingsGroupP(stringResource(R.string.group_recording_map)) {
                 SettingsRowP(R.drawable.ph_record_duo, pc.coralText, stringResource(R.string.preferencesRecordingTitle), onClick = onRecording)
