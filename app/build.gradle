@@ -65,12 +65,15 @@ android {
     buildTypes {
         release {
             if (keystoreFile) signingConfig signingConfigs.release
+            // Atualização pelo GitHub só nos APKs assinados pelo workflow de release
+            buildConfigField "boolean", "GITHUB_UPDATER", keystoreFile ? "true" : "false"
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
             applicationIdSuffix = ".debug"
+            buildConfigField "boolean", "GITHUB_UPDATER", "false"
         }
     }
     buildFeatures {

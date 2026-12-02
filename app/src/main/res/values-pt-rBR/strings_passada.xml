@@ -110,4 +110,20 @@
     <string name="about_third_party">Fontes Barlow e Barlow Condensed (SIL OFL 1.1) · Ícones Phosphor (MIT) · Ícones adaptados do Font Awesome Free, da Fonticons, Inc. (CC BY 4.0), com rastros de velocidade nos de movimento</string>
     <string name="about_original_code">Código original</string>
     <string name="glass_theme">Vidro</string>
+    <string name="update_channel">Atualizações do app</string>
+    <string name="update_section">Atualizações</string>
+    <string name="update_auto">Atualizar automaticamente</string>
+    <string name="update_auto_hint">Procura no GitHub duas vezes por dia. No Wi-Fi baixa e instala; nos dados móveis só avisa.</string>
+    <string name="update_check">Buscar atualização</string>
+    <string name="update_checking">Verificando…</string>
+    <string name="update_latest">Você está na versão mais recente</string>
+    <string name="update_available_title">Stride %1$s disponível</string>
+    <string name="update_available_metered">Conecte-se ao Wi-Fi para baixar, ou toque para atualizar agora</string>
+    <string name="update_install">Baixar e instalar a %1$s</string>
+    <string name="update_downloading">Baixando… %1$d%%</string>
+    <string name="update_needs_permission">Permita que o Stride instale atualizações</string>
+    <string name="update_failed">Não foi possível atualizar. Tente de novo pelo Sobre.</string>
+    <string name="update_ready_title">Atualização pronta</string>
+    <string name="update_ready_text">Toque para instalar a nova versão do Stride</string>
+    <string name="update_error">Não foi possível verificar agora</string>
 </resources>
