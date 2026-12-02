@@ -123,16 +123,12 @@
     <string name="share_design_velocidade">Speed</string>
     <string name="share_design_tres">Strides</string>
     <string name="share_design_coral">Coral</string>
-    <string name="share_design_grade">Grid</string>
-    <string name="share_design_amanhecer">Sunrise</string>
     <string name="share_tag_pulso">Every stride counts</string>
     <string name="share_tag_pista">One more in the bag</string>
     <string name="share_tag_topografia">Every climb was worth it</string>
     <string name="share_tag_velocidade">Right on pace</string>
     <string name="share_tag_tres">The last one is the record</string>
     <string name="share_tag_coral">Done for today</string>
-    <string name="share_tag_grade">One step at a time</string>
-    <string name="share_tag_amanhecer">New day, new pace</string>
     <string name="share_layout_bottom">Stats at the bottom</string>
     <string name="share_layout_center">Stats in the center</string>
     <string name="share_m_distance">Distance</string>

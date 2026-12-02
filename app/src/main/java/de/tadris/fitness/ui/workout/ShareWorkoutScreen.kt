@@ -433,8 +433,6 @@ private fun designTagline(d: ShareDesign): Int = when (d) {
     ShareDesign.VELOCIDADE -> R.string.share_tag_velocidade
     ShareDesign.TRES_PASSADAS -> R.string.share_tag_tres
     ShareDesign.CORAL -> R.string.share_tag_coral
-    ShareDesign.GRADE -> R.string.share_tag_grade
-    ShareDesign.AMANHECER -> R.string.share_tag_amanhecer
 }
 
 private fun designName(d: ShareDesign): Int = when (d) {
@@ -444,8 +442,6 @@ private fun designName(d: ShareDesign): Int = when (d) {
     ShareDesign.VELOCIDADE -> R.string.share_design_velocidade
     ShareDesign.TRES_PASSADAS -> R.string.share_design_tres
     ShareDesign.CORAL -> R.string.share_design_coral
-    ShareDesign.GRADE -> R.string.share_design_grade
-    ShareDesign.AMANHECER -> R.string.share_design_amanhecer
 }
 
 /** Número grande no meio da imagem: rótulo pequeno em cima, valor em Barlow Condensed. */

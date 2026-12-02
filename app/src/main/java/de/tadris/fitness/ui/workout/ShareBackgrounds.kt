@@ -48,12 +48,11 @@ import kotlin.math.tan
 import kotlin.random.Random
 
 /** Os fundos desenhados (sem imagem): a ordem é a da barra de escolha. */
-enum class ShareDesign { PULSO, PISTA, TOPOGRAFIA, VELOCIDADE, TRES_PASSADAS, CORAL, GRADE, AMANHECER }
+enum class ShareDesign { PULSO, PISTA, TOPOGRAFIA, VELOCIDADE, TRES_PASSADAS, CORAL }
 
 private val Line = Color(0xFF2C323C)
 private val S2 = Color(0xFF232831)
 private val Steel = Brand.Steel
-private val Dusk = Color(0xFF2A1618)
 
 /** Fundo coral pede o percurso em branco com contorno escuro; os demais, coral com contorno branco. */
 val ShareDesign.isLight get() = this == ShareDesign.CORAL
@@ -73,8 +72,6 @@ fun ShareDesignBackground(design: ShareDesign, modifier: Modifier = Modifier) {
                 ShareDesign.TOPOGRAFIA -> topografia()
                 ShareDesign.VELOCIDADE -> velocidade()
                 ShareDesign.TRES_PASSADAS -> tresPassadas()
-                ShareDesign.GRADE -> grade()
-                ShareDesign.AMANHECER -> amanhecer()
                 ShareDesign.CORAL -> Unit
             }
         }
@@ -182,46 +179,6 @@ private fun DrawScope.tresPassadas() {
     bar(24f, 82f, 40f, 82f, 49f, 50f, 33f, 50f, color = Steel)
     bar(46f, 82f, 62f, 82f, 76f, 34f, 60f, 34f, color = Steel)
     bar(68f, 82f, 84f, 82f, 102f, 20f, 86f, 20f, color = Brand.Lime, alpha = 0.18f)
-}
-
-private fun DrawScope.grade() {
-    drawRect(Brand.Ink)
-    drawRect(
-        Brush.radialGradient(
-            listOf(Brand.Coral.copy(alpha = 0.35f), Brand.Coral.copy(alpha = 0f)),
-            center = Offset(size.width / 2, size.height * 0.45f),
-            radius = maxOf(size.width, size.height) * 0.55f,
-        )
-    )
-    val step = 15 * sx
-    val r = 1.1f * sx
-    var x = 0f
-    while (x <= size.width) {
-        var y = 0f
-        while (y <= size.height) {
-            drawCircle(Line, radius = r, center = Offset(x, y))
-            y += step
-        }
-        x += step
-    }
-}
-
-private fun DrawScope.amanhecer() {
-    drawRect(Brush.verticalGradient(0f to Brand.Ink, 0.55f to Dusk, 1f to Color(0xFF8A2A22)))
-    val horizon = 372 * sy
-    val r = 92 * sx
-    drawCircle(
-        Brush.verticalGradient(listOf(Brand.Lime, Brand.Coral), startY = horizon - r, endY = horizon + r),
-        radius = r, center = Offset(size.width / 2, horizon), alpha = 0.9f,
-    )
-    var i = 0
-    var y = 330 * sy
-    while (y < 470 * sy) {
-        drawRect(Dusk, topLeft = Offset(0f, y), size = Size(size.width, (3 + i) * sy))
-        y += 14 * sy; i++
-    }
-    drawRect(Brand.Ink.copy(alpha = 0.55f), topLeft = Offset(0f, horizon), size = Size(size.width, size.height - horizon))
-    drawLine(Brand.Lime, Offset(0f, horizon), Offset(size.width, horizon), strokeWidth = 2 * sy)
 }
 
 /** Fundo coral com o lema vazado em letras grandes e o filete lima. */
