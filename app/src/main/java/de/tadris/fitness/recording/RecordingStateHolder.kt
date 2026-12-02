@@ -19,6 +19,7 @@
 
 package de.tadris.fitness.recording
 
+import android.os.SystemClock
 import android.content.Context
 import android.util.Log
 import de.tadris.fitness.Instance
@@ -49,13 +50,18 @@ class RecordingStateHolder {
             }
 
             lastStateChange = System.currentTimeMillis()
+            lastStateChangeElapsed = SystemClock.elapsedRealtime()
         }
 
     private var activeDuration = 0L
     private var pauseDuration = 0L
+    /** Hora (relógio de parede) da última mudança: usada só para datar as pausas. */
     var lastStateChange = 0L
         private set
-    private val timeSinceLastStateChange get() = System.currentTimeMillis() - lastStateChange
+    /** Mesmo instante no relógio monotônico: as durações não pulam se a hora do aparelho mudar (auditoria TIME-01). */
+    private var lastStateChangeElapsed = 0L
+    private val timeSinceLastStateChange
+        get() = if (lastStateChangeElapsed == 0L) 0L else SystemClock.elapsedRealtime() - lastStateChangeElapsed
 
     val relativeTime get() = currentActiveDuration
     val currentActiveDuration
@@ -112,10 +118,14 @@ class RecordingStateHolder {
                 // No samples recorded yet: estimate from wall clock and recorded pauses
             ?: (System.currentTimeMillis() - workout.start - pauseDuration).coerceAtLeast(0)
         lastStateChange = System.currentTimeMillis()
+        lastStateChangeElapsed = SystemClock.elapsedRealtime()
     }
 
+    /** ID crescente e que não recomeça a cada boot (auditoria DATA-01). */
+    private fun newWorkoutId(): Long = System.currentTimeMillis() * 1000 + (0 until 1000).random()
+
     private fun createFreshWorkout(workoutType: WorkoutType) = Workout(
-        id = System.nanoTime(),
+        id = newWorkoutId(),
         uuid = UUID.randomUUID().toString(),
         start = -1,
         end = RUNNING_WORKOUT_END_TIME,

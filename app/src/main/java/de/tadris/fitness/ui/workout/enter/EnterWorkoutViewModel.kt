@@ -223,6 +223,7 @@ class EnterWorkoutViewModel(
 
                 if (existingWorkout != null) {
                     instance.db.workoutDao().updateWorkout(workout)
+                    de.tadris.fitness.health.HealthSync.onWorkoutChanged(getApplication(), workout.id)
                 } else {
                     instance.db.workoutDao().insertWorkout(workout)
                 }

@@ -232,6 +232,7 @@ fun AppNavigation(
                 onDeleteWorkout = { workout ->
                     Thread {
                         Instance.getInstance(context).db.workoutDao().deleteWorkout(workout)
+                        de.tadris.fitness.health.HealthSync.onWorkoutDeleted(context, workout)
                     }.start()
                 },
                 onRecord = onRecord,

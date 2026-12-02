@@ -70,15 +70,23 @@ private fun haversine(a: RouteSample, b: RouteSample): Double {
 }
 
 /** Parciais a cada [stepMeters], pelo tempo relativo (já desconta pausas). */
-fun computeSplits(samples: List<RouteSample>, stepMeters: Double = 1000.0): List<Split> {
+fun computeSplits(
+    samples: List<RouteSample>,
+    stepMeters: Double = 1000.0,
+    pauses: List<de.tadris.fitness.data.WorkoutPause> = emptyList(),
+): List<Split> {
     if (samples.size < 2) return emptyList()
+    val manual = pauses.filter { it.userInitiated }
     val out = mutableListOf<Split>()
     var dist = 0.0
     var startTime = samples.first().relativeTime
     var startElev = samples.first().elevationMSL
     var nextMark = stepMeters
     for (i in 1 until samples.size) {
-        dist += haversine(samples[i - 1], samples[i])
+        // A reta percorrida durante uma pausa manual não entra nas parciais (auditoria CALC-01)
+        if (manual.none { it.startDate >= samples[i - 1].timestamp && it.endDate <= samples[i].timestamp }) {
+            dist += haversine(samples[i - 1], samples[i])
+        }
         if (dist >= nextMark) {
             val minutes = (samples[i].relativeTime - startTime) / 60000.0
             out += Split(out.size + 1, minutes / (stepMeters / 1000.0), samples[i].elevationMSL - startElev, false)

@@ -90,6 +90,9 @@ object ShoeStore {
         runCatching { file(context).writeText(json.encodeToString(ShoeFile.serializer(), d)) }
     }
 
+    /** Relê do disco na próxima leitura (usado depois de restaurar um backup). */
+    fun invalidate() = synchronized(lock) { _state.value = null }
+
     fun flow(context: Context): StateFlow<Any?> {
         data(context)
         @Suppress("UNCHECKED_CAST")

@@ -80,7 +80,7 @@ class LegacyBackupReader(
         } else {
             decompressedInput = stream
         }
-        val xmlMapper = XmlMapper()
+        val xmlMapper = de.tadris.fitness.util.export.gpx.SafeXml.mapper()
         xmlMapper.configure(JsonParser.Feature.IGNORE_UNDEFINED, true)
         dataContainer = xmlMapper.readValue(
             decompressedInput,

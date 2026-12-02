@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Stride: o histórico de GPS não vai para o backup na nuvem do Google (auditoria SEC-03).
+  Para trocar de celular, use o backup do próprio app (Perfil > Backup) ou a transferência
+  direta entre aparelhos, que continua permitida (sem o login do OpenStreetMap).
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="osm_oauth.xml" />
+    </device-transfer>
+</data-extraction-rules>

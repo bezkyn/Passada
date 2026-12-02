@@ -62,6 +62,12 @@ object FavoriteRoutes {
         _version.value = System.currentTimeMillis()
     }
 
+    /** Relê do disco na próxima leitura (usado depois de restaurar um backup). */
+    fun invalidate() = synchronized(lock) {
+        cache = null
+        _version.value = System.currentTimeMillis()
+    }
+
     fun all(context: Context) = data(context).routes.sortedByDescending { it.addedAt }
 
     fun isFavorite(context: Context, workoutId: Long) = data(context).routes.any { it.workoutId == workoutId }

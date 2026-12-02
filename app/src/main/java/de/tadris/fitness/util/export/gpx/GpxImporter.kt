@@ -57,7 +57,7 @@ class GpxImporter : IWorkoutImporter {
 
     @Throws(IOException::class)
     private fun getGpx(input: InputStream?) {
-        val mapper = XmlMapper()
+        val mapper = SafeXml.mapper()
         mapper.configure(JsonParser.Feature.IGNORE_UNDEFINED, true)
         gpx = mapper.readValue(input, Gpx::class.java)
     }

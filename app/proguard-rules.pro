@@ -65,3 +65,9 @@
     kotlinx.serialization.KSerializer serializer(...);
 }
 -keep,includedescriptorclasses class de.tadris.fitness.**$$serializer { *; }
+
+# Release sem logs de depuração (auditoria SEC-07)
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+}

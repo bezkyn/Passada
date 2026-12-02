@@ -19,6 +19,7 @@
 
 package de.tadris.fitness.data
 
+import de.tadris.fitness.util.SportsMath
 import android.content.Context
 import de.tadris.fitness.Instance
 import de.tadris.fitness.data.calorie.CalorieCalculator
@@ -88,7 +89,7 @@ abstract class AbstractWorkoutSaver(
                 sample.speed != 0.0 -> sample.speed // speed value is already present
                 timeDiffMs == 0L -> 0.0
                 else -> {
-                    val distance = sample.toLatLong().sphericalDistance(lastSample.toLatLong())
+                    val distance = sample.toLatLong().vincentyDistance(lastSample.toLatLong())
                     distance / (timeDiffMs / 1000.0) // m/s
                 }
             }
@@ -110,16 +111,8 @@ abstract class AbstractWorkoutSaver(
         )
     }
 
-    protected fun getDistance(): Double {
-        if(routeSamples.isEmpty()) return 0.0
-        var last = routeSamples.first()
-        var distance = 0.0
-        for(current in routeSamples){
-            distance += last.toLatLong().sphericalDistance(current.toLatLong())
-            last = current
-        }
-        return distance
-    }
+    /** Mesma fórmula da gravação (Vincenty, sem trechos de pausa manual), auditoria CALC-07. */
+    protected fun getDistance(): Double = SportsMath.distance(routeSamples, pauses)
 
     protected fun insertWorkoutIntoDatabase(){
         Instance.getInstance(context).db.workoutDao().insertWorkoutData(getCurrentWorkoutData())

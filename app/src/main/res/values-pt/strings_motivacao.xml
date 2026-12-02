@@ -293,4 +293,10 @@
         <item quantity="one">%d semana seguida</item>
         <item quantity="other">%d semanas seguidas</item>
     </plurals>
+    <!-- Correções da auditoria (1.0.1) -->
+    <string name="tracker_gps_resume">Toque para retomar o GPS</string>
+    <string name="export_http_insecure">Sem HTTPS, as atividades e o token trafegam sem criptografia</string>
+    <string name="battery_hint">Para gravações longas não serem interrompidas, deixe o Stride sem otimização de bateria.</string>
+    <string name="battery_hint_dismiss">Agora não</string>
+    <string name="battery_hint_open">Ajustar</string>
 </resources>

@@ -18,6 +18,8 @@
  */
 package de.tadris.fitness.health
 
+import kotlin.concurrent.thread
+import kotlinx.coroutines.runBlocking
 import android.content.Context
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.permission.HealthPermission
@@ -46,6 +48,8 @@ private data class HealthState(
     val syncedWorkouts: Set<Long> = emptySet(),
     /** Início da última janela de passos já enviada. */
     val lastStepWindow: Long = 0,
+    /** UUIDs de atividades apagadas no Stride cujos registros ainda precisam sair do Health Connect. */
+    val pendingDeletes: Set<String> = emptySet(),
 )
 
 /**
@@ -97,24 +101,74 @@ object HealthSync {
         return sync(context)
     }
 
+    /** A atividade foi apagada no Stride: tira também do Health Connect (auditoria SEC-04). */
+    fun onWorkoutDeleted(context: Context, workout: Workout) {
+        val app = context.applicationContext
+        synchronized(this) {
+            val st = state(app)
+            if (workout.id !in st.syncedWorkouts) return
+            save(app, st.copy(syncedWorkouts = st.syncedWorkouts - workout.id, pendingDeletes = st.pendingDeletes + workout.uuid))
+        }
+        thread { runBlocking { runCatching { flushDeletes(app) } } }
+    }
+
+    /** A atividade foi editada: reenvia na próxima sincronização (o clientRecordId substitui o registro). */
+    fun onWorkoutChanged(context: Context, workoutId: Long) {
+        val app = context.applicationContext
+        synchronized(this) {
+            val st = state(app)
+            if (workoutId in st.syncedWorkouts) save(app, st.copy(syncedWorkouts = st.syncedWorkouts - workoutId))
+        }
+        thread { runBlocking { runCatching { syncIfEnabled(app) } } }
+    }
+
+    private suspend fun flushDeletes(context: Context) {
+        val pending = state(context).pendingDeletes
+        if (pending.isEmpty() || !isAvailable(context) || !hasPermissions(context)) return
+        val client = HealthConnectClient.getOrCreate(context)
+        val done = mutableSetOf<String>()
+        for (uuid in pending) {
+            val id = "stride-workout-$uuid"
+            runCatching {
+                client.deleteRecords(ExerciseSessionRecord::class, emptyList(), listOf(id))
+                client.deleteRecords(DistanceRecord::class, emptyList(), listOf("$id-distance"))
+                client.deleteRecords(ActiveCaloriesBurnedRecord::class, emptyList(), listOf("$id-energy"))
+            }.onSuccess { done += uuid }
+        }
+        synchronized(this) {
+            val st = state(context)
+            save(context, st.copy(pendingDeletes = st.pendingDeletes - done))
+        }
+    }
+
+    /** Junta o resultado com o estado atual, sem apagar exclusões ou edições feitas no meio. */
+    private fun commit(context: Context, newlySynced: Set<Long>, stepWindow: Long) = synchronized(this) {
+        val cur = state(context)
+        save(context, cur.copy(syncedWorkouts = cur.syncedWorkouts + newlySynced, lastStepWindow = maxOf(cur.lastStepWindow, stepWindow)))
+    }
+
     suspend fun sync(context: Context): Int {
         if (!running.compareAndSet(false, true)) return 0
         try {
             if (!hasPermissions(context)) return 0
+            flushDeletes(context)
             val client = HealthConnectClient.getOrCreate(context)
             val instance = Instance.getInstance(context)
-            var st = state(context)
+            val st = state(context)
             var sent = 0
             val device = Device(type = Device.TYPE_PHONE)
+            val newlySynced = mutableSetOf<Long>()
+            var stepWindow = st.lastStepWindow
 
             // Atividades
             val workouts = instance.db.workoutDao().getWorkouts().filter { it.end > 0 && it.id !in st.syncedWorkouts }
             for (w in workouts) {
                 runCatching { client.insertRecords(recordsFor(w, device)) }.onSuccess {
                     sent++
-                    st = st.copy(syncedWorkouts = st.syncedWorkouts + w.id)
+                    newlySynced += w.id
                 }
             }
+            commit(context, newlySynced, stepWindow)
 
             // Passos: janelas de 15 min já fechadas
             val now = System.currentTimeMillis()
@@ -133,9 +187,9 @@ object HealthSync {
                 }
                 records.chunked(500).forEach { client.insertRecords(it) }
                 sent += records.size
-                st = st.copy(lastStepWindow = samples.maxOf { it.windowStart })
+                stepWindow = samples.maxOf { it.windowStart }
             }
-            save(context, st)
+            commit(context, emptySet(), stepWindow)
             return sent
         } catch (e: Exception) {
             return 0
@@ -150,6 +204,7 @@ object HealthSync {
         val start = Instant.ofEpochMilli(w.start)
         val end = Instant.ofEpochMilli(maxOf(w.end, w.start + 1000))
         val id = "stride-workout-${w.uuid}"
+        val version = System.currentTimeMillis()
         val title = w.comment?.lineSequence()?.firstOrNull()?.trim()?.takeIf { it.isNotEmpty() }
         val out = mutableListOf<Record>(
             ExerciseSessionRecord(
@@ -157,20 +212,20 @@ object HealthSync {
                 endTime = end, endZoneOffset = offset(end),
                 exerciseType = exerciseType(w.workoutTypeId),
                 title = title,
-                metadata = Metadata.activelyRecorded(device = device, clientRecordId = id),
+                metadata = Metadata.activelyRecorded(device = device, clientRecordId = id, clientRecordVersion = version),
             )
         )
         if (w.distance > 0) out += DistanceRecord(
             startTime = start, startZoneOffset = offset(start),
             endTime = end, endZoneOffset = offset(end),
             distance = Length.meters(w.distance),
-            metadata = Metadata.activelyRecorded(device = device, clientRecordId = "$id-distance"),
+            metadata = Metadata.activelyRecorded(device = device, clientRecordId = "$id-distance", clientRecordVersion = version),
         )
         if (w.kcal > 0) out += ActiveCaloriesBurnedRecord(
             startTime = start, startZoneOffset = offset(start),
             endTime = end, endZoneOffset = offset(end),
             energy = Energy.kilocalories(w.kcal),
-            metadata = Metadata.activelyRecorded(device = device, clientRecordId = "$id-energy"),
+            metadata = Metadata.activelyRecorded(device = device, clientRecordId = "$id-energy", clientRecordVersion = version),
         )
         return out
     }

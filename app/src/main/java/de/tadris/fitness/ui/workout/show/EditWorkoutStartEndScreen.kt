@@ -329,6 +329,7 @@ private fun EditWorkoutStartEndContent(
                                 selectedStartSample,
                                 selectedEndSample
                             ).save()
+                            de.tadris.fitness.health.HealthSync.onWorkoutChanged(context, data.workout.id)
                         }
                         onWorkoutModified()
                     }

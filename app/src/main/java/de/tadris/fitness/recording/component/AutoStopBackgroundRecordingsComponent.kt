@@ -87,7 +87,7 @@ class AutoStopBackgroundRecordingsComponent : LastSampleTimeComponent() {
 
         // Auto pause disabled but no sample received for too long
         if (!autoPauseEnabled && lastSampleTime > 0L && state == RecordingState.RUNNING) {
-            val timeSinceLastSample = now - lastSampleTime
+            val timeSinceLastSample = android.os.SystemClock.elapsedRealtime() - lastSampleTime
             if (timeSinceLastSample > NO_SAMPLE_TIMEOUT_MS) {
                 log(TAG, "Stopping: no sample for ${timeSinceLastSample}ms and auto pause is off")
                 triggerStop()

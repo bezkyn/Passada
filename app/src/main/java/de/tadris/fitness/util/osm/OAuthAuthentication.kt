@@ -19,6 +19,9 @@
 
 package de.tadris.fitness.util.osm
 
+import android.util.Log
+import java.util.UUID
+import com.github.scribejava.core.oauth.AccessTokenRequestParams
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -118,8 +121,19 @@ class OAuthAuthentication : FitoTrackActivity() {
         val data = intent.data ?: return
 
         val code = data.getQueryParameter("code")
+        // Só aceita o retorno da tentativa que este app iniciou (state + PKCE), auditoria SEC-01
+        val expectedState = preferences.getString(KEY_STATE, null)
+        val verifier = preferences.getString(KEY_VERIFIER, null)
+        val stateOk = expectedState != null && expectedState == data.getQueryParameter("state")
+        preferences.edit { remove(KEY_STATE); remove(KEY_VERIFIER) }
+        if (code != null && !stateOk) {
+            Log.w(TAG, "OAuth callback rejected: unexpected state")
+            setResult(RESULT_CANCELED)
+            finishAndReset()
+            return
+        }
         if (code != null) {
-            handleAuthorizationCode(code, object : Listener {
+            handleAuthorizationCode(code, verifier, object : Listener {
                 override fun authenticationComplete() {
                     setResult(RESULT_OK)
                     finish()
@@ -146,10 +160,12 @@ class OAuthAuthentication : FitoTrackActivity() {
         finish()
     }
 
-    fun handleAuthorizationCode(code: String, listener: Listener) {
+    fun handleAuthorizationCode(code: String, verifier: String?, listener: Listener) {
         thread {
             try {
-                val token = oauthService.getAccessToken(code)
+                val params = AccessTokenRequestParams.create(code)
+                if (verifier != null) params.pkceCodeVerifier(verifier)
+                val token = oauthService.getAccessToken(params)
                 preferences.edit {
                     putString("accessToken", token.accessToken)
                     putBoolean("authenticated", true)
@@ -163,11 +179,20 @@ class OAuthAuthentication : FitoTrackActivity() {
     }
 
     private fun getAuthorizationUrl() : String {
-        return oauthService.authorizationUrl
+        val state = UUID.randomUUID().toString()
+        val builder = oauthService.createAuthorizationUrlBuilder().state(state).initPKCE()
+        val url = builder.build()
+        preferences.edit {
+            putString(KEY_STATE, state)
+            putString(KEY_VERIFIER, builder.pkce.codeVerifier)
+        }
+        return url
     }
 
     companion object {
         private const val TAG = "OAuthAuthentication"
+        private const val KEY_STATE = "pendingState"
+        private const val KEY_VERIFIER = "pkceVerifier"
 
         fun clearAccessToken(ctx: Context) {
             val preferences = ctx.getSharedPreferences("osm_oauth", MODE_PRIVATE)

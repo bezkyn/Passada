@@ -19,6 +19,7 @@
 
 package de.tadris.fitness.data
 
+import de.tadris.fitness.util.SportsMath
 import android.content.Context
 import kotlin.math.max
 import kotlin.math.min
@@ -51,43 +52,11 @@ class CalculatedValues(private val data: WorkoutData) {
     val averageIntensity by lazy { if(data.hasRepetitions) data.repetitionSamples.averageBy { it.intensity } else 0.0 }
     val maxIntensity by lazy { if(data.hasRepetitions) data.repetitionSamples.maxOf { it.intensity } else 0.0 }
 
-    fun getAscentAndDescent(): Pair<Double, Double> {
-        val elevationValues = getRoundedElevationsMSL()
-        var ascent = 0.0
-        var descent = 0.0
+    fun getAscentAndDescent(): Pair<Double, Double> =
+        SportsMath.ascentDescent(getRoundedElevationsMSL(), ASCENT_FLOATING_CONSTANT)
 
-        if (elevationValues.isNotEmpty()) {
-            var floatingThreshold = elevationValues.first()
-
-            for (elevation in elevationValues) {
-                val upperLimit = floatingThreshold + ASCENT_FLOATING_CONSTANT
-                val lowerLimit = floatingThreshold - ASCENT_FLOATING_CONSTANT
-
-                when {
-                    elevation > upperLimit -> {
-                        // add the amount beyond the band and slide the band up
-                        ascent += elevation - upperLimit
-                        floatingThreshold = elevation - ASCENT_FLOATING_CONSTANT
-                    }
-                    elevation < lowerLimit -> {
-                        // add the amount beyond the band and slide the band down
-                        descent += lowerLimit - elevation
-                        floatingThreshold = elevation + ASCENT_FLOATING_CONSTANT
-                    }
-                }
-            }
-        }
-        return ascent to descent
-    }
-
-
-    fun getRoundedElevationsMSL(): List<Double> {
-        return List(data.samples.size) { index ->
-            val minIndex = max(index - ROUNDED_ELEVATION_WINDOW, 0)
-            val maxIndex = min(index + ROUNDED_ELEVATION_WINDOW, data.samples.size - 1)
-            data.samples.subList(minIndex, maxIndex).averageBy { it.elevationMSL }
-        }
-    }
+    fun getRoundedElevationsMSL(): List<Double> =
+        SportsMath.smooth(data.samples.map { it.elevationMSL }, ROUNDED_ELEVATION_WINDOW)
 
     private inline fun <T> List<T>.averageBy(selector: (T) -> Double) = sumOf(selector) / size
 
