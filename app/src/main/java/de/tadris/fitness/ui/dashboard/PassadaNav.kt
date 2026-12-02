@@ -88,9 +88,9 @@ fun PassadaBottomBar(
     onNewActivity: () -> Unit,
 ) {
     val glass = PassadaTheme.colors.glass
-    // Barra cheia em todos os temas; no Vidro o fundo é escuro levemente translúcido
+    // Barra cheia e reta em todos os temas; no Vidro mantém o fundo translúcido
     Surface(
-        color = if (glass) Color(0xE6141820) else PassadaTheme.colors.s1,
+        color = if (glass) Color(0xB31A1F29) else PassadaTheme.colors.s1,
         shape = androidx.compose.ui.graphics.RectangleShape,
     ) {
         Column {
