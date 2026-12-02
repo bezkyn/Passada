@@ -54,7 +54,8 @@ jobs:
           echo "$APK"
           case "$APK" in *unsigned*) echo "::error::APK saiu sem assinatura"; exit 1;; esac
           APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | sort -V | tail -n1)
-          "$APKSIGNER" verify --print-certs "$APK" | grep -E "Signer #1 certificate (DN|SHA-256)"
+          "$APKSIGNER" verify --verbose --print-certs "$APK" > verify.txt
+          grep -E "Verified using|certificate (DN|SHA-256)" verify.txt | sort -u
           VERSION=$(grep -oP 'versionName "\K[^"]+' app/build.gradle)
           cp "$APK" "stride-$VERSION.apk"
           sha256sum "stride-$VERSION.apk" > "stride-$VERSION.apk.sha256"
