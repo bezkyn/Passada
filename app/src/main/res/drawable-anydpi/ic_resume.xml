@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "play" (fill), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "play" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256"
     android:tint="#FFFFFF">
-    <path android:fillColor="@android:color/white" android:pathData="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z" />
+    <path android:fillColor="@android:color/white" android:pathData="M99.22,32.15C93.39,28.13,85.2,28,77.86,31.75C70.53,35.51,65.13,42.58,63.78,50.26L36.36,205.74C35.01,213.42,37.91,220.49,43.92,224.25C49.93,228,58.18,227.82,65.41,223.85L206.33,146.11C213.32,142.27,218.37,135.42,219.68,128C220.99,120.58,218.35,113.78,212.72,109.89L99.22,32.15Z" />
 </vector>

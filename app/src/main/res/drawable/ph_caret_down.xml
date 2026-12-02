@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "caret-down" (regular), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "angle-down" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:pathData="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z" />
+    <path android:fillColor="#FF000000" android:pathData="M100.18,180.11C105.41,186.45,115.71,186.45,123.18,180.11L218.72,98.89C226.18,92.54,228,82.24,222.77,75.89C217.55,69.55,207.24,69.55,199.78,75.89L117.73,145.64L60.28,75.94C55.05,69.6,44.75,69.6,37.28,75.94C29.82,82.29,28,92.59,33.23,98.94L100.12,180.16Z" />
 </vector>

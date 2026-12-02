@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "x" (regular), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "xmark" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:pathData="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z" />
+    <path android:fillColor="#FF000000" android:pathData="M218.25,71.78C226.09,65.11,228,54.28,222.51,47.61C217.02,40.95,206.19,40.95,198.34,47.61L132.26,103.84L85.94,47.67C80.45,41,69.62,41,61.78,47.67C53.93,54.33,52.03,65.16,57.52,71.83L103.84,128L37.75,184.22C29.91,190.89,28,201.72,33.49,208.39C38.98,215.05,49.81,215.05,57.66,208.39L123.74,152.16L170.06,208.33C175.55,215,186.38,215,194.22,208.33C202.07,201.67,203.97,190.84,198.48,184.17L152.16,128L218.25,71.78Z" />
 </vector>

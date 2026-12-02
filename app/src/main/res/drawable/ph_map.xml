@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "map-trifold" (regular), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "map" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:pathData="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z" />
+    <path android:fillColor="#FF000000" android:pathData="M145.57,195.6L89.57,178.74L110.43,60.4L166.43,77.26L145.57,195.6ZM155.46,195.23L176.39,76.52L218.18,60.89C223.38,58.96,228,62.52,227.08,67.74L208.95,170.57C208.42,173.58,206.1,176.28,203.1,177.42L155.46,195.2ZM52.9,78.58L100.54,60.8L79.61,179.51L37.82,195.11C32.62,197.04,28,193.48,28.92,188.26L47.05,85.43C47.58,82.42,49.9,79.72,52.9,78.58Z" />
 </vector>

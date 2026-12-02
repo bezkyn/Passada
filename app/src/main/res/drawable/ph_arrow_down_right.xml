@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "arrow-down-right" (duotone), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "arrow-trend-down" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:fillAlpha="0.2" android:pathData="M192,88V192H88Z" />
-    <path android:fillColor="#FF000000" android:pathData="M195.06,80.61a8,8,0,0,0-8.72,1.73L140,128.69,69.66,58.34A8,8,0,0,0,58.34,69.66L128.69,140,82.34,186.34A8,8,0,0,0,88,200H192a8,8,0,0,0,8-8V88A8,8,0,0,0,195.06,80.61ZM184,184H107.31l38.34-38.34h0L184,107.31Z" />
+    <path android:fillColor="#FF000000" android:pathData="M151.24,162.4C145,162.4,139.07,167.44,137.97,173.68C136.87,179.92,141.02,184.96,147.26,184.96L203.68,184.96C209.92,184.96,215.85,179.92,216.95,173.68L226.9,117.26C228,111.02,223.85,105.98,217.61,105.98C211.36,105.98,205.43,111.02,204.33,117.26L199.19,146.42L149.98,86.73C146.35,82.32,139.2,82.32,134.01,86.73L90.33,123.86L50.42,75.44C46.79,71.04,39.63,71.04,34.45,75.44C29.26,79.85,28,87.01,31.63,91.42L78.1,147.83C81.73,152.24,88.89,152.24,94.07,147.83L137.79,110.67L180.4,162.4L151.24,162.4Z" />
 </vector>

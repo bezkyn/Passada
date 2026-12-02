@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "plus" (bold), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "plus" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:pathData="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z" />
+    <path android:fillColor="#FF000000" android:pathData="M157.86,44.64C159.33,36.25,153.76,29.48,145.37,29.48C136.99,29.48,129.02,36.25,127.54,44.64L115.52,112.84L47.31,112.84C38.92,112.84,30.96,119.62,29.48,128C28,136.38,33.58,143.16,41.96,143.16L110.17,143.16L98.14,211.36C96.67,219.75,102.24,226.52,110.63,226.52C119.01,226.52,126.98,219.75,128.46,211.36L140.48,143.16L208.69,143.16C217.08,143.16,225.04,136.38,226.52,128C228,119.62,222.42,112.84,214.04,112.84L145.83,112.84L157.86,44.64Z" />
 </vector>

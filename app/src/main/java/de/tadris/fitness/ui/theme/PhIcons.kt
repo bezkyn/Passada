@@ -6,7 +6,7 @@ import androidx.compose.ui.res.vectorResource
 import de.tadris.fitness.R
 
 /**
- * Ícones Phosphor (licença MIT) usados no lugar de `Icons.*` do Material.
+ * Ícones do Stride (Font Awesome Free, CC BY 4.0, inclinados 10°) usados no lugar de `Icons.*` do Material.
  * Mesmos nomes do Material para facilitar a troca nas telas.
  */
 object PhIcons {

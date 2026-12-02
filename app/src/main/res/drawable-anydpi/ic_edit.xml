@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "pencil-simple" (regular), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "pen" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256"
     android:tint="#FFFFFF">
-    <path android:fillColor="#FF000000" android:pathData="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z" />
+    <path android:fillColor="#FF000000" android:pathData="M179.38,48.58L160.1,64.96L196.35,108.97L215.63,92.59C225.58,84.13,228,70.41,221.03,61.95L210.05,48.58C203.08,40.11,189.37,40.11,179.41,48.58ZM151.1,72.61L58.27,151.56C54.13,155.08,50.78,159.45,48.52,164.22L29.35,204.95C28,207.83,28.24,210.91,29.96,213.01C31.69,215.11,34.64,215.89,37.62,215.07L80.46,203.09C85.49,201.67,90.31,199.09,94.45,195.57L187.35,116.63L151.1,72.61Z" />
 </vector>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "user" (bold), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "user" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:pathData="M234.38,210a123.36,123.36,0,0,0-60.78-53.23,76,76,0,1,0-91.2,0A123.36,123.36,0,0,0,21.62,210a12,12,0,1,0,20.77,12c18.12-31.32,50.12-50,85.61-50s67.49,18.69,85.61,50a12,12,0,0,0,20.77-12ZM76,96a52,52,0,1,1,52,52A52.06,52.06,0,0,1,76,96Z" />
+    <path android:fillColor="#FF000000" android:pathData="M140.76,128C168.37,128,194.71,105.61,199.58,78C204.45,50.39,186.01,28,158.39,28C130.78,28,104.45,50.39,99.58,78C94.71,105.61,113.15,128,140.76,128ZM119.6,146.75C81.13,146.75,44.46,177.92,37.67,216.4C36.54,222.8,40.82,228,47.23,228L199.03,228C205.43,228,211.54,222.8,212.67,216.4C219.46,177.92,193.78,146.75,155.31,146.75L119.6,146.75Z" />
 </vector>

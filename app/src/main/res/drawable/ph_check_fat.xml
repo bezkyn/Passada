@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "check-fat" (fill), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "check" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:pathData="M243.31,90.91l-128.4,128.4a16,16,0,0,1-22.62,0l-71.62-72a16,16,0,0,1,0-22.61l20-20a16,16,0,0,1,22.58,0L104,144.22l96.76-95.57a16,16,0,0,1,22.59,0l19.95,19.54A16,16,0,0,1,243.31,90.91Z" />
+    <path android:fillColor="#FF000000" android:pathData="M223.71,65.29C228,70.49,226.51,78.94,220.39,84.15L95.03,190.71C88.91,195.92,80.46,195.92,76.17,190.71L32.29,137.43C28,132.23,29.49,123.77,35.61,118.57C41.73,113.37,50.18,113.37,54.47,118.57L90.61,162.41L204.9,65.29C211.02,60.08,219.47,60.08,223.76,65.29Z" />
 </vector>

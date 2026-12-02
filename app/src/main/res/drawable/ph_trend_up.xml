@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "trend-up" (duotone), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "arrow-trend-up" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:fillAlpha="0.2" android:pathData="M232,56v64L168,56Z" />
-    <path android:fillColor="#FF000000" android:pathData="M232,48H168a8,8,0,0,0-5.66,13.66L188.69,88,136,140.69l-34.34-34.35a8,8,0,0,0-11.32,0l-72,72a8,8,0,0,0,11.32,11.32L96,123.31l34.34,34.35a8,8,0,0,0,11.32,0L200,99.31l26.34,26.35A8,8,0,0,0,240,120V56A8,8,0,0,0,232,48Zm-8,52.69L187.31,64H224Z" />
+    <path android:fillColor="#FF000000" android:pathData="M164.19,96.99C158.56,96.99,154.82,92.45,155.81,86.82C156.8,81.2,162.15,76.65,167.78,76.65L218.63,76.65C224.26,76.65,228,81.2,227.01,86.82L218.04,137.68C217.05,143.3,211.7,147.85,206.08,147.85C200.45,147.85,196.71,143.3,197.7,137.68L202.33,111.39L139,165.2C134.33,169.18,127.88,169.18,124.6,165.2L97.04,131.73L45.67,175.37C41,179.35,34.54,179.35,31.27,175.37C28,171.4,29.14,164.95,33.81,160.98L93.63,110.12C98.31,106.15,104.76,106.15,108.03,110.12L135.63,143.62L190.47,96.99L164.19,96.99Z" />
 </vector>

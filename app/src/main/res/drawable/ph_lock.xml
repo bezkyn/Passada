@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone Phosphor "lock-simple" (regular), licença MIT - https://phosphoricons.com -->
+<!-- Stride: ícone "lock" do Font Awesome Free (CC BY 4.0, https://fontawesome.com), inclinado 10° -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="256" android:viewportHeight="256">
-    <path android:fillColor="#FF000000" android:pathData="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z" />
+    <path android:fillColor="#FF000000" android:pathData="M111.08,84.25L107.77,103L170.27,103L173.58,84.25C176.62,66.98,165.1,53,147.84,53C130.57,53,114.12,66.98,111.08,84.25ZM82.77,103L86.08,84.25C91.55,53.2,121.19,28,152.24,28C183.3,28,204.05,53.2,198.58,84.25L195.27,103L201.52,103C215.31,103,224.54,114.21,222.11,128L208.89,203C206.46,216.79,193.27,228,179.48,228L54.48,228C40.69,228,31.46,216.79,33.89,203L47.11,128C49.54,114.21,62.73,103,76.52,103L82.77,103Z" />
 </vector>
