@@ -169,7 +169,7 @@ fun RecordingScaffold(
         }
 
         if (!running) {
-            Surface(shape = RectangleShape, color = MaterialTheme.colorScheme.surface, shadowElevation = 8.dp) {
+            Surface(shape = RectangleShape, color = pc.solid, shadowElevation = 8.dp) {
                 workoutType?.let { wt ->
                     PreStartBottomSheet(
                         workoutType = wt,

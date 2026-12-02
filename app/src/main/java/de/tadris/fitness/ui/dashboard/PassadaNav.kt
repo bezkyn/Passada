@@ -219,7 +219,7 @@ fun NewActivitySheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = pc.s1,
+        containerColor = pc.sheet,
         shape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp),
     ) {
         Column(modifier = Modifier.padding(start = 18.dp, end = 18.dp, bottom = 26.dp)) {
