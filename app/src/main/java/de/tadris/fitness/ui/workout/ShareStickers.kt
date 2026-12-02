@@ -44,6 +44,11 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -288,29 +293,45 @@ private fun Wordmark(k: Float, modifier: Modifier = Modifier) {
     }
 }
 
-/** Pontos do símbolo Stride (S inclinado a 16° e dois rastros), num quadro de 112 × 112. */
-internal val STRIDE_S = floatArrayOf(47.93f, 28.12f, 93.85f, 28.12f, 90.09f, 41.24f, 57.29f, 41.24f, 54.94f, 49.44f, 84.46f, 49.44f, 74.58f, 83.88f, 28.66f, 83.88f, 32.43f, 70.76f, 65.23f, 70.76f, 67.58f, 62.56f, 38.06f, 62.56f)
-internal val STRIDE_T1 = floatArrayOf(19.56f, 52.72f, 32.68f, 52.72f, 31.27f, 57.64f, 18.15f, 57.64f)
-internal val STRIDE_T2 = floatArrayOf(20.02f, 62.56f, 29.04f, 62.56f, 27.63f, 67.48f, 18.61f, 67.48f)
+/** Traçados do ícone "Rota S" (os mesmos de logo_small.xml), no quadro interno do ícone. */
+private val ROTA_CURVE = PathParser().parsePathString("M27.4,84 C72.54,80 73.71,62 52.57,52 C31.44,42 51.75,20 82.03,26").toPath()
+private val ROTA_T1 = PathParser().parsePathString("M4.27,74 L20.27,74 L18.83,79 L2.83,79 Z").toPath()
+private val ROTA_T2 = PathParser().parsePathString("M6.11,85 L17.11,85 L15.68,90 L4.68,90 Z").toPath()
 
-internal fun strideShape(pts: FloatArray, s: Float, ox: Float = 0f, oy: Float = 0f): Path = Path().apply {
-    for (i in pts.indices step 2) {
-        val x = ox + pts[i] * s
-        val y = oy + pts[i + 1] * s
-        if (i == 0) moveTo(x, y) else lineTo(x, y)
+/**
+ * Desenha a Rota S num quadro de [side] px a partir de [topLeft], com o mesmo
+ * enquadramento do ícone (escala 0,8 e deslocamento 19,2 × 12 no quadro de 112).
+ */
+internal fun DrawScope.drawRotaS(
+    side: Float,
+    topLeft: Offset = Offset.Zero,
+    curve: Color = Color(0xFFF4F6F8),
+    coral: Color = Brand.Coral,
+    lime: Color = Brand.Lime,
+    alpha: Float = 1f,
+) {
+    val s = side / 112f
+    withTransform({
+        translate(topLeft.x, topLeft.y)
+        scale(s, s, pivot = Offset.Zero)
+        translate(19.2f, 12f)
+        scale(0.8f, 0.8f, pivot = Offset.Zero)
+    }) {
+        drawPath(ROTA_T1, coral, alpha = alpha)
+        drawPath(ROTA_T2, lime, alpha = alpha)
+        drawPath(ROTA_CURVE, curve, alpha = alpha, style = Stroke(width = 9f, cap = StrokeCap.Round))
+        drawCircle(coral, radius = 7f, center = Offset(27.4f, 84f), alpha = alpha)
+        drawCircle(lime, radius = 7f, center = Offset(82.03f, 26f), alpha = alpha)
     }
-    close()
 }
 
-/** Símbolo Stride num quadrado coral: S branco e rastros lima. */
+/** Ícone Stride (Rota S) no quadrado arredondado tinta, igual ao ícone do app. */
 @Composable
 fun StrideMarkCanvas(modifier: Modifier = Modifier) {
     Canvas(modifier) {
         val s = size.width / 112f
-        drawRoundRect(Brand.Coral, size = Size(size.width, size.height), cornerRadius = androidx.compose.ui.geometry.CornerRadius(28 * s, 28 * s))
-        drawPath(strideShape(STRIDE_S, s), Color.White)
-        drawPath(strideShape(STRIDE_T1, s), Brand.Lime)
-        drawPath(strideShape(STRIDE_T2, s), Brand.Lime)
+        drawRoundRect(Brand.Ink, size = Size(size.width, size.height), cornerRadius = androidx.compose.ui.geometry.CornerRadius(28 * s, 28 * s))
+        drawRotaS(size.width)
     }
 }
 
