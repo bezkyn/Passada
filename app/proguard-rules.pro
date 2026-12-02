@@ -56,3 +56,12 @@
 # (e.g. object : TypeReference<List<X>>() {}) unless TypeReference itself is kept
 -keep,allowobfuscation,allowshrinking class com.fasterxml.jackson.core.type.TypeReference
 -keep,allowobfuscation,allowshrinking class * extends com.fasterxml.jackson.core.type.TypeReference
+
+# kotlinx.serialization: arquivos JSON do Stride (metas, tênis, rotas, Health Connect…)
+-keepattributes InnerClasses
+-keepclassmembers @kotlinx.serialization.Serializable class de.tadris.fitness.** {
+    *** Companion;
+    *** INSTANCE;
+    kotlinx.serialization.KSerializer serializer(...);
+}
+-keep,includedescriptorclasses class de.tadris.fitness.**$$serializer { *; }

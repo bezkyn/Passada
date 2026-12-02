@@ -39,12 +39,26 @@ android {
         minSdkVersion 26
         compileSdk 37
         targetSdkVersion 37
-        versionCode 1
-        versionName "0.1.0"
+        versionCode 100
+        versionName "1.0.0"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+    }
+    // Assinatura da release: vem dos secrets do GitHub (nunca do repositório).
+    // Sem as variáveis de ambiente, o APK de release sai sem assinatura.
+    def keystoreFile = System.getenv("STRIDE_KEYSTORE")
+    signingConfigs {
+        if (keystoreFile) {
+            release {
+                storeFile file(keystoreFile)
+                storePassword System.getenv("STRIDE_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("STRIDE_KEY_ALIAS")
+                keyPassword System.getenv("STRIDE_KEY_PASSWORD")
+            }
+        }
     }
     buildTypes {
         release {
+            if (keystoreFile) signingConfig signingConfigs.release
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
