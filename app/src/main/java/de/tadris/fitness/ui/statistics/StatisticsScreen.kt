@@ -19,6 +19,7 @@
 
 package de.tadris.fitness.ui.statistics
 
+import de.tadris.fitness.ui.components.StrideTopAppBar as TopAppBar
 import de.tadris.fitness.ui.theme.PhIcons
 
 import androidx.compose.foundation.layout.Column
