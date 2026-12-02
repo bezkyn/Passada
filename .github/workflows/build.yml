@@ -45,9 +45,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "$GITHUB_REF" = "refs/heads/main" ]; then
-            TAG=dev; TITLE="Passada · build de desenvolvimento"
+            TAG=dev; TITLE="Stride · build de desenvolvimento"
           else
-            TAG=teste; TITLE="Passada · teste do branch ${GITHUB_REF_NAME}"
+            TAG=teste; TITLE="Stride · teste do branch ${GITHUB_REF_NAME}"
           fi
           APK=$(ls app/build/outputs/apk/debug/*.apk | head -n1)
           cp "$APK" passada-debug.apk
