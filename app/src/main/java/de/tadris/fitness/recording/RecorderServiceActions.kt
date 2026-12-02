@@ -175,12 +175,14 @@ class RecorderServiceActions(private val service: RecorderService) {
         if (state.isPause()) {
             insertPause() // Append the pause that was in progress when stopping
         }
+        // Tempo ativo pelo relógio monotônico, medido antes de sair do estado atual (auditoria TIME-01)
+        val measuredActiveDuration = service.stateHolder.currentActiveDuration
         state = RecordingState.STOPPED
 
         service.instance.db.workoutDao().editWorkout(service.stateHolder.workoutId) {
             it.copy(end = System.currentTimeMillis())
         }
-        WorkoutFinalizer(service, service.instance.db.workoutDao(), service.stateHolder.workoutId).finalizeWorkout()
+        WorkoutFinalizer(service, service.instance.db.workoutDao(), service.stateHolder.workoutId, measuredActiveDuration).finalizeWorkout()
     }
     
     /**

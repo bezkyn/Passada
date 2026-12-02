@@ -99,7 +99,7 @@ class GpsComponent : RecorderServiceComponent, LocationListener {
     }
 
     override fun onLocationChanged(location: Location) {
-        Log.v(TAG, "onLocationChanged: $location") // don't write user location into log file
+        // Sem log da localização: nem no arquivo nem no logcat (auditoria SEC-07)
         lastLocation.set(location)
         EventBus.getDefault().postSticky(LocationChangeEvent(Location(location)))
     }

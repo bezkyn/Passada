@@ -293,4 +293,10 @@
         <item quantity="one">%d week in a row</item>
         <item quantity="other">%d weeks in a row</item>
     </plurals>
+    <!-- Correções da auditoria (1.0.1) -->
+    <string name="tracker_gps_resume">Tap to resume GPS</string>
+    <string name="export_http_insecure">Without HTTPS, activities and the token travel unencrypted</string>
+    <string name="battery_hint">To keep long recordings from being stopped, let Stride run without battery optimization.</string>
+    <string name="battery_hint_dismiss">Not now</string>
+    <string name="battery_hint_open">Adjust</string>
 </resources>

@@ -279,7 +279,7 @@ private fun ShowWorkoutContent(
     ) { innerPadding ->
         val pcD = de.tadris.fitness.ui.theme.PassadaTheme.colors
         var showMore by rememberSaveable { mutableStateOf(false) }
-        val splits = androidx.compose.runtime.remember(data.samples) { computeSplits(data.samples) }
+        val splits = androidx.compose.runtime.remember(data.samples) { computeSplits(data.samples, pauses = data.pauses) }
         // Passos: contados pelo pedômetro no horário da atividade; senão, estimados pela distância
         val stepsInfo by androidx.compose.runtime.produceState<Pair<Int, Boolean>?>(null, workout.id) {
             val typeId = workout.workoutTypeId

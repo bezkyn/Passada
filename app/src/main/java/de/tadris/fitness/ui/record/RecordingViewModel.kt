@@ -18,6 +18,10 @@
  */
 package de.tadris.fitness.ui.record
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import androidx.lifecycle.viewModelScope
 import android.Manifest
 import android.app.ActivityManager
 import android.app.Application
@@ -192,6 +196,13 @@ abstract class RecordingViewModel(application: Application) : AndroidViewModel(a
             }
         } else {
             Log.d(TAG, "Service already running")
+            if (de.tadris.fitness.recording.RecorderService.recoveredInBackground && hasServicePermission()) {
+                // Gravação retomada pelo sistema em segundo plano: reiniciar o serviço agora, com o app
+                // na frente, devolve o acesso ao GPS (auditoria REC-01)
+                val intent = Intent(getApplication(), RecorderService::class.java)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) getApplication<Application>().startForegroundService(intent)
+                else getApplication<Application>().startService(intent)
+            }
             onServiceStarted()
         }
     }
@@ -235,11 +246,15 @@ abstract class RecordingViewModel(application: Application) : AndroidViewModel(a
         startedSem.release()
 
         val current = AggregatedRecordingValuesEvent.getCurrent()
-        EventBus.getDefault().post(WorkoutActionStop(reason))
         if (current.recordedSomething) {
-            // Passada: sempre mostra a tela "Concluir e salvar"
-            _showCommentDialog.value = true
+            // A finalização (recalcular e regravar todas as amostras) roda fora da thread principal;
+            // a tela "Concluir e salvar" só abre quando ela termina (auditoria PERF-01)
+            viewModelScope.launch(Dispatchers.IO) {
+                EventBus.getDefault().post(WorkoutActionStop(reason))
+                withContext(Dispatchers.Main) { _showCommentDialog.value = true }
+            }
         } else {
+            EventBus.getDefault().post(WorkoutActionStop(reason))
             if (current.currentState == RecordingState.IDLE) {
                 showToast(R.string.noWorkoutStarted)
             } else {
@@ -304,6 +319,7 @@ abstract class RecordingViewModel(application: Application) : AndroidViewModel(a
         val workout = instance.db.workoutDao().getLastWorkout()
         if (workout != null) {
             instance.db.workoutDao().updateWorkout(workout.copy(comment = comment.ifBlank { workout.comment }))
+            de.tadris.fitness.health.HealthSync.onWorkoutChanged(getApplication(), workout.id)
         }
         _showCommentDialog.value = false
         finish()

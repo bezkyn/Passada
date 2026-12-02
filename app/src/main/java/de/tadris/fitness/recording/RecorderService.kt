@@ -74,6 +74,17 @@ class RecorderService : Service() {
         const val MIN_DURATION_DIFF: Int = 500 // minimum time between samples
         private const val COMPONENT_INTERVAL_FAST = 1000
         private const val COMPONENT_INTERVAL_SLOW_MULTIPLIER = 5
+        /** Renova o wakelock a cada 30 min, por 1 h (auditoria REC-02). */
+        private const val WAKELOCK_RENEW_EVERY_TICKS = 30 * 60
+        private val WAKELOCK_TIMEOUT_MS = TimeUnit.HOURS.toMillis(1)
+
+        /**
+         * A gravação foi retomada pelo sistema em segundo plano sem permissão de localização em
+         * segundo plano: o Android não entrega GPS até o app voltar à frente (auditoria REC-01).
+         */
+        @Volatile
+        @JvmStatic
+        var recoveredInBackground = false
     }
 
     private var wakeLock: WakeLock? = null
@@ -99,6 +110,7 @@ class RecorderService : Service() {
                 while (running) {
                     count++
                     checkAllComponents(count % COMPONENT_INTERVAL_SLOW_MULTIPLIER == 0)
+                    if (count % WAKELOCK_RENEW_EVERY_TICKS == 0) renewWakelock()
                     Thread.sleep(COMPONENT_INTERVAL_FAST.toLong())
                 }
             } catch (e: InterruptedException) {
@@ -132,6 +144,13 @@ class RecorderService : Service() {
 
         if (initialized) {
             log(TAG, "onStartCommand called again on existing instance, ignoring setup")
+            // Chamado de novo com o app em primeiro plano: renova o serviço e, se a retomada foi
+            // em segundo plano, pede o GPS de novo para receber localização (auditoria REC-01)
+            startForegroundCompat()
+            if (recoveredInBackground) {
+                recoveredInBackground = false
+                restartGps()
+            }
             return START_STICKY
         }
         initialized = true
@@ -139,6 +158,8 @@ class RecorderService : Service() {
         stateHolder = RecordingStateHolder()
 
         val useExisting = Instance.getInstance(this).db.workoutDao().findRunningWorkout() != null
+        recoveredInBackground = useExisting && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+                checkSelfPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION) != PackageManager.PERMISSION_GRANTED
         if (useExisting) {
             stateHolder.initExisting(this)
         } else {
@@ -162,6 +183,13 @@ class RecorderService : Service() {
         }
 
         initializeWatchdog()
+        if (!stateHolder.workoutType.hasCapability(WorkoutCapability.GPS)) recoveredInBackground = false
+        startForegroundCompat()
+
+        return START_STICKY
+    }
+
+    private fun startForegroundCompat() {
         val notification = notificationComponent!!.getNotification()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             val hasBackgroundLocation = Build.VERSION.SDK_INT < Build.VERSION_CODES.Q ||
@@ -177,8 +205,15 @@ class RecorderService : Service() {
         } else {
             startForeground(ServiceNotificationComponent.NOTIFICATION_ID, notification)
         }
+    }
 
-        return START_STICKY
+    private fun restartGps() {
+        synchronized(components) {
+            components.filterIsInstance<GpsComponent>().forEach {
+                it.unregister()
+                it.register(this)
+            }
+        }
     }
 
     override fun onDestroy() {
@@ -188,7 +223,7 @@ class RecorderService : Service() {
         stopAllComponents()
 
         // Shutdown Watchdog
-        mWatchdogRunner!!.stop()
+        mWatchdogRunner?.stop()
 
         if (wakeLock != null && wakeLock!!.isHeld) {
             wakeLock!!.release()
@@ -270,8 +305,13 @@ class RecorderService : Service() {
         wakeLock = powerManager.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
             "de.tadris.fitotrack:workout_recorder"
-        )
-        wakeLock!!.acquire(TimeUnit.HOURS.toMillis(4))
+        ).apply { setReferenceCounted(false) }
+        wakeLock!!.acquire(WAKELOCK_TIMEOUT_MS)
+    }
+
+    /** Sem contagem de referências, um novo acquire só estende o prazo. */
+    private fun renewWakelock() {
+        if (stateHolder.state != RecordingState.STOPPED) wakeLock?.acquire(WAKELOCK_TIMEOUT_MS)
     }
 
 }

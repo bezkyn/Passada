@@ -18,6 +18,8 @@
  */
 package de.tadris.fitness.ui.record
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
 import de.tadris.fitness.ui.theme.PhIcons
 
 import androidx.compose.animation.core.animateFloatAsState
@@ -165,6 +167,8 @@ fun PreStartBottomSheet(
             }
         }
 
+        BatteryOptimizationHint()
+
         Spacer(modifier = Modifier.height(24.dp))
 
         // GPS hint text (shown when GPS is not ready)
@@ -249,6 +253,42 @@ fun PreStartBottomSheet(
                     }
                 }
             }
+        }
+    }
+}
+
+
+/**
+ * Dica de bateria (auditoria UX-01): fabricantes encerram gravações longas quando o app está sob
+ * otimização de bateria. Mostra um atalho para a tela do sistema até o usuário ajustar ou dispensar.
+ */
+@Composable
+private fun BatteryOptimizationHint() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val pc = de.tadris.fitness.ui.theme.PassadaTheme.colors
+    val prefs = remember { androidx.preference.PreferenceManager.getDefaultSharedPreferences(context) }
+    var visible by remember {
+        val pm = context.getSystemService(android.content.Context.POWER_SERVICE) as android.os.PowerManager
+        androidx.compose.runtime.mutableStateOf(
+            !pm.isIgnoringBatteryOptimizations(context.packageName) && !prefs.getBoolean("batteryHintDismissed", false)
+        )
+    }
+    if (!visible) return
+    androidx.compose.foundation.layout.Column(
+        Modifier.fillMaxWidth().padding(top = 14.dp)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+            .background(pc.s1).padding(12.dp),
+    ) {
+        Text(stringResource(R.string.battery_hint), style = MaterialTheme.typography.bodySmall, color = pc.muted)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            androidx.compose.material3.TextButton(onClick = {
+                prefs.edit().putBoolean("batteryHintDismissed", true).apply(); visible = false
+            }) { Text(stringResource(R.string.battery_hint_dismiss)) }
+            androidx.compose.material3.TextButton(onClick = {
+                runCatching {
+                    context.startActivity(android.content.Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                }
+            }) { Text(stringResource(R.string.battery_hint_open)) }
         }
     }
 }

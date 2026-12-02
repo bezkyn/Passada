@@ -43,13 +43,13 @@ abstract class LastSampleTimeComponent : RecorderServiceComponent {
 
     @Subscribe
     fun onNewRouteSample(e: RouteSampleEvent) {
-        lastSampleTime = System.currentTimeMillis()
+        lastSampleTime = android.os.SystemClock.elapsedRealtime()
     }
 
     @Subscribe
     fun onNewRepetitionSample(e: RepetitionSampleEvent){
         if (!service.stateHolder.workoutType.hasCapability(WorkoutCapability.GPS)) {
-            lastSampleTime = System.currentTimeMillis()
+            lastSampleTime = android.os.SystemClock.elapsedRealtime()
         }
     }
 

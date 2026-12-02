@@ -91,7 +91,7 @@ class ServiceNotificationComponent(private val context: Context) : RecorderServi
             )
         }
         val builder: Notification.Builder = Notification.Builder(context)
-            .setContentTitle(context.getText(R.string.trackerRunning))
+            .setContentTitle(context.getText(if (RecorderService.recoveredInBackground) R.string.tracker_gps_resume else R.string.trackerRunning))
             .setContentText(contentText)
             .setStyle(Notification.BigTextStyle().bigText(contentText))
             .setSmallIcon(R.drawable.notification)

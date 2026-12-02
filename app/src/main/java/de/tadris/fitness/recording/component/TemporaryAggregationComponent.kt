@@ -19,6 +19,10 @@
 
 package de.tadris.fitness.recording.component
 
+import de.tadris.fitness.recording.event.RecordingStateChangeEvent
+import de.tadris.fitness.recording.RecordingState
+import de.tadris.fitness.util.SportsMath
+import android.os.SystemClock
 import android.hardware.SensorManager
 import de.tadris.fitness.data.RouteSample
 import de.tadris.fitness.data.WorkoutData
@@ -39,16 +43,22 @@ class TemporaryAggregationComponent : RecorderServiceComponent {
 
     companion object {
         private const val PRESSURE_ELEVATION_AVERAGE = 0.1
+        private const val STALE_SPEED_MS = 6_000L
     }
 
     private lateinit var service: RecorderService
 
     private var lastSample: RouteSample? = null
+    /** Quando a última amostra chegou (relógio monotônico), para zerar a velocidade parado. */
+    private var lastSampleArrival = 0L
+    /** A próxima amostra vem depois de uma pausa manual: não somar a reta até ela. */
+    private var skipNextDistance = false
 
     private var distance = 0.0
     private var elevation = -1.0
-    private var ascent = 0.0
-    private var descent = 0.0
+    private var ascentTracker = SportsMath.AscentTracker()
+    private val ascent get() = ascentTracker.ascent
+    private val descent get() = ascentTracker.descent
 
     private var useAverageForCurrentSpeed = false
     private var currentSpeedAverageTime = 0 // ms
@@ -82,6 +92,9 @@ class TemporaryAggregationComponent : RecorderServiceComponent {
             for (sample in data.samples) {
                 onNewRouteSample(RouteSampleEvent(sample))
             }
+            // A soma acima não conhece as pausas: refaz a distância sem os trechos pausados
+            distance = SportsMath.distance(data.samples, data.pauses)
+            lastSampleArrival = 0L
             for (sample in data.repetitionSamples) {
                 onNewRepetitionSample(RepetitionSampleEvent(sample))
             }
@@ -100,6 +113,12 @@ class TemporaryAggregationComponent : RecorderServiceComponent {
         publishAggregatedValues()
     }
 
+    @Subscribe(sticky = true)
+    fun onStateChange(e: RecordingStateChangeEvent) {
+        if (e.newState == RecordingState.MANUAL_PAUSE) synchronized(this) { skipNextDistance = true }
+    }
+
+    @Synchronized
     private fun publishAggregatedValues() {
         EventBus.getDefault().postSticky(
             AggregatedRecordingValuesEvent(
@@ -122,9 +141,13 @@ class TemporaryAggregationComponent : RecorderServiceComponent {
     }
 
     @Subscribe
+    @Synchronized
     fun onNewRouteSample(e: RouteSampleEvent) {
-        lastSample?.let { addDifference(it, e.sample) }
+        // Depois de uma pausa manual, a reta até o novo ponto não conta (auditoria CALC-01)
+        if (!skipNextDistance) lastSample?.let { addDifference(it, e.sample) }
+        skipNextDistance = false
         lastSample = e.sample
+        lastSampleArrival = SystemClock.elapsedRealtime()
         addSampleToAverageList(e.sample)
         addElevation(e.sample)
         sampleCount++
@@ -159,18 +182,13 @@ class TemporaryAggregationComponent : RecorderServiceComponent {
         val sampleElevation =
             if (sample.pressure != -1f) getElevationForPressure(sample.pressure)
             else sample.elevation // fall back to GPS elevation if there is no pressure data
-        if (elevation != -1.0) {
-            val newElevation =
-                sampleElevation * PRESSURE_ELEVATION_AVERAGE + elevation * (1 - PRESSURE_ELEVATION_AVERAGE) // floating avg
-            if (newElevation > elevation) {
-                ascent += newElevation - elevation
-            } else {
-                descent += elevation - newElevation
-            }
-            elevation = newElevation
+        elevation = if (elevation != -1.0) {
+            sampleElevation * PRESSURE_ELEVATION_AVERAGE + elevation * (1 - PRESSURE_ELEVATION_AVERAGE) // floating avg
         } else {
-            elevation = sampleElevation
+            sampleElevation
         }
+        // Mesma faixa de tolerância da subida final, para o ruído não virar subida (auditoria CALC-03)
+        ascentTracker.add(elevation)
     }
 
     private fun getElevationForPressure(pressure: Float): Double {
@@ -195,6 +213,9 @@ class TemporaryAggregationComponent : RecorderServiceComponent {
      * @return speed in m/s
      */
     private fun getCurrentSpeed(): Double {
+        // Parado ou pausado: sem amostras novas, a velocidade atual é zero (auditoria CALC-04)
+        if (service.stateHolder.state != RecordingState.RUNNING) return 0.0
+        if (lastSampleArrival == 0L || SystemClock.elapsedRealtime() - lastSampleArrival > STALE_SPEED_MS) return 0.0
         if (useAverageForCurrentSpeed) {
             val snapshot = synchronized(samplesForSpeedAverage) { samplesForSpeedAverage.toList() }
             if (snapshot.size >= 2) {
@@ -208,6 +229,7 @@ class TemporaryAggregationComponent : RecorderServiceComponent {
         return lastSample?.speed ?: 0.0
     }
 
+    @Synchronized
     private fun recalculateEnergy() {
         val duration = service.stateHolder.currentActiveDuration
         if (duration <= 0) return

@@ -41,7 +41,7 @@ class AutoStopComponent : LastSampleTimeComponent() {
 
     override fun checkSlow() {
         if (lastSampleTime == 0L) return
-        val timeDiff = System.currentTimeMillis() - lastSampleTime
+        val timeDiff = android.os.SystemClock.elapsedRealtime() - lastSampleTime
 
         if (autoTimeoutMs > 0 && timeDiff > autoTimeoutMs && service.stateHolder.state == RecordingState.AUTO_PAUSE) {
             log("WorkoutRecorder", "Auto timeout was set to: $autoTimeoutMs")

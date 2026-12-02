@@ -40,7 +40,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
         WorkoutType.class,
         ExportTargetConfiguration.class,
         StepSample.class,
-}, exportSchema = false)
+}, exportSchema = true)
 public abstract class AppDatabase extends RoomDatabase {
 
     private static final String DATABASE_NAME = "fito-track";

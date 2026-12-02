@@ -30,18 +30,31 @@ class WorkoutCutter(
 ) : AbstractWorkoutSaver(context, data) {
 
     override fun save() {
-        if (startSample != null) {
-            cutStart(startSample)
-        }
-        if (endSample != null) {
-            cutEnd(endSample)
-        }
+        // Tudo numa transação: uma falha no meio não deixa o corte pela metade (auditoria PERF-02)
+        Instance.getInstance(context).db.runInTransaction {
+            if (startSample != null) {
+                cutStart(startSample)
+            }
+            if (endSample != null) {
+                cutEnd(endSample)
+            }
 
-        calculatePauses() // Update pauses
-        calculateRelativeTimes() // Update relative time as start time and pauses might have changed
-        calculateAggregatedValues() // Recalculate data
+            // Mantém as pausas gravadas, só recortadas ao novo intervalo (auditoria CALC-05)
+            clipPauses()
+            calculateRelativeTimes() // Update relative time as start time and pauses might have changed
+            calculateAggregatedValues() // Recalculate data
 
-        updateWorkoutAndSamples()
+            updateWorkoutAndSamples()
+        }
+    }
+
+    private fun clipPauses() {
+        val start = workout.start
+        val end = workout.end
+        pauses = pauses
+            .filter { it.endDate > start && it.startDate < end }
+            .map { it.copy(startDate = maxOf(it.startDate, start), endDate = minOf(it.endDate, end)) }
+            .filter { it.duration > 0 }
     }
 
     private fun cutStart(startSample: RouteSample) {
@@ -71,7 +84,7 @@ class WorkoutCutter(
         for(sample in samples){
             dao.deleteSample(sample)
         }
-        routeSamples = routeSamples.filter { it !in samples }
+        val removed = samples.toHashSet(); routeSamples = routeSamples.filter { it !in removed }
     }
 
     private fun deleteHrSamples(samples: List<HeartRateSample>) {
@@ -79,7 +92,7 @@ class WorkoutCutter(
         for (sample in samples) {
             dao.deleteSample(sample)
         }
-        hrSamples = hrSamples.filter { it !in samples }
+        val removed = samples.toHashSet(); hrSamples = hrSamples.filter { it !in removed }
     }
 
     private fun deleteEvents(removedEvents: List<WorkoutEvent>) {
@@ -87,7 +100,7 @@ class WorkoutCutter(
         for (event in removedEvents) {
             dao.deleteWorkoutEvent(event)
         }
-        events = events.filter { it !in removedEvents }
+        val removed = removedEvents.toHashSet(); events = events.filter { it !in removed }
     }
 
     private fun deleteRepetitionSamples(samples: List<RepetitionSample>) {
@@ -95,7 +108,7 @@ class WorkoutCutter(
         for (sample in samples) {
             dao.deleteSample(sample)
         }
-        repetitionSamples = repetitionSamples.filter { it !in samples }
+        val removed = samples.toHashSet(); repetitionSamples = repetitionSamples.filter { it !in removed }
     }
 
 }

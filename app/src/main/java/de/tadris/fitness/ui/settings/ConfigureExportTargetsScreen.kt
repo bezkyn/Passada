@@ -366,6 +366,9 @@ private fun HttpPostDialog(
                     isError = error,
                     supportingText = if (error) {
                         { Text(stringResource(R.string.enterValidUrl)) }
+                    } else if (url.trim().startsWith("http://", ignoreCase = true)) {
+                        // Aviso: sem HTTPS, atividades e token trafegam sem criptografia (auditoria SEC-06)
+                        { Text(stringResource(R.string.export_http_insecure)) }
                     } else null,
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),

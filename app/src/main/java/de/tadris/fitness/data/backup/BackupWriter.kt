@@ -39,7 +39,7 @@ class BackupWriter(
 ) {
 
     companion object {
-        internal const val VERSION = 5
+        internal const val VERSION = 6 // 6: perfil, preferências e arquivos dos recursos (BKP-01)
         internal const val FILE_VERSION = "version.txt"
         internal const val FILE_DATA = "data.json"
         internal const val FILE_WORKOUT = "workout_%d.json"
@@ -54,17 +54,39 @@ class BackupWriter(
         .build()
 
     fun write(){
-        listener.onStatusChanged(0, context.getString(R.string.initialising))
-        writeVersionFile()
-        listener.onStatusChanged(0, context.getString(R.string.customWorkoutTypesTitle))
-        writeExtraData()
-        listener.onStatusChanged(0, context.getString(R.string.workouts))
-        writeWorkouts()
-        listener.onStatusChanged(100, context.getString(R.string.tabSteps))
-        writeSteps()
-        listener.onStatusChanged(100, context.getString(R.string.finished))
-        zipStream.close()
-        fileStream.close()
+        try {
+            listener.onStatusChanged(0, context.getString(R.string.initialising))
+            writeVersionFile()
+            listener.onStatusChanged(0, context.getString(R.string.customWorkoutTypesTitle))
+            writeExtraData()
+            writeAppState()
+            listener.onStatusChanged(0, context.getString(R.string.workouts))
+            writeWorkouts()
+            listener.onStatusChanged(100, context.getString(R.string.tabSteps))
+            writeSteps()
+            listener.onStatusChanged(100, context.getString(R.string.finished))
+            zipStream.close()
+            fileStream.close()
+        } catch (e: Exception) {
+            // Não deixar um ZIP incompleto que parece um backup válido (auditoria BKP-02)
+            runCatching { zipStream.close() }
+            runCatching { fileStream.close() }
+            runCatching { output.delete() }
+            throw e
+        }
+    }
+
+    private fun writeAppState() {
+        zipStream.putNextEntry(ZipEntry(AppStateBackup.PREFS_ENTRY))
+        mapper.writeValue(zipStream, AppStateBackup.exportPreferences(context))
+        zipStream.closeEntry()
+        for (name in AppStateBackup.FILES) {
+            val f = File(context.filesDir, name)
+            if (!f.isFile) continue
+            zipStream.putNextEntry(ZipEntry(AppStateBackup.FILES_PREFIX + name))
+            f.inputStream().use { it.copyTo(zipStream) }
+            zipStream.closeEntry()
+        }
     }
 
     private fun writeVersionFile() {

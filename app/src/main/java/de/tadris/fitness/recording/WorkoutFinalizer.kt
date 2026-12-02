@@ -19,6 +19,7 @@
 
 package de.tadris.fitness.recording
 
+import de.tadris.fitness.util.SportsMath
 import android.content.Context
 import android.hardware.SensorManager
 import android.util.Log
@@ -36,34 +37,53 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-class WorkoutFinalizer(val context: Context, val workoutDao: WorkoutDao, val workoutId: Long) {
+class WorkoutFinalizer(
+    val context: Context,
+    val workoutDao: WorkoutDao,
+    val workoutId: Long,
+    /** Tempo ativo medido no relógio monotônico durante a gravação; 0 = calcular pelas datas. */
+    private val measuredActiveDuration: Long = 0L,
+) {
 
     private val workout =
         workoutDao.getWorkoutById(workoutId) ?: throw Exception("Workout not found")
     private var data = WorkoutData.fromWorkout(workoutDao, workout)
-    private val calculatedValues = CalculatedValues(data)
-    
+
     fun finalizeWorkout() {
-        recalculateElevation()
-        smoothElevation()
-        updateMSLValues()
-        updateRouteSamples()
+        val finalVersion = try {
+            recalculateElevation()
+            smoothElevation()
+            updateMSLValues()
+            updateRouteSamples()
 
-        val activeDuration = getActiveDuration()
+            val activeDuration = getActiveDuration()
+            // Criado só agora, com a altitude MSL já preenchida: antes a subida dava sempre 0 (auditoria CALC-02)
+            val calculatedValues = CalculatedValues(data)
 
-        val resolvedTypeId = if (workout.workoutTypeId == WorkoutTypeManager.WORKOUT_TYPE_ID_AUTO) {
-            WorkoutTypeClassifier(data, calculatedValues, activeDuration).classify()
-        } else {
-            workout.workoutTypeId
+            val resolvedTypeId = if (workout.workoutTypeId == WorkoutTypeManager.WORKOUT_TYPE_ID_AUTO) {
+                WorkoutTypeClassifier(data, calculatedValues, activeDuration).classify()
+            } else {
+                workout.workoutTypeId
+            }
+            val distance = SportsMath.distance(data.samples, data.pauses)
+
+            workout.copy(
+                activeDuration = activeDuration,
+                distance = distance,
+                repetitions = data.repetitionSamples.sumOf { it.repetitions },
+                energy = getEnergy(resolvedTypeId, activeDuration, distance, calculatedValues.ascent),
+                workoutTypeId = resolvedTypeId,
+            )
+        } catch (e: Exception) {
+            // Uma falha aqui não pode deixar a atividade com distância 0 (auditoria REC-03)
+            WorkoutLogger.log("WorkoutFinalizer", "Falha na finalização, salvando o básico: ${e.javaClass.simpleName}: ${e.message}")
+            val activeDuration = runCatching { getActiveDuration() }.getOrDefault(0L)
+            workout.copy(
+                activeDuration = activeDuration,
+                distance = runCatching { SportsMath.distance(data.samples, data.pauses) }.getOrDefault(0.0),
+                repetitions = data.repetitionSamples.sumOf { it.repetitions },
+            )
         }
-
-        val finalVersion = workout.copy(
-            activeDuration = activeDuration,
-            distance = data.samples.totalDistance,
-            repetitions = data.repetitionSamples.sumOf { it.repetitions },
-            energy = getEnergy(resolvedTypeId, activeDuration),
-            workoutTypeId = resolvedTypeId,
-        )
 
         workoutDao.updateWorkout(finalVersion)
         AutoExportPlanner(context).onWorkoutRecorded(finalVersion)
@@ -114,17 +134,9 @@ class WorkoutFinalizer(val context: Context, val workoutDao: WorkoutDao, val wor
     }
 
     fun smoothElevation() {
-        val window = 7
-        data = data.copy(
-            samples = data.samples.mapIndexed { index, sample ->
-                val minIndex = max(index - window, 0)
-                val maxIndex = min(index + window, data.samples.lastIndex)
-                val samplesInWindow = data.samples.subList(minIndex, maxIndex)
-                val averageElevation = samplesInWindow.sumOf { it.elevation } / samplesInWindow.size
-
-                sample.copy(elevation = averageElevation)
-            }
-        )
+        // Janela centrada e inclusiva: com 1 amostra não gera mais NaN (auditoria CALC-06)
+        val smoothed = SportsMath.smooth(data.samples.map { it.elevation }, 7)
+        data = data.copy(samples = data.samples.mapIndexed { index, sample -> sample.copy(elevation = smoothed[index]) })
     }
 
     fun updateMSLValues() {
@@ -157,6 +169,7 @@ class WorkoutFinalizer(val context: Context, val workoutDao: WorkoutDao, val wor
     }
 
     private fun getActiveDuration(): Long {
+        if (measuredActiveDuration > 0) return measuredActiveDuration
         var activeDuration = workout.end - workout.start
         data.pauses.forEach {
             activeDuration -= it.endDate - it.startDate
@@ -164,12 +177,12 @@ class WorkoutFinalizer(val context: Context, val workoutDao: WorkoutDao, val wor
         return activeDuration
     }
 
-    private fun getEnergy(typeId: String, activeDuration: Long) = CalorieCalculator(context).calculateEnergy(
+    private fun getEnergy(typeId: String, activeDuration: Long, distance: Double, ascent: Double) = CalorieCalculator(context).calculateEnergy(
         UserMeasurements.from(context),
         activeDuration,
-        calculatedValues.getAscentAndDescent().first.roundToInt(),
+        ascent.roundToInt(),
         typeId,
-        data.samples.totalDistance / (activeDuration / 1000.0)
+        if (activeDuration > 0) distance / (activeDuration / 1000.0) else 0.0
     )
 
 }

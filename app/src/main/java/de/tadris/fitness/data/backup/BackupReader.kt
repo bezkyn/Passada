@@ -69,6 +69,7 @@ class BackupReader(
         }
 
         restoreDatabase()
+        restoreAppState()
         listener.onStatusChanged(100, context.getString(R.string.finished))
     }
 
@@ -175,6 +176,35 @@ class BackupReader(
                 action(zipStream)
             }
         }
+    }
+
+    /** Perfil, preferências e arquivos dos recursos (versão 6 em diante; ausentes nos antigos). */
+    private fun restoreAppState() {
+        var restoredFiles = false
+        forEachZipEntry { entry, stream ->
+            val name = entry.name
+            when {
+                name == AppStateBackup.PREFS_ENTRY -> {
+                    val type = mapper.typeFactory.constructMapType(
+                        Map::class.java, String::class.java, AppStateBackup.PrefValue::class.java
+                    )
+                    val values: Map<String, AppStateBackup.PrefValue> = mapper.readValue(stream, type)
+                    AppStateBackup.importPreferences(context, values, replace)
+                }
+                name.startsWith(AppStateBackup.FILES_PREFIX) -> {
+                    val fileName = name.removePrefix(AppStateBackup.FILES_PREFIX)
+                    // Só os nomes conhecidos: nada de caminhos vindos do arquivo (zip slip)
+                    if (fileName in AppStateBackup.FILES) {
+                        val target = java.io.File(context.filesDir, fileName)
+                        if (replace || !target.exists()) {
+                            target.outputStream().use { stream.copyTo(it) }
+                            restoredFiles = true
+                        }
+                    }
+                }
+            }
+        }
+        if (restoredFiles) AppStateBackup.reloadStores()
     }
 
     private fun isWorkoutFile(name: String) = name.startsWith("workout_") && name.endsWith(".json")

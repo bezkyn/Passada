@@ -83,6 +83,7 @@ class ShowWorkoutViewModel(
             withContext(Dispatchers.IO) {
                 val updated = current.workout.copy(comment = comment)
                 Instance.getInstance(getApplication()).db.workoutDao().updateWorkout(updated)
+                de.tadris.fitness.health.HealthSync.onWorkoutChanged(getApplication(), updated.id)
                 _uiState.value = current.copy(workout = updated)
             }
         }
@@ -98,6 +99,7 @@ class ShowWorkoutViewModel(
             withContext(Dispatchers.IO) {
                 Instance.getInstance(getApplication()).db.workoutDao()
                     .deleteWorkout(current.workout)
+                de.tadris.fitness.health.HealthSync.onWorkoutDeleted(getApplication(), current.workout)
             }
             onDeleted()
         }

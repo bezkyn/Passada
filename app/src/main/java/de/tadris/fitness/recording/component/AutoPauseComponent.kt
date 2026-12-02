@@ -49,7 +49,7 @@ class AutoPauseComponent : LastSampleTimeComponent() {
     override fun checkFast() {
         if (lastSampleTime == 0L) return
 
-        val timeDiff = System.currentTimeMillis() - lastSampleTime
+        val timeDiff = android.os.SystemClock.elapsedRealtime() - lastSampleTime // monotônico (auditoria TIME-01)
         // check pause
         if (timeDiff > PAUSE_TIME) {
             if (service.stateHolder.state == RecordingState.RUNNING && autoPausePossible()) {

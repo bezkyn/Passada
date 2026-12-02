@@ -35,6 +35,22 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
 
+      # Testes unitários (GPS, distância, elevação, backup) em todo push e PR (auditoria QA-01)
+      - name: Rodar os testes unitários
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      # O Room gera o esquema do banco em app/schemas; no main ele é guardado no repositório
+      - name: Guardar o esquema do banco
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if [ -n "$(git status --porcelain app/schemas)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add app/schemas
+            git commit -m "Esquema do banco (Room) gerado pelo CI"
+            git push
+          fi
+
       # A cota de artefatos da conta é compartilhada e pode lotar.
       # Por isso o APK vai para pré-releases (releases não contam na cota):
       #   main          -> "dev"   (build de desenvolvimento)

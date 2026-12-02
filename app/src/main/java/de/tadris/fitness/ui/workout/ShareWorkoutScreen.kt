@@ -177,7 +177,7 @@ private fun ShareWorkoutContent(
         StickerData(
             metrics = form.slots,
             samples = form.data.samples,
-            splits = de.tadris.fitness.ui.workout.show.computeSplits(form.data.samples),
+            splits = de.tadris.fitness.ui.workout.show.computeSplits(form.data.samples, pauses = form.data.pauses),
             start = form.workout.start,
             typeTitle = form.workoutType.title,
         )
