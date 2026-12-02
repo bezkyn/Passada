@@ -46,6 +46,7 @@ fun RouteDrawing(
     samples: List<RouteSample>,
     modifier: Modifier = Modifier,
     lineColor: Color = Brand.Coral,
+    outlineColor: Color = Color.White,
     marginFraction: Float = 0.18f,
 ) {
     val points = remember(samples) { project(samples) }
@@ -72,7 +73,7 @@ fun RouteDrawing(
         val base = 5.dp.toPx()
         // sombra, contorno branco e a linha
         drawPath(path, Color.Black.copy(alpha = 0.35f), style = Stroke(width = base * 2.6f, cap = StrokeCap.Round, join = StrokeJoin.Round))
-        drawPath(path, Color.White, style = Stroke(width = base * 1.7f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        drawPath(path, outlineColor, style = Stroke(width = base * 1.7f, cap = StrokeCap.Round, join = StrokeJoin.Round))
         drawPath(path, lineColor, style = Stroke(width = base, cap = StrokeCap.Round, join = StrokeJoin.Round))
 
         val start = map(points.first())

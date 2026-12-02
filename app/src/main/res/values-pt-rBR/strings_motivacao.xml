@@ -117,4 +117,22 @@
     <string name="share_bg_camera">Câmera</string>
     <string name="share_bg_route">Só percurso</string>
     <string name="share_bg_plain">Liso</string>
+    <string name="share_design_pulso">Pulso</string>
+    <string name="share_design_pista">Pista</string>
+    <string name="share_design_topografia">Topografia</string>
+    <string name="share_design_velocidade">Velocidade</string>
+    <string name="share_design_tres">Passadas</string>
+    <string name="share_design_coral">Coral</string>
+    <string name="share_design_grade">Grade</string>
+    <string name="share_design_amanhecer">Amanhecer</string>
+    <string name="share_tag_pulso">Cada passada conta</string>
+    <string name="share_tag_pista">Mais uma no bolso</string>
+    <string name="share_tag_topografia">Subiu, valeu</string>
+    <string name="share_tag_velocidade">No ritmo certo</string>
+    <string name="share_tag_tres">A última é o recorde</string>
+    <string name="share_tag_coral">Hoje eu fui</string>
+    <string name="share_tag_grade">Um passo de cada vez</string>
+    <string name="share_tag_amanhecer">Novo dia, novo ritmo</string>
+    <string name="share_layout_bottom">Dados embaixo</string>
+    <string name="share_layout_center">Dados no centro</string>
 </resources>

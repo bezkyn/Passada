@@ -42,8 +42,11 @@ import kotlinx.coroutines.withContext
 import java.io.FileOutputStream
 import java.util.concurrent.TimeUnit
 
-/** Fundo da imagem compartilhada: mapa, foto (com só o desenho do percurso) ou fundo liso. */
-enum class ShareBackground { MAP, PHOTO, PLAIN }
+/** Fundo da imagem compartilhada: mapa, foto ou um dos fundos desenhados (com só o traço do percurso). */
+enum class ShareBackground { MAP, PHOTO, DESIGN }
+
+/** Onde ficam os números: na faixa de baixo ou grandes, no meio da imagem. */
+enum class ShareLayout { BOTTOM, CENTER }
 
 data class ShareMetricSlot(val label: String, val value: String)
 
@@ -74,6 +77,21 @@ class ShareWorkoutViewModel(
 
     private val _photo = MutableStateFlow<Bitmap?>(null)
     val photo: StateFlow<Bitmap?> = _photo
+
+    private val _design = MutableStateFlow(ShareDesign.PULSO)
+    val design: StateFlow<ShareDesign> = _design
+
+    private val _layout = MutableStateFlow(ShareLayout.BOTTOM)
+    val layout: StateFlow<ShareLayout> = _layout
+
+    fun selectDesign(d: ShareDesign) {
+        _design.value = d
+        _background.value = ShareBackground.DESIGN
+    }
+
+    fun setLayout(l: ShareLayout) {
+        _layout.value = l
+    }
 
     private var pendingCameraUri: android.net.Uri? = null
 
