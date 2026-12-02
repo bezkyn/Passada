@@ -1,9 +1,10 @@
-Novo ícone do Stride: **Rota S**.
+Ícones próprios na interface e barra inferior reta no tema Vidro.
 
 ### Novidades
-- Ícone "Rota S" da identidade Pulso: um traçado de GPS em forma de S, com saída coral e dois rastros de velocidade, chegada lima e fundo tinta
-- O ícone novo aparece em todo o app: tela inicial do celular, tela de abertura, boas-vindas, Perfil e Sobre, widget, imagem de compartilhamento e notificações de gravação, passos e lembretes
-- Versão monocromática para os ícones temáticos do Android 13+
+- Os ícones da interface saem do Phosphor e passam a usar o Font Awesome sólido, com o mesmo peso dos ícones de atividade
+- Ícones de movimento (andar, correr, passos e ritmo) ganham os rastros de velocidade do Stride
+- Tema Vidro: a barra inferior fica reta e de ponta a ponta, igual aos outros temas, mantendo o fundo translúcido
+- Figurinhas de compartilhamento e fundo "três passadas" agora usam o ícone Rota S
 
 ### Instalação
-Baixe o `stride-1.0.2.apk` abaixo. Ele atualiza a 1.0.1 sem perder dados. Confira o arquivo pelo `.sha256` se quiser.
+Baixe o `stride-1.0.3.apk` abaixo. Ele atualiza a 1.0.2 sem perder dados. Se quiser, confira o arquivo pelo `.sha256`.
