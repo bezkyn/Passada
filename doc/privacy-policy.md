@@ -40,4 +40,4 @@ The map displayed in Stride is loaded from OpenStreetMap. Please refer to their 
 
 ## Transparency
 
-You can read through the [source code](https://github.com/bezkyn/Passada) of Stride to ensure the given information is correct.
+You can read through the [source code](https://github.com/bezkyn/Stride) of Stride to ensure the given information is correct.
