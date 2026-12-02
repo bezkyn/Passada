@@ -19,6 +19,7 @@
 
 package de.tadris.fitness.ui.passada
 
+import androidx.compose.foundation.layout.RowScope
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -210,6 +211,7 @@ fun themeName(setting: String): String = stringResource(
     when (setting) {
         ThemeSetting.LIGHT -> R.string.light_theme
         ThemeSetting.OLED -> R.string.oled_short
+        ThemeSetting.GLASS -> R.string.glass_theme
         ThemeSetting.SYSTEM -> R.string.system_theme
         else -> R.string.dark_theme
     }
@@ -248,15 +250,16 @@ fun AppearanceScreen(onBack: () -> Unit, onProfile: () -> Unit, onInterface: () 
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             PassadaLabel(stringResource(R.string.theme), Modifier.padding(start = 4.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ThemePreview(stringResource(R.string.glass_theme), Color(0xFF0E1116), Color(0x24FFFFFF), Color(0xFFF4F6F8), theme == ThemeSetting.GLASS, glass = true) { apply(ThemeSetting.GLASS) }
                 ThemePreview(stringResource(R.string.dark_theme), Color(0xFF0E1116), Color(0xFF191D24), Color(0xFFF4F6F8), theme == ThemeSetting.DARK) { apply(ThemeSetting.DARK) }
                 ThemePreview(stringResource(R.string.light_theme), Color(0xFFF4F6F8), Color.White, Color(0xFF0E1116), theme == ThemeSetting.LIGHT) { apply(ThemeSetting.LIGHT) }
                 ThemePreview(stringResource(R.string.oled_short), Color.Black, Color(0xFF111318), Color(0xFFF4F6F8), theme == ThemeSetting.OLED) { apply(ThemeSetting.OLED) }
             }
             PassadaCard(Modifier.fillMaxWidth(), contentPadding = 0.dp) {
                 SettingsRowP(null, pc.ink, stringResource(R.string.follow_system), last = true, trailing = {
-                    PassadaSwitch(theme == ThemeSetting.SYSTEM) { apply(if (it) ThemeSetting.SYSTEM else ThemeSetting.DARK) }
-                }) { apply(if (theme == ThemeSetting.SYSTEM) ThemeSetting.DARK else ThemeSetting.SYSTEM) }
+                    PassadaSwitch(theme == ThemeSetting.SYSTEM) { apply(if (it) ThemeSetting.SYSTEM else ThemeSetting.GLASS) }
+                }) { apply(if (theme == ThemeSetting.SYSTEM) ThemeSetting.GLASS else ThemeSetting.SYSTEM) }
             }
             PassadaLabel(stringResource(R.string.units_and_body), Modifier.padding(start = 4.dp))
             PassadaCard(Modifier.fillMaxWidth(), contentPadding = 0.dp) {
@@ -270,11 +273,13 @@ fun AppearanceScreen(onBack: () -> Unit, onProfile: () -> Unit, onInterface: () 
 }
 
 @Composable
-private fun ThemePreview(name: String, bg: Color, surface: Color, ink: Color, selected: Boolean, onClick: () -> Unit) {
+private fun RowScope.ThemePreview(name: String, bg: Color, surface: Color, ink: Color, selected: Boolean, glass: Boolean = false, onClick: () -> Unit) {
     val pc = PassadaTheme.colors
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.clickable(role = Role.RadioButton, onClick = onClick)) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f).clickable(role = Role.RadioButton, onClick = onClick)) {
         Box(
-            Modifier.size(92.dp, 150.dp).clip(RoundedCornerShape(16.dp)).background(bg)
+            Modifier.fillMaxWidth().height(140.dp).clip(RoundedCornerShape(16.dp)).background(bg)
+                .then(if (glass) Modifier.background(androidx.compose.ui.graphics.Brush.radialGradient(listOf(Brand.Coral.copy(alpha = 0.55f), Color.Transparent), center = androidx.compose.ui.geometry.Offset(160f, 0f), radius = 260f))
+                    .background(androidx.compose.ui.graphics.Brush.radialGradient(listOf(Brand.Lime.copy(alpha = 0.3f), Color.Transparent), center = androidx.compose.ui.geometry.Offset(220f, 420f), radius = 240f)) else Modifier)
                 .border(2.dp, if (selected) Brand.Coral else pc.line, RoundedCornerShape(16.dp)).padding(10.dp),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {

@@ -109,4 +109,5 @@
     <string name="unknown_error">Unknown error</string>
     <string name="about_third_party">Barlow and Barlow Condensed fonts (SIL OFL 1.1) · Phosphor icons (MIT) · Activity icons adapted from Font Awesome Free by Fonticons, Inc. (CC BY 4.0), slanted and with speed streaks</string>
     <string name="about_original_code">Original source code</string>
+    <string name="glass_theme">Glass</string>
 </resources>

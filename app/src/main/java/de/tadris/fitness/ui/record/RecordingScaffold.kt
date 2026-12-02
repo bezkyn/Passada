@@ -204,7 +204,7 @@ fun RecordingScaffold(
                 )
             }
         } else {
-            Surface(shape = RectangleShape, color = pc.bg) {
+            Surface(shape = RectangleShape, color = pc.solid) {
                 Row(
                     Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).padding(16.dp),
                     horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,

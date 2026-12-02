@@ -108,7 +108,7 @@ fun RecordingActiveBottomSheet(
     val haptic = LocalHapticFeedback.current
 
     Column(
-        Modifier.fillMaxSize().background(pc.bg).padding(horizontal = 16.dp).padding(bottom = nav + 18.dp),
+        Modifier.fillMaxSize().background(pc.solid).padding(horizontal = 16.dp).padding(bottom = nav + 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.height(10.dp))

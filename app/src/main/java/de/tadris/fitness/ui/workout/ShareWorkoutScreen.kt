@@ -240,7 +240,7 @@ private fun ShareWorkoutContent(
             )
         },
         bottomBar = {
-          Column(Modifier.fillMaxWidth().background(PassadaTheme.colors.bg).navigationBarsPadding()) {
+          Column(Modifier.fillMaxWidth().background(PassadaTheme.colors.solid).navigationBarsPadding()) {
             Row(
                 Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -483,7 +483,7 @@ private fun ShareOptionsBar(
 ) {
     val pc = PassadaTheme.colors
     Column(
-        Modifier.fillMaxWidth().background(pc.bg).padding(vertical = 10.dp),
+        Modifier.fillMaxWidth().background(pc.solid).padding(vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(
@@ -583,7 +583,7 @@ private fun StickerPane(
     if (selected == null) {
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
-            modifier = modifier.background(pc.bg),
+            modifier = modifier.background(pc.solid),
             contentPadding = PaddingValues(12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -601,7 +601,7 @@ private fun StickerPane(
         return
     }
     BackHandler { onSelect(null) }
-    Column(modifier.background(pc.bg)) {
+    Column(modifier.background(pc.solid)) {
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(12.dp), contentAlignment = Alignment.Center) {
             val k = minOf(maxWidth.value / 270f, maxHeight.value / 480f)
             Box(Modifier.clip(RoundedCornerShape(14.dp)).checkerboard()) {

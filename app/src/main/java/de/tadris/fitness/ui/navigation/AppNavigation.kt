@@ -19,6 +19,8 @@
 
 package de.tadris.fitness.ui.navigation
 
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
@@ -212,13 +214,15 @@ fun AppNavigation(
         else navController.navigate(route) { popUpTo(Route.Dashboard); launchSingleTop = true }
     }
 
+    val glassUi = de.tadris.fitness.ui.theme.PassadaTheme.colors.glass
     NavHost(
         navController = navController,
         startDestination = if (Instance.getInstance(context).userPreferences.onboardingDone) Route.Dashboard else Route.Onboarding,
-        enterTransition = { slideInHorizontally { it } },
-        exitTransition = { slideOutHorizontally { -it } },
-        popEnterTransition = { slideInHorizontally { -it } },
-        popExitTransition = { slideOutHorizontally { it } },
+        // No Vidro as telas são transparentes sobre o mesmo fundo: esmaecer em vez de deslizar
+        enterTransition = { if (glassUi) fadeIn() else slideInHorizontally { it } },
+        exitTransition = { if (glassUi) fadeOut() else slideOutHorizontally { -it } },
+        popEnterTransition = { if (glassUi) fadeIn() else slideInHorizontally { -it } },
+        popExitTransition = { if (glassUi) fadeOut() else slideOutHorizontally { it } },
     ) {
         composable<Route.Dashboard> {
             DashboardScreen(
