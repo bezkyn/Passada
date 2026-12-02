@@ -19,6 +19,7 @@
 
 package de.tadris.fitness.ui.passada
 
+import de.tadris.fitness.ui.theme.glassScrollEdges
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -119,6 +120,7 @@ fun HistoryScreen(
         bottomBar = { PassadaBottomBar(PassadaTab.HISTORY, onTab, onNewActivity) },
     ) { padding ->
         LazyColumn(
+            modifier = Modifier.glassScrollEdges(padding),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 4.dp, bottom = padding.calculateBottomPadding() + 16.dp, start = 16.dp, end = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
