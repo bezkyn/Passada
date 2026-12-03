@@ -21,6 +21,9 @@ package de.tadris.fitness.ui.record
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import de.tadris.fitness.ui.theme.glassBackdrop
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -107,7 +110,14 @@ fun SaveWorkoutScreen(onSave: (String) -> Unit, onDiscard: () -> Unit) {
         )
     }
 
-    Column(Modifier.fillMaxSize().background(pc.bg).statusBarsPadding().navigationBarsPadding()) {
+    // Esta tela fica por cima da gravação: no Vidro (fundo transparente) precisa de fundo opaco próprio
+    val screenBg = if (pc.glass) Modifier.glassBackdrop() else Modifier.background(pc.bg)
+    Column(
+        Modifier.fillMaxSize().then(screenBg)
+            // não deixa toques passarem para os botões da gravação por baixo
+            .pointerInput(Unit) { detectTapGestures { } }
+            .statusBarsPadding().navigationBarsPadding()
+    ) {
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 18.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),

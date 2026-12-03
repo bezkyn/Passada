@@ -149,23 +149,27 @@ object ThemeSetting {
 @Composable
 fun GlassBackdrop(content: @Composable () -> Unit) {
     androidx.compose.foundation.layout.Box(
-        androidx.compose.ui.Modifier
-            .fillMaxSize()
-            .drawBehind {
-                drawRect(Brand.Ink)
-                fun blob(c: Color, alpha: Float, cx: Float, cy: Float, r: Float) = drawCircle(
-                    androidx.compose.ui.graphics.Brush.radialGradient(
-                        listOf(c.copy(alpha = alpha), c.copy(alpha = alpha * 0.45f), Color.Transparent),
-                        center = androidx.compose.ui.geometry.Offset(cx, cy), radius = r,
-                    ),
-                    radius = r, center = androidx.compose.ui.geometry.Offset(cx, cy),
-                )
-                val w = size.width; val h = size.height; val m = minOf(w, h)
-                blob(Brand.Coral, 0.42f, w * 0.95f, h * 0.04f, m * 0.95f)
-                blob(Color(0xFF3D5AFE), 0.30f, w * 0.0f, h * 0.45f, m * 0.9f)
-                blob(Brand.Lime, 0.20f, w * 0.9f, h * 0.88f, m * 0.95f)
-            }
+        androidx.compose.ui.Modifier.fillMaxSize().glassBackdrop()
     ) { content() }
+}
+
+/**
+ * O mesmo fundo do Vidro como modificador opaco, para telas que se sobrepõem a outras
+ * (ex.: concluir treino por cima da gravação), onde o fundo transparente deixaria vazar a tela de baixo.
+ */
+fun androidx.compose.ui.Modifier.glassBackdrop(): androidx.compose.ui.Modifier = drawBehind {
+    drawRect(Brand.Ink)
+    fun blob(c: Color, alpha: Float, cx: Float, cy: Float, r: Float) = drawCircle(
+        androidx.compose.ui.graphics.Brush.radialGradient(
+            listOf(c.copy(alpha = alpha), c.copy(alpha = alpha * 0.45f), Color.Transparent),
+            center = androidx.compose.ui.geometry.Offset(cx, cy), radius = r,
+        ),
+        radius = r, center = androidx.compose.ui.geometry.Offset(cx, cy),
+    )
+    val w = size.width; val h = size.height; val m = minOf(w, h)
+    blob(Brand.Coral, 0.42f, w * 0.95f, h * 0.04f, m * 0.95f)
+    blob(Color(0xFF3D5AFE), 0.30f, w * 0.0f, h * 0.45f, m * 0.9f)
+    blob(Brand.Lime, 0.20f, w * 0.9f, h * 0.88f, m * 0.95f)
 }
 
 @Composable
