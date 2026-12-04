@@ -1,13 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Stride: versão monocromática do ícone "Rota S" (ícones temáticos do Android 13+) -->
+<!-- Stride: versão monocromática do "S" vazado (ícones temáticos do Android 13+) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <group android:scaleX="0.62" android:scaleY="0.62" android:translateX="25.48" android:translateY="19.9">
-        <path android:fillColor="#FF000000" android:pathData="M4.27,74 L20.27,74 L18.83,79 L2.83,79 Z" />
-        <path android:fillColor="#FF000000" android:pathData="M6.11,85 L17.11,85 L15.68,90 L4.68,90 Z" />
-        <path android:strokeColor="#FF000000" android:strokeWidth="9" android:strokeLineCap="round" android:pathData="M27.4,84 C72.54,80 73.71,62 52.57,52 C31.44,42 51.75,20 82.03,26" />
-        <path android:fillColor="#FF000000" android:pathData="M20.4,84 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
-        <path android:fillColor="#FF000000" android:pathData="M75.03,26 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
-    </group>
+    <path android:pathData="M40.54 66.23Q40.54 65.68 40.66 64.57L40.85 62.66Q40.91 62.36 41.16 62.14Q41.4 61.93 41.71 61.93H50.01Q50.68 61.93 50.68 62.66L50.5 64.08L50.44 64.69Q50.44 65.86 51.02 66.57Q51.6 67.27 52.53 67.27Q53.69 67.27 54.52 66.32Q55.35 65.37 55.35 63.83Q55.35 62.66 54.4 61.56Q53.45 60.45 50.74 58.24Q48.16 56.15 46.63 54.61Q45.09 53.08 43.95 50.84Q42.82 48.59 42.82 45.7Q42.82 41.71 44.6 38.58Q46.38 35.44 49.51 33.72Q52.65 32 56.58 32Q61.56 32 64.51 34.8Q67.46 37.59 67.46 42.26Q67.46 42.82 67.34 44.04L67.15 45.52Q67.09 45.83 66.84 46.04Q66.6 46.26 66.29 46.26H58.06Q57.38 46.26 57.38 45.52L57.63 43.8Q57.75 42.45 57.16 41.59Q56.58 40.73 55.47 40.73Q54.31 40.73 53.48 41.77Q52.65 42.82 52.65 44.41Q52.65 45.7 53.6 46.9Q54.55 48.1 57.07 50.19Q60.21 52.83 61.77 54.46Q63.34 56.09 64.29 57.96Q65.25 59.84 65.25 62.23Q65.25 62.73 65.12 63.96Q64.45 69.49 60.67 72.74Q56.89 76 51.42 76Q46.38 76 43.46 73.33Q40.54 70.65 40.54 66.23Z" android:fillColor="#00000000" android:strokeColor="#FF000000"
+        android:strokeWidth="4.6" android:strokeLineJoin="round" />
 </vector>

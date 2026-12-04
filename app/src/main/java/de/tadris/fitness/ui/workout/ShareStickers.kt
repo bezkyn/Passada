@@ -293,45 +293,36 @@ private fun Wordmark(k: Float, modifier: Modifier = Modifier) {
     }
 }
 
-/** Traçados do ícone "Rota S" (os mesmos de logo_small.xml), no quadro interno do ícone. */
-private val ROTA_CURVE = PathParser().parsePathString("M27.4,84 C72.54,80 73.71,62 52.57,52 C31.44,42 51.75,20 82.03,26").toPath()
-private val ROTA_T1 = PathParser().parsePathString("M4.27,74 L20.27,74 L18.83,79 L2.83,79 Z").toPath()
-private val ROTA_T2 = PathParser().parsePathString("M6.11,85 L17.11,85 L15.68,90 L4.68,90 Z").toPath()
+/** Contorno do "S" do ícone (o mesmo de logo_small.xml, gerado por tools/gen_app_icon.py), no quadro de 112. */
+private val STRIDE_S = PathParser().parsePathString("M35.81 74.34Q35.81 73.51 36 71.85L36.27 69Q36.37 68.54 36.73 68.21Q37.1 67.89 37.56 67.89H50.01Q51.02 67.89 51.02 69L50.75 71.12L50.65 72.04Q50.65 73.79 51.53 74.85Q52.41 75.91 53.79 75.91Q55.54 75.91 56.78 74.48Q58.03 73.05 58.03 70.75Q58.03 69 56.6 67.34Q55.17 65.68 51.11 62.36Q47.24 59.23 44.94 56.92Q42.63 54.62 40.93 51.25Q39.22 47.89 39.22 43.56Q39.22 37.56 41.9 32.86Q44.57 28.16 49.27 25.58Q53.97 23 59.87 23Q67.34 23 71.76 27.19Q76.19 31.39 76.19 38.39Q76.19 39.22 76 41.07L75.73 43.28Q75.63 43.74 75.27 44.06Q74.9 44.39 74.44 44.39H62.08Q61.07 44.39 61.07 43.28L61.44 40.7Q61.62 38.67 60.75 37.38Q59.87 36.09 58.21 36.09Q56.46 36.09 55.22 37.66Q53.97 39.22 53.97 41.62Q53.97 43.56 55.4 45.35Q56.83 47.15 60.61 50.28Q65.31 54.25 67.66 56.69Q70.01 59.13 71.44 61.95Q72.87 64.76 72.87 68.35Q72.87 69.09 72.68 70.93Q71.67 79.23 66 84.11Q60.33 89 52.13 89Q44.57 89 40.19 84.99Q35.81 80.98 35.81 74.34Z").toPath()
 
 /**
- * Desenha a Rota S num quadro de [side] px a partir de [topLeft], com o mesmo
- * enquadramento do ícone (escala 0,8 e deslocamento 19,2 × 12 no quadro de 112).
+ * Desenha o "S" vazado do ícone num quadro de [side] px a partir de [topLeft].
+ * [color] é a cor do traço; [strokeScale] engrossa ou afina o traço.
  */
-internal fun DrawScope.drawRotaS(
+internal fun DrawScope.drawStrideS(
     side: Float,
     topLeft: Offset = Offset.Zero,
-    curve: Color = Color(0xFFF4F6F8),
-    coral: Color = Brand.Coral,
-    lime: Color = Brand.Lime,
+    color: Color = Brand.Coral,
     alpha: Float = 1f,
+    strokeScale: Float = 1f,
 ) {
     val s = side / 112f
     withTransform({
         translate(topLeft.x, topLeft.y)
         scale(s, s, pivot = Offset.Zero)
-        translate(19.2f, 12f)
-        scale(0.8f, 0.8f, pivot = Offset.Zero)
     }) {
-        drawPath(ROTA_T1, coral, alpha = alpha)
-        drawPath(ROTA_T2, lime, alpha = alpha)
-        drawPath(ROTA_CURVE, curve, alpha = alpha, style = Stroke(width = 9f, cap = StrokeCap.Round))
-        drawCircle(coral, radius = 7f, center = Offset(27.4f, 84f), alpha = alpha)
-        drawCircle(lime, radius = 7f, center = Offset(82.03f, 26f), alpha = alpha)
+        drawPath(STRIDE_S, color, alpha = alpha, style = Stroke(width = 7f * strokeScale, join = androidx.compose.ui.graphics.StrokeJoin.Round))
     }
 }
 
-/** Ícone Stride (Rota S) no quadrado arredondado tinta, igual ao ícone do app. */
+/** Ícone Stride ("S" vazado) no quadrado arredondado tinta, igual ao ícone do app. */
 @Composable
 fun StrideMarkCanvas(modifier: Modifier = Modifier) {
     Canvas(modifier) {
         val s = size.width / 112f
         drawRoundRect(Brand.Ink, size = Size(size.width, size.height), cornerRadius = androidx.compose.ui.geometry.CornerRadius(28 * s, 28 * s))
-        drawRotaS(size.width)
+        drawStrideS(size.width)
     }
 }
 

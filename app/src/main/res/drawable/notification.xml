@@ -1,13 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Stride: ícone "Rota S" da notificação (silhueta branca, exigência do Android) -->
+<!-- Stride: ícone da notificação, "S" vazado (silhueta branca, exigência do Android) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="24" android:viewportHeight="24">
-    <group android:scaleX="0.22" android:scaleY="0.22" android:translateX="1.66" android:translateY="-0.1">
-        <path android:fillColor="#FFFFFFFF" android:pathData="M4.27,74 L20.27,74 L18.83,79 L2.83,79 Z" />
-        <path android:fillColor="#FFFFFFFF" android:pathData="M6.11,85 L17.11,85 L15.68,90 L4.68,90 Z" />
-        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="11" android:strokeLineCap="round" android:pathData="M27.4,84 C72.54,80 73.71,62 52.57,52 C31.44,42 51.75,20 82.03,26" />
-        <path android:fillColor="#FFFFFFFF" android:pathData="M18.4,84 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
-        <path android:fillColor="#FFFFFFFF" android:pathData="M73.03,26 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
-    </group>
+    <path android:pathData="M6.19 17.28Q6.19 17.04 6.24 16.56L6.32 15.74Q6.35 15.61 6.45 15.52Q6.56 15.42 6.69 15.42H10.28Q10.57 15.42 10.57 15.74L10.49 16.35L10.46 16.62Q10.46 17.12 10.71 17.43Q10.97 17.73 11.36 17.73Q11.87 17.73 12.23 17.32Q12.58 16.91 12.58 16.25Q12.58 15.74 12.17 15.26Q11.76 14.79 10.59 13.83Q9.48 12.93 8.82 12.27Q8.15 11.6 7.66 10.63Q7.17 9.66 7.17 8.42Q7.17 6.69 7.94 5.34Q8.71 3.99 10.06 3.24Q11.42 2.5 13.11 2.5Q15.26 2.5 16.54 3.71Q17.81 4.91 17.81 6.93Q17.81 7.17 17.76 7.7L17.68 8.34Q17.65 8.47 17.55 8.56Q17.44 8.66 17.31 8.66H13.75Q13.46 8.66 13.46 8.34L13.57 7.59Q13.62 7.01 13.37 6.64Q13.11 6.27 12.64 6.27Q12.13 6.27 11.77 6.72Q11.42 7.17 11.42 7.86Q11.42 8.42 11.83 8.94Q12.24 9.45 13.33 10.35Q14.68 11.5 15.36 12.2Q16.03 12.9 16.44 13.71Q16.86 14.52 16.86 15.56Q16.86 15.77 16.8 16.3Q16.51 18.69 14.88 20.09Q13.25 21.5 10.89 21.5Q8.71 21.5 7.45 20.35Q6.19 19.19 6.19 17.28Z" android:fillColor="#00000000" android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.2" android:strokeLineJoin="round" />
 </vector>

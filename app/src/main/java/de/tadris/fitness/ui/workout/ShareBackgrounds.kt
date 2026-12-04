@@ -247,14 +247,12 @@ private fun DrawScope.velocidade() {
 }
 
 private fun DrawScope.tresPassadas() {
-    // a Rota S gigante ao fundo: curva em aço, pontos e rastros em coral e lima bem apagados
+    // o "S" do ícone gigante ao fundo, vazado: um traço em aço e um eco coral apagado
     drawRect(Brand.Ink)
     val side = minOf(sx, sy) * 3.4f * 112f
-    drawRotaS(
-        side,
-        Offset(size.width / 2 - side / 2, size.height / 2 - side / 2),
-        curve = Steel, coral = Brand.Coral.copy(alpha = 0.22f), lime = Brand.Lime.copy(alpha = 0.18f),
-    )
+    val o = Offset(size.width / 2 - side / 2, size.height / 2 - side / 2)
+    drawStrideS(side, o + Offset(8 * sx, 0f), color = Brand.Coral, alpha = 0.18f, strokeScale = 0.6f)
+    drawStrideS(side, o, color = SteelLine, strokeScale = 0.6f)
 }
 
 private fun DrawScope.coral(measurer: TextMeasurer, words: List<String>) {
