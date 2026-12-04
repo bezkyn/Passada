@@ -34,7 +34,6 @@ class CalculatedValues(private val data: WorkoutData) {
     )
 
     companion object {
-        const val ASCENT_FLOATING_CONSTANT = 2.0 // meter
         const val ROUNDED_ELEVATION_WINDOW = 5
     }
 
@@ -52,8 +51,9 @@ class CalculatedValues(private val data: WorkoutData) {
     val averageIntensity by lazy { if(data.hasRepetitions) data.repetitionSamples.averageBy { it.intensity } else 0.0 }
     val maxIntensity by lazy { if(data.hasRepetitions) data.repetitionSamples.maxOf { it.intensity } else 0.0 }
 
+    /** Com barômetro o limiar é 2 m; só com GPS é 10 m, porque a altitude do GPS oscila muito. */
     fun getAscentAndDescent(): Pair<Double, Double> =
-        SportsMath.ascentDescent(getRoundedElevationsMSL(), ASCENT_FLOATING_CONSTANT)
+        SportsMath.ascentDescent(getRoundedElevationsMSL(), SportsMath.ascentBand(data.samples.any { it.pressure != -1f }))
 
     fun getRoundedElevationsMSL(): List<Double> =
         SportsMath.smooth(data.samples.map { it.elevationMSL }, ROUNDED_ELEVATION_WINDOW)

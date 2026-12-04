@@ -56,9 +56,10 @@ class TemporaryAggregationComponent : RecorderServiceComponent {
 
     private var distance = 0.0
     private var elevation = -1.0
-    private var ascentTracker = SportsMath.AscentTracker()
-    private val ascent get() = ascentTracker.ascent
-    private val descent get() = ascentTracker.descent
+    // criado na primeira amostra, com o limiar da fonte de altitude (barômetro 2 m, GPS 10 m)
+    private var ascentTracker: SportsMath.AscentTracker? = null
+    private val ascent get() = ascentTracker?.ascent ?: 0.0
+    private val descent get() = ascentTracker?.descent ?: 0.0
 
     private var useAverageForCurrentSpeed = false
     private var currentSpeedAverageTime = 0 // ms
@@ -188,7 +189,8 @@ class TemporaryAggregationComponent : RecorderServiceComponent {
             sampleElevation
         }
         // Mesma faixa de tolerância da subida final, para o ruído não virar subida (auditoria CALC-03)
-        ascentTracker.add(elevation)
+        val tracker = ascentTracker ?: SportsMath.AscentTracker(SportsMath.ascentBand(sample.pressure != -1f)).also { ascentTracker = it }
+        tracker.add(elevation)
     }
 
     private fun getElevationForPressure(pressure: Float): Double {
