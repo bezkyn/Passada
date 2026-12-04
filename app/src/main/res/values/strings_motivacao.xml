@@ -299,4 +299,27 @@
     <string name="battery_hint">To keep long recordings from being stopped, let Stride run without battery optimization.</string>
     <string name="battery_hint_dismiss">Not now</string>
     <string name="battery_hint_open">Adjust</string>
+    <string name="share_design_asfalto">Asphalt</string>
+    <string name="share_design_nascer">Sunrise</string>
+    <string name="share_design_quilometro">Distance</string>
+    <string name="share_design_altimetria">Elevation</string>
+    <string name="share_design_parciais">Splits</string>
+    <string name="share_design_chegada">Finish</string>
+    <string name="share_design_reticula">Halftone</string>
+    <string name="share_design_lima">Lime</string>
+    <string name="share_design_noturno">Night</string>
+    <string name="share_tag_asfalto">Out on the street</string>
+    <string name="share_tag_nascer">Before the city woke up</string>
+    <string name="share_tag_quilometro">Every km counts</string>
+    <string name="share_tag_altimetria">Up and over</string>
+    <string name="share_tag_parciais">Km by km</string>
+    <string name="share_tag_chegada">Made it</string>
+    <string name="share_tag_reticula">Printed in sweat</string>
+    <string name="share_tag_lima">Just one more</string>
+    <string name="share_tag_noturno">The city was mine</string>
+    <string name="share_bg_coral_words">EVERY|STRIDE|COUNTS</string>
+    <string name="share_bg_lima_words">JUST|ONE|MORE</string>
+    <string name="share_bg_finish">DONE.</string>
+    <string name="share_bg_peak">Peak %1$s</string>
+    <string name="share_bg_km">KM %1$d</string>
 </resources>
