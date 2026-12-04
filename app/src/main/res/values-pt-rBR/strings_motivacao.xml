@@ -299,4 +299,27 @@
     <string name="battery_hint">Para gravações longas não serem interrompidas, deixe o Stride sem otimização de bateria.</string>
     <string name="battery_hint_dismiss">Agora não</string>
     <string name="battery_hint_open">Ajustar</string>
+    <string name="share_design_asfalto">Asfalto</string>
+    <string name="share_design_nascer">Nascer do sol</string>
+    <string name="share_design_quilometro">Quilômetro</string>
+    <string name="share_design_altimetria">Altimetria</string>
+    <string name="share_design_parciais">Parciais</string>
+    <string name="share_design_chegada">Chegada</string>
+    <string name="share_design_reticula">Retícula</string>
+    <string name="share_design_lima">Lima</string>
+    <string name="share_design_noturno">Noturno</string>
+    <string name="share_tag_asfalto">Rua é rua</string>
+    <string name="share_tag_nascer">Antes da cidade acordar</string>
+    <string name="share_tag_quilometro">Cada km conta</string>
+    <string name="share_tag_altimetria">Subiu, valeu</string>
+    <string name="share_tag_parciais">Km a km</string>
+    <string name="share_tag_chegada">Chegou</string>
+    <string name="share_tag_reticula">Impresso no suor</string>
+    <string name="share_tag_lima">Só mais um</string>
+    <string name="share_tag_noturno">A cidade era minha</string>
+    <string name="share_bg_coral_words">CADA|PASSADA|CONTA</string>
+    <string name="share_bg_lima_words">SÓ|MAIS|UM KM</string>
+    <string name="share_bg_finish">CHEGOU.</string>
+    <string name="share_bg_peak">Pico %1$s</string>
+    <string name="share_bg_km">KM %1$d</string>
 </resources>

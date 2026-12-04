@@ -32,6 +32,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -182,6 +185,16 @@ private fun ShareWorkoutContent(
             typeTitle = form.workoutType.title,
         )
     }
+    val bgData = remember(form) {
+        val units = de.tadris.fitness.Instance.getInstance(context).distanceUnitUtils
+        val elev = runCatching { de.tadris.fitness.data.CalculatedValues(form.data).getRoundedElevationsMSL() }.getOrDefault(emptyList())
+        ShareBgData(
+            distance = if (form.workout.distance > 0) units.getDistance(form.workout.distance.toInt()) else "",
+            elevations = elev,
+            peak = elev.filter { !it.isNaN() }.maxOrNull()?.let { units.getElevation(Math.round(it).toInt()) } ?: "",
+            splitPaces = stickerData.splits.filter { !it.partial }.map { it.paceMinPerKm },
+        )
+    }
     val stickerLayer = rememberGraphicsLayer()
     val scope = rememberCoroutineScope()
     fun exportSticker(save: Boolean) {
@@ -248,7 +261,7 @@ private fun ShareWorkoutContent(
                 LayoutOption(stringResource(R.string.share_mode_image), !stickerMode, Modifier.weight(1f)) { stickerMode = false }
                 LayoutOption(stringResource(R.string.share_mode_stickers), stickerMode, Modifier.weight(1f)) { stickerMode = true }
             }
-            if (!stickerMode) ShareOptionsBar(
+            if (!stickerMode) CompositionLocalProvider(LocalShareBgData provides bgData) { ShareOptionsBar(
                 effective = effective,
                 design = design,
                 layout = layout,
@@ -264,7 +277,7 @@ private fun ShareWorkoutContent(
                 },
                 onDesign = { vm.selectDesign(it) },
                 onLayout = { vm.setLayout(it) },
-            )
+            ) }
           }
         },
     ) { innerPadding ->
@@ -291,6 +304,16 @@ private fun ShareWorkoutContent(
                     )
                 },
         ) {
+          // O cartão é desenhado numa medida de referência (360 × 640 dp) e escalado para a tela:
+          // textos e números ficam proporcionais em qualquer aparelho e não saem cortados na imagem.
+          BoxWithConstraints(Modifier.fillMaxSize()) {
+            val k = minOf(maxWidth.value / 360f, maxHeight.value / 640f).coerceIn(0.6f, 1.6f)
+            val baseDensity = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides androidx.compose.ui.unit.Density(baseDensity.density * k, 1f),
+                LocalShareBgData provides bgData,
+            ) {
+            Box(Modifier.fillMaxSize()) {
             // ---- Fundo ----
             when (effective) {
                 ShareBackground.PHOTO -> if (currentPhoto != null) Image(
@@ -362,7 +385,8 @@ private fun ShareWorkoutContent(
                         text = stringResource(designTagline(design)).uppercase(),
                         style = PassadaType.title2,
                         color = if (coral) Brand.Ink else Brand.Lime,
-                        modifier = Modifier.padding(start = 6.dp, top = 6.dp),
+                        maxLines = 1, softWrap = false,
+                        modifier = Modifier.padding(start = 6.dp, top = 6.dp, end = 6.dp).shrinkToFit(),
                     )
                 }
             }
@@ -420,6 +444,9 @@ private fun ShareWorkoutContent(
                     modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp),
                 )
             }
+            }
+            }
+          }
         }
     }
 
@@ -433,6 +460,15 @@ private fun designTagline(d: ShareDesign): Int = when (d) {
     ShareDesign.VELOCIDADE -> R.string.share_tag_velocidade
     ShareDesign.TRES_PASSADAS -> R.string.share_tag_tres
     ShareDesign.CORAL -> R.string.share_tag_coral
+    ShareDesign.ASFALTO -> R.string.share_tag_asfalto
+    ShareDesign.NASCER -> R.string.share_tag_nascer
+    ShareDesign.QUILOMETRO -> R.string.share_tag_quilometro
+    ShareDesign.ALTIMETRIA -> R.string.share_tag_altimetria
+    ShareDesign.PARCIAIS -> R.string.share_tag_parciais
+    ShareDesign.CHEGADA -> R.string.share_tag_chegada
+    ShareDesign.RETICULA -> R.string.share_tag_reticula
+    ShareDesign.LIMA -> R.string.share_tag_lima
+    ShareDesign.NOTURNO -> R.string.share_tag_noturno
 }
 
 private fun designName(d: ShareDesign): Int = when (d) {
@@ -442,6 +478,15 @@ private fun designName(d: ShareDesign): Int = when (d) {
     ShareDesign.VELOCIDADE -> R.string.share_design_velocidade
     ShareDesign.TRES_PASSADAS -> R.string.share_design_tres
     ShareDesign.CORAL -> R.string.share_design_coral
+    ShareDesign.ASFALTO -> R.string.share_design_asfalto
+    ShareDesign.NASCER -> R.string.share_design_nascer
+    ShareDesign.QUILOMETRO -> R.string.share_design_quilometro
+    ShareDesign.ALTIMETRIA -> R.string.share_design_altimetria
+    ShareDesign.PARCIAIS -> R.string.share_design_parciais
+    ShareDesign.CHEGADA -> R.string.share_design_chegada
+    ShareDesign.RETICULA -> R.string.share_design_reticula
+    ShareDesign.LIMA -> R.string.share_design_lima
+    ShareDesign.NOTURNO -> R.string.share_design_noturno
 }
 
 /** Número grande no meio da imagem: rótulo pequeno em cima, valor em Barlow Condensed. */
@@ -458,9 +503,12 @@ private fun CenteredMetric(slot: ShareMetricSlot, dark: Boolean) {
             slot.label.uppercase(),
             style = PassadaType.label.copy(fontSize = 13.sp, shadow = shadow),
             color = color.copy(alpha = 0.85f),
+            maxLines = 1, softWrap = false,
+            modifier = Modifier.shrinkToFit(),
         )
         de.tadris.fitness.ui.components.MetricNumber(
             value = slot.value,
+            modifier = Modifier.shrinkToFit(),
             style = PassadaType.numberXL.copy(fontSize = 52.sp, lineHeight = 54.sp, shadow = shadow),
             color = color,
             unitColor = color.copy(alpha = 0.8f),
@@ -644,10 +692,12 @@ private fun MetricSlotItem(
             text = slot.label.uppercase(),
             style = PassadaType.label.copy(shadow = shadow),
             color = color.copy(alpha = 0.85f),
-            maxLines = 1,
+            maxLines = 1, softWrap = false,
+            modifier = Modifier.shrinkToFit(),
         )
         de.tadris.fitness.ui.components.MetricNumber(
             value = slot.value,
+            modifier = Modifier.shrinkToFit(),
             style = PassadaType.numberL.copy(shadow = shadow),
             color = color,
             unitColor = color.copy(alpha = 0.8f),
@@ -677,3 +727,25 @@ private fun MetricPickerDialog(
         confirmButton = {},
     )
 }
+
+/**
+ * Se o conteúdo for mais largo que o espaço, encolhe por inteiro (texto e unidade juntos)
+ * em vez de quebrar a linha ou cortar. Garante que nenhum número saia cortado na imagem.
+ */
+private fun Modifier.shrinkToFit(): Modifier = this.then(
+    Modifier.layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints.copy(minWidth = 0, maxWidth = androidx.compose.ui.unit.Constraints.Infinity))
+        val maxW = constraints.maxWidth
+        if (!constraints.hasBoundedWidth || placeable.width <= maxW) {
+            layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+        } else {
+            val scale = maxW.toFloat() / placeable.width
+            layout(maxW, kotlin.math.ceil(placeable.height * scale).toInt()) {
+                placeable.placeWithLayer(0, 0) {
+                    scaleX = scale; scaleY = scale
+                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0f)
+                }
+            }
+        }
+    }
+)
