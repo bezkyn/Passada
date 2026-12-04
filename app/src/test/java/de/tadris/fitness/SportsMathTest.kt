@@ -112,7 +112,39 @@ class SportsMathTest {
     fun realClimbIsCounted() {
         val values = List(101) { i -> 100.0 + i } // sobe 100 m
         val (ascent, _) = SportsMath.ascentDescent(values)
-        assertEquals(98.0, ascent, 0.5) // a faixa de 2 m segura o começo
+        assertEquals(100.0, ascent, 0.001) // confirmada a subida, ela conta inteira
+    }
+
+    @Test
+    fun gpsNoiseBelowTenMetersIsIgnored() {
+        // altitude de GPS oscilando até ±4,5 m (9 m de pico a pico) em terreno plano
+        val values = List(300) { i -> 600.0 + 3 * kotlin.math.sin(i / 3.0) + if (i % 2 == 0) 1.5 else -1.5 }
+        val (ascent, descent) = SportsMath.ascentDescent(values, SportsMath.ASCENT_BAND_GPS_M)
+        assertEquals(0.0, ascent, 0.001)
+        assertEquals(0.0, descent, 0.001)
+    }
+
+    @Test
+    fun gpsClimbAboveTenMetersCountsFully() {
+        val up = List(31) { i -> 100.0 + i }          // sobe 30 m
+        val down = List(31) { i -> 130.0 - i }        // desce 30 m
+        val (ascent, descent) = SportsMath.ascentDescent(up + down, SportsMath.ASCENT_BAND_GPS_M)
+        assertEquals(30.0, ascent, 0.001)
+        assertEquals(30.0, descent, 0.001)
+    }
+
+    @Test
+    fun smallHillsBelowGpsThresholdAreIgnored() {
+        // morrinhos de 6 m: com barômetro contam, só com GPS não
+        val values = List(200) { i -> 50.0 + 3 * kotlin.math.sin(i / 10.0) }
+        assertTrue(SportsMath.ascentDescent(values, SportsMath.ASCENT_BAND_M).first > 15.0)
+        assertEquals(0.0, SportsMath.ascentDescent(values, SportsMath.ASCENT_BAND_GPS_M).first, 0.001)
+    }
+
+    @Test
+    fun bandDependsOnPressure() {
+        assertEquals(2.0, SportsMath.ascentBand(hasPressure = true), 0.0)
+        assertEquals(10.0, SportsMath.ascentBand(hasPressure = false), 0.0)
     }
 
     @Test

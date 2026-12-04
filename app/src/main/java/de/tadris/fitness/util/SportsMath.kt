@@ -30,8 +30,14 @@ import kotlin.math.min
  */
 object SportsMath {
 
-    /** Faixa de tolerância da subida: variações menores que isso são ruído. */
+    /** Limiar de subida com barômetro: a pressão é estável, 2 m já é subida de verdade. */
     const val ASCENT_BAND_M = 2.0
+
+    /** Limiar de subida só com GPS: a altitude do GPS oscila vários metros, então só conta acima de 10 m (como o Strava). */
+    const val ASCENT_BAND_GPS_M = 10.0
+
+    /** Limiar conforme a fonte da altitude. */
+    fun ascentBand(hasPressure: Boolean): Double = if (hasPressure) ASCENT_BAND_M else ASCENT_BAND_GPS_M
 
     /** Pontos com precisão pior que isso (metros) são descartados. */
     const val MAX_ACCURACY_M = 25f
@@ -112,28 +118,53 @@ object SportsMath {
         return tracker.ascent to tracker.descent
     }
 
-    /** Versão incremental de [ascentDescent], para a gravação ao vivo. */
+    /**
+     * Versão incremental de [ascentDescent], para a gravação ao vivo.
+     *
+     * Ziguezague com limiar: uma subida só passa a contar quando a altitude sobe mais que
+     * [band] desde o último vale, e aí conta inteira (do vale ao pico). Oscilações menores
+     * que o limiar nunca viram subida nem descida.
+     */
     class AscentTracker(private val band: Double = ASCENT_BAND_M) {
-        var ascent = 0.0
-            private set
-        var descent = 0.0
-            private set
-        private var reference = Double.NaN
+        private var confirmedAscent = 0.0
+        private var confirmedDescent = 0.0
+        private var reference = Double.NaN   // último vale ou pico confirmado
+        private var extreme = Double.NaN     // pico (subindo) ou vale (descendo) atual
+        private var trend = 0                // 1 subindo, -1 descendo, 0 ainda indefinido
+        private var low = Double.NaN         // mínimo e máximo enquanto a tendência é indefinida
+        private var high = Double.NaN
+
+        /** Subida até agora, incluindo o trecho em andamento já confirmado. */
+        val ascent: Double get() = confirmedAscent + if (trend > 0) extreme - reference else 0.0
+        val descent: Double get() = confirmedDescent + if (trend < 0) reference - extreme else 0.0
 
         fun add(elevation: Double) {
             if (elevation.isNaN()) return
             if (reference.isNaN()) {
-                reference = elevation
+                reference = elevation; extreme = elevation; low = elevation; high = elevation
                 return
             }
-            when {
-                elevation > reference + band -> {
-                    ascent += elevation - (reference + band)
-                    reference = elevation - band
+            when (trend) {
+                0 -> {
+                    low = minOf(low, elevation); high = maxOf(high, elevation)
+                    when {
+                        elevation - low >= band -> { trend = 1; reference = low; extreme = elevation }
+                        high - elevation >= band -> { trend = -1; reference = high; extreme = elevation }
+                    }
                 }
-                elevation < reference - band -> {
-                    descent += (reference - band) - elevation
-                    reference = elevation + band
+                1 -> when {
+                    elevation > extreme -> extreme = elevation
+                    extreme - elevation >= band -> {
+                        confirmedAscent += extreme - reference
+                        reference = extreme; extreme = elevation; trend = -1
+                    }
+                }
+                else -> when {
+                    elevation < extreme -> extreme = elevation
+                    elevation - extreme >= band -> {
+                        confirmedDescent += reference - extreme
+                        reference = extreme; extreme = elevation; trend = 1
+                    }
                 }
             }
         }
