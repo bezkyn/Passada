@@ -117,8 +117,8 @@ class SportsMathTest {
 
     @Test
     fun gpsNoiseBelowTenMetersIsIgnored() {
-        // altitude de GPS oscilando ±4 m em terreno plano
-        val values = List(300) { i -> 600.0 + 4 * kotlin.math.sin(i / 3.0) + if (i % 2 == 0) 1.5 else -1.5 }
+        // altitude de GPS oscilando até ±4,5 m (9 m de pico a pico) em terreno plano
+        val values = List(300) { i -> 600.0 + 3 * kotlin.math.sin(i / 3.0) + if (i % 2 == 0) 1.5 else -1.5 }
         val (ascent, descent) = SportsMath.ascentDescent(values, SportsMath.ASCENT_BAND_GPS_M)
         assertEquals(0.0, ascent, 0.001)
         assertEquals(0.0, descent, 0.001)
